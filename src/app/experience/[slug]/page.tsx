@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SecondaryNav } from "@/app/secondary-nav";
+import { PageShell } from "@/components/layout/PageShell";
+import { SecondaryNav } from "@/components/layout/SecondaryNav";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { getExperienceBySlug, resume } from "@/lib/resume";
 
 export function generateStaticParams() {
@@ -26,11 +28,7 @@ export default async function ExperiencePage({
   }
 
   return (
-    <main className="gallery-shell min-h-screen bg-[#12121a] text-white">
-      <div className="gallery-backdrop" />
-      <div className="gallery-grain" />
-      <SecondaryNav />
-
+    <PageShell nav={<SecondaryNav />}>
       <section className="detail-page">
         <Link href="/#experience" className="gallery-link detail-back-link">
           <svg
@@ -68,10 +66,7 @@ export default async function ExperiencePage({
         </section>
       </section>
 
-      <footer className="gallery-footer">
-        <span>&copy; {new Date().getFullYear()} {resume.name}</span>
-        <span>caromarchioni</span>
-      </footer>
-    </main>
+      <SiteFooter />
+    </PageShell>
   );
 }
