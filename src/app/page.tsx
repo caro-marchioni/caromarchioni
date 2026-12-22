@@ -198,7 +198,8 @@ export default function Home() {
                   <p className="exhibit-period">{item.period}</p>
                   <h3>{item.role}</h3>
                   <p className="exhibit-company">{item.company}</p>
-                  <p>{item.details}</p>
+                  <p className="exhibit-description">{item.details}</p>
+                  <span className="exhibit-read-more">Read more ↗</span>
                 </div>
               </Link>
             ))}

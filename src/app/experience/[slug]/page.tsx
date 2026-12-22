@@ -53,19 +53,20 @@ export default async function ExperiencePage({
         <header className="detail-header">
           <p className="gallery-kicker">{item.period}</p>
           <h1>{item.role}</h1>
-          <p className="detail-company">{item.company}</p>
+          <p className="detail-company">{item.company}{item.location ? ` · ${item.location}` : ""}</p>
           <p className="detail-summary">{item.details}</p>
         </header>
 
-        <section className="detail-placeholder">
-          <p className="gallery-kicker">Case Details</p>
-          {/* Write the full story for this role here later: scope, challenges, actions, outcomes, tools, and what you learned. */}
-          <h2>This page is ready for the full case study.</h2>
-          <p>
-            Project details, business context, responsibilities, and measurable
-            outcomes can be expanded here as the full case study is developed.
-          </p>
-        </section>
+        {item.responsibilities?.length ? (
+          <section className="detail-placeholder" aria-labelledby="responsibilities-title">
+            <h2 id="responsibilities-title">Responsibilities &amp; contributions</h2>
+            <ul className="list-disc space-y-3 pl-5 text-white/80">
+              {item.responsibilities.map((responsibility) => (
+                <li key={responsibility}>{responsibility}</li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </section>
 
       <footer className="gallery-footer">
