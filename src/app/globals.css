@@ -1466,3 +1466,364 @@ a {
   height: 16px;
   flex-shrink: 0;
 }
+
+
+/* Mobile responsive layout V1 */
+@media (max-width: 760px) {
+  :root {
+    --page-padding: clamp(16px, 5vw, 28px);
+  }
+
+  .gallery-nav {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 8px var(--page-padding);
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .gallery-nav-brand,
+  .gallery-nav-actions {
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .gallery-nav-control {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  .gallery-nav-mark {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .gallery-connect {
+    display: inline-flex;
+    margin-left: 0;
+  }
+
+  .gallery-hero {
+    min-height: auto;
+    padding: 108px var(--page-padding) 56px;
+  }
+
+  .hero-copy {
+    padding: 0;
+    text-align: left;
+  }
+
+  .hero-name {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: .1em;
+  }
+
+  .hero-copy h1 {
+    margin: 16px 0 18px;
+    font-size: clamp(36px, 10.8vw, 64px);
+    line-height: 1.06;
+    letter-spacing: -.035em;
+    text-wrap: pretty;
+  }
+
+  .gallery-kicker {
+    font-size: 11px;
+    letter-spacing: .12em;
+    line-height: 1.5;
+  }
+
+  .hero-title {
+    margin: 16px 0 0;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .hero-actions,
+  .hero-proof-strip {
+    justify-content: flex-start;
+  }
+
+  .hero-actions {
+    margin-top: 26px;
+  }
+
+  .hero-actions .primary-action {
+    width: auto;
+    min-height: 48px;
+    padding-inline: 20px;
+  }
+
+  .hero-proof-strip {
+    gap: 8px 14px;
+    font-size: 11px;
+  }
+
+  .hero-proof-strip span:not(:last-child)::after {
+    content: none;
+  }
+
+  .hero-installation,
+  .gallery-grain {
+    display: none;
+  }
+
+  .gallery-section,
+  .timeline-section,
+  .contact-gallery {
+    padding: 40px var(--page-padding);
+  }
+
+  #experience,
+  #contact {
+    scroll-margin-top: 68px;
+  }
+
+  .section-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .section-heading h2,
+  .contact-panel h2 {
+    font-size: clamp(28px, 7.5vw, 42px);
+    line-height: 1.12;
+    text-wrap: pretty;
+  }
+
+  .exhibit-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .exhibit-wall {
+    width: 100%;
+    min-width: 0;
+    grid-auto-columns: min(340px, calc(100% - 18px));
+    gap: 12px;
+    padding: 0 0 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+
+  .exhibit-card {
+    aspect-ratio: auto;
+    min-height: 350px;
+    scroll-snap-align: start;
+  }
+
+  .exhibit-card:hover {
+    transform: none;
+  }
+
+  .exhibit-info h3 {
+    font-size: 18px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .exhibit-description {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .exhibit-arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  .skill-dial {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    overflow: visible;
+  }
+
+  .skill-dial span {
+    min-width: 0;
+    min-height: 56px;
+    padding: 10px;
+    border: 1px solid rgba(255,255,255,.08);
+    overflow-wrap: anywhere;
+  }
+
+  .skill-dial::after,
+  .skill-dial span::before {
+    display: none;
+  }
+
+  .highlight-grid p {
+    min-height: 0;
+    padding: 16px;
+    font-size: 15px;
+  }
+
+  .contact-panel {
+    min-width: 0;
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .contact-intro {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .contact-links {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .contact-primary-action {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+  }
+
+  .contact-socials {
+    justify-self: start;
+  }
+
+  .contact-social-link {
+    min-height: 44px;
+  }
+
+  .contact-modal {
+    padding: 12px;
+  }
+
+  .contact-modal-panel {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    padding: 16px;
+    overscroll-behavior: contain;
+  }
+
+  .contact-modal-header {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .contact-modal-header h2 {
+    font-size: 26px;
+  }
+
+  .contact-form {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .contact-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-field input,
+  .contact-field textarea {
+    min-width: 0;
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .contact-field textarea {
+    min-height: 120px;
+    height: 140px;
+  }
+
+  .contact-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .detail-page {
+    padding: 92px var(--page-padding) 40px;
+  }
+
+  .detail-back-link {
+    min-height: 44px;
+    margin-bottom: 24px;
+  }
+
+  .detail-header h1 {
+    font-size: clamp(34px, 9.5vw, 56px);
+    line-height: 1.08;
+    overflow-wrap: break-word;
+  }
+
+  .detail-company {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .detail-summary {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .detail-placeholder {
+    margin-top: 26px;
+    padding: 18px;
+  }
+
+  .detail-placeholder h2 {
+    margin-bottom: 16px;
+    font-size: clamp(24px, 6vw, 32px);
+    line-height: 1.2;
+  }
+
+  .detail-placeholder li {
+    line-height: 1.65;
+  }
+
+  .gallery-footer {
+    gap: 8px;
+    font-size: 11px;
+  }
+}
+
+/* Mobile carousel navigation */
+@media (max-width: 760px) {
+  .exhibit-rail {
+    grid-template-columns: 1fr auto auto 1fr;
+    gap: 10px;
+  }
+
+  .exhibit-arrow-left {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .exhibit-arrow-right {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}
+
+/* Tablet responsive layout */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .gallery-hero {
+    min-height: auto;
+    padding: 120px 32px 64px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(48px, 7vw, 72px);
+    line-height: 1.05;
+  }
+
+  .hero-title {
+    font-size: 19px;
+    line-height: 1.5;
+  }
+
+  .gallery-section,
+  .timeline-section,
+  .contact-gallery {
+    padding: 40px 32px;
+  }
+}
