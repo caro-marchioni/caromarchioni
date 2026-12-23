@@ -2,26 +2,17 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { emailJsConfig } from "@/config/contact";
 
 type InquiryStatus = {
   type: "idle" | "success" | "error";
   message: string;
 };
 
-type EmailJsClient = {
-  init: (publicKey: string) => void;
-  send: (
-    serviceId: string,
-    templateId: string,
-    templateParams: Record<string, string>
-  ) => Promise<unknown>;
-};
-
 export function useContactForm() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isThankYouOpen, setIsThankYouOpen] = useState(false);
   const [isSubmittingInquiry, setIsSubmittingInquiry] = useState(false);
+  const [challengeAttempt, setChallengeAttempt] = useState(0);
   const [inquiryStatus, setInquiryStatus] = useState<InquiryStatus>({
     type: "idle",
     message: "",
@@ -36,14 +27,12 @@ export function useContactForm() {
     const lastName = String(formData.get("lastName") || "").trim();
     const email = String(formData.get("email") || "").trim();
     const message = String(formData.get("message") || "").trim();
-    const emailjsClient = (window as Window & {
-      emailjs?: EmailJsClient;
-    }).emailjs;
+    const token = String(formData.get("cf-turnstile-response") || "");
 
-    if (!emailjsClient) {
+    if (!token) {
       setInquiryStatus({
         type: "error",
-        message: "The contact form is temporarily unavailable.",
+        message: "Please complete the security verification.",
       });
       return;
     }
@@ -52,17 +41,35 @@ export function useContactForm() {
     setInquiryStatus({ type: "idle", message: "" });
 
     try {
-      emailjsClient.init(emailJsConfig.publicKey);
-      await emailjsClient.send(
-        emailJsConfig.serviceId,
-        emailJsConfig.templateId,
-        {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           firstName,
           lastName,
           email,
           message,
-        }
-      );
+          token,
+        }),
+      });
+      const result: unknown = await response.json();
+
+      if (
+        !response.ok ||
+        !result ||
+        typeof result !== "object" ||
+        !("success" in result) ||
+        result.success !== true
+      ) {
+        const errorMessage =
+          result &&
+          typeof result === "object" &&
+          "error" in result &&
+          typeof result.error === "string"
+            ? result.error
+            : "Unable to send your message.";
+        throw new Error(errorMessage);
+      }
 
       form.reset();
       setInquiryStatus({
@@ -73,14 +80,10 @@ export function useContactForm() {
       setIsThankYouOpen(true);
       window.setTimeout(() => {
         setIsThankYouOpen(false);
-        const topSection = document.getElementById("top");
-        if (topSection) {
-          topSection.scrollIntoView({ behavior: "smooth", block: "start" });
-        } else {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }, 2200);
     } catch (error) {
+      setChallengeAttempt(current => current + 1);
       setInquiryStatus({
         type: "error",
         message:
@@ -98,6 +101,7 @@ export function useContactForm() {
     isContactOpen,
     isSubmittingInquiry,
     isThankYouOpen,
+    challengeAttempt,
     handleInquirySubmit,
     setIsContactOpen,
   };

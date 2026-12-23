@@ -4,6 +4,8 @@ export type ExperienceItem = {
   company: string;
   period: string;
   details: string;
+  location?: string;
+  responsibilities?: string[];
 };
 
 export type SocialLink = {

@@ -51,9 +51,20 @@ export default async function ExperiencePage({
         <header className="detail-header">
           <p className="gallery-kicker">{item.period}</p>
           <h1>{item.role}</h1>
-          <p className="detail-company">{item.company}</p>
+          <p className="detail-company">{item.company}{item.location ? ` · ${item.location}` : ""}</p>
           <p className="detail-summary">{item.details}</p>
         </header>
+
+        {item.responsibilities?.length ? (
+          <section className="detail-placeholder detail-responsibilities" aria-labelledby="responsibilities-title">
+            <h2 id="responsibilities-title">Responsibilities &amp; contributions</h2>
+            <ul className="detail-responsibilities-list">
+              {item.responsibilities.map((responsibility) => (
+                <li key={responsibility}>{responsibility}</li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
       </section>
 

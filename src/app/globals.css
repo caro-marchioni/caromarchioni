@@ -2520,11 +2520,61 @@ body {
 .editorial-contact-button {
   display: inline-flex; align-items: center; gap: 22px; padding: 15px 22px; min-height: 50px;
   border: 1px solid var(--editorial-ink); background: var(--editorial-ink); color: var(--editorial-paper);
-  font-size: 15px; font-weight: 600; transition: background-color 180ms, color 180ms;
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: background-color 180ms, color 180ms;
 }
 .editorial-contact-button:hover { background: transparent; color: var(--editorial-ink); }
 .editorial-section a:focus-visible, .editorial-about a:focus-visible, .editorial-contact a:focus-visible,
+.editorial-contact-button:focus-visible,
 .editorial-disclosure summary:focus-visible { outline: 2px solid #825535; outline-offset: 5px; }
+.contact-modal-backdrop { background: rgba(27, 37, 34, 0.62); backdrop-filter: blur(6px); }
+.contact-modal-panel {
+  border-color: var(--editorial-rule);
+  background: var(--editorial-paper);
+  color: var(--editorial-ink);
+}
+.contact-form {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.contact-field span,
+.contact-form-footer p { color: var(--editorial-muted); }
+.contact-field input,
+.contact-field textarea {
+  border-color: var(--editorial-rule);
+  background: #fffdf9;
+  color: var(--editorial-ink);
+}
+.contact-field input:focus,
+.contact-field textarea:focus {
+  border-color: #825535;
+  background: #fffdf9;
+  box-shadow: 0 0 0 3px rgba(130, 85, 53, 0.14);
+}
+.contact-modal-close {
+  border-color: var(--editorial-rule);
+  background: transparent;
+  color: var(--editorial-ink);
+}
+.contact-form-status-success { color: #356b45; }
+.contact-form-status-error { color: #a13a2f; }
+.thank-you-panel .contact-intro { color: var(--editorial-muted); }
+.detail-responsibilities {
+  border-color: var(--editorial-rule);
+  background: #fffdf9;
+  backdrop-filter: none;
+}
+.detail-responsibilities h2 { margin-top: 0; color: var(--editorial-ink); }
+.detail-responsibilities-list {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding-left: 20px;
+  color: var(--editorial-muted);
+  line-height: 1.65;
+}
 @media (max-width: 760px) {
   .editorial-section { padding-block: 60px; padding-inline: 24px; }
   .editorial-split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
