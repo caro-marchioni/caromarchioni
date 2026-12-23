@@ -38,7 +38,7 @@ QA Analyst | Automation & Quality Engineering professional with 10+ years of exp
 
 *Jan 2025 – Present | Barcelona, Spain*
 
-Contributing to cross-platform OTT and connected TV applications within Agile environments, combining automation, manual QA, production support, and quality process improvement initiatives.
+Contributing to TitanOS and cross-platform OTT and connected TV applications within Agile environments, combining automation, manual QA, production support, and quality process improvement initiatives.
 
 - Contribute to automation testing initiatives using Appium, TypeScript, BDD/Gherkin, and GitLab CI/CD across Roku, Android TV, tvOS, Vega OS, Comcast, Rogers, Fetch, and iOS platforms.
 
@@ -84,17 +84,17 @@ Supported QA activities within the Instant Credit area for Banco Sabadell, contr
 
 *Dec 2021 – May 2024 | Remote*
 
-Supported QA and delivery quality initiatives across web and mobile digital product environments, contributing to QA process implementation, operational improvements, team onboarding, and cross-functional collaboration within Agile workflows for clients including GravyWork, VeriStyle, and Modo Vacaciones.
+Implemented QA processes and delivery quality initiatives across web and mobile digital product environments, contributing to operational improvements, team onboarding and cross-functional collaboration within Agile workflows for clients including GravyWork, VeriStyle, and Modo Vacaciones.
 
-- Acted as the first QA within the team, contributing to the establishment of QA workflows, bug reporting practices, testing processes, and quality-focused collaboration standards.
+- As the first QA within the company, contributed to the establishment of QA workflows, bug reporting practices, testing processes, and quality-focused collaboration standards.
 
-- Implemented and organized test management workflows using Qase, including project repositories, testing documentation, and QA process structure improvements.
+- Implemented and organized test management workflows using Qase, including project repositories, testing documentation and QA process structure improvements.
 
-- Performed manual, exploratory, regression, end-to-end, backend, and frontend testing across web and mobile applications.
+- Performed manual, exploratory, regression, end-to-end, backend and frontend testing across web and mobile applications.
 
-- Collaborated closely with developers during debugging and issue investigation processes, validating frontend behavior, backend responses, logs, JSON payloads, and database-related workflows using SQL-based validations.
+- Collaborated closely with developers during debugging and issue investigation processes, validating frontend behavior, backend responses, logs, JSON payloads and database-related workflows using SQL-based validations.
 
-- Onboarded, trained, and mentored QA team members, supporting the integration and development of team members.
+- Onboarded, trained and mentored QA team members, supporting the integration and development of team members.
 
 - Collaborated with developers, stakeholders, and clients during refinement sessions, issue validation activities, and delivery-focused discussions.
 
@@ -108,7 +108,7 @@ Supported QA and delivery quality initiatives across web and mobile digital prod
 
 ### **Learnlight | QA/QC - Testing Engineer & Support Specialist**
 
-*Apr 2019 – Dec 2021 | Argentina*
+*Apr 2019 – Dec 2021 | Remote*
 
 - Performed issue identification, validation, reporting, and tracking across platform features and services.
 
@@ -122,7 +122,7 @@ Supported QA and delivery quality initiatives across web and mobile digital prod
 
 - Contributed to onboarding and training activities for new hires.
 
-**Focus Areas:** Manual QA, Technical Support, Agile/Scrum, Test Case Design, Regression Testing, English-Speaking Teams
+**Focus Areas:** Manual QA, Technical Support, Agile/Scrum, Test Case Design, Regression Testing, SQL, Jira, Test Rail, Confluence, English-Speaking Teams
 
 ---
 
@@ -140,6 +140,8 @@ Supported QA and delivery quality initiatives across web and mobile digital prod
 
 - Contributed to onboarding, communication, and team coordination activities.
 
+**Focus Areas:** Manual QA, Technical Support, Operations Management, Product Owner
+
 ---
 
 ### **Globant | QA/QC Analyst**
@@ -154,11 +156,13 @@ Supported QA and delivery quality initiatives across web and mobile digital prod
 
 - Collaborated in post-launch support and coordinated activities for a small QA team.
 
+**Focus Areas:** Manual QA, Technical Support, Regression Testing, Post Launch Support, PlayStation Platform Testing, Xbox Testing, PC Origins App Testing
+
 ---
 
 ## **EDUCATION & CERTIFICATIONS**
 
-**ISTQB – Automation with AI** 
+**ISTQB – Certified Tester AI Testing**
 
 In Progress - Present
 

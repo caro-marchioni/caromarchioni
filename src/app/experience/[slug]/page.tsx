@@ -45,7 +45,7 @@ export default async function ExperiencePage({
               strokeLinejoin="round"
             />
           </svg>
-          Back to portfolio
+          Back to experience
         </Link>
 
         <header className="detail-header">
@@ -55,15 +55,6 @@ export default async function ExperiencePage({
           <p className="detail-summary">{item.details}</p>
         </header>
 
-        <section className="detail-placeholder">
-          <p className="gallery-kicker">Case Details</p>
-          {/* Write the full story for this role here later: scope, challenges, actions, outcomes, tools, and what you learned. */}
-          <h2>This page is ready for the full case study.</h2>
-          <p>
-            Project details, business context, responsibilities, and measurable
-            outcomes can be expanded here as the full case study is developed.
-          </p>
-        </section>
       </section>
 
       <SiteFooter />

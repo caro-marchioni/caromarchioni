@@ -1,8 +1,8 @@
 export const heroProofItems = [
-  "Operations",
-  "Client Experience",
-  "Quality",
-  "Training",
+  "Digital Operations",
+  "Process Improvement",
+  "Fractional QA",
+  "Quality Engineering",
 ];
 
 export const experienceRailConfig = {

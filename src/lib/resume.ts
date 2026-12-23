@@ -2,16 +2,16 @@ import type { ResumeProfile } from "@/types/resume";
 
 export const resume: ResumeProfile = {
   name: "Carolina Marchioni Reyes",
-  eyebrow: "People-centered business & operations support",
-  heroHeading: "Helping small & medium businesses to thrive",
+  eyebrow: "Digital Operations · Quality Engineering",
+  heroHeading: "I help businesses build reliable operations.",
   title:
-    "Supporting business owners growing teams, improve processes, strengthen client experience and bring more structure to day-to-day operations.",
+    "I help growing businesses consolidate operations, improve delivery quality and turn complex workflows into repeatable processes.",
   aboutSummary:
-    "I work across operations, quality, client experience, and team support, with experience spanning digital products, clinics, and small service businesses. My background combines QA, process improvement, psychology, and teaching, which means I tend to approach business problems through both structure and people.",
+    "My background combines software quality and Agile delivery, digital business management, and university training in psychology. I bring an operational and human-centered perspective to process improvement, technology adoption and dependable delivery.",
   aboutHighlights: [
-    "Support for small businesses, clinics, and growing teams that need clearer systems and steadier day-to-day operations.",
-    "Work shaped by quality oversight, service design, training, and practical coordination across stakeholders.",
-    "A people-centered approach informed by a psychology degree and university teaching experience.",
+    "Coordinate projects, priorities, stakeholders, and delivery details from brief to release.",
+    "Improve processes so teams can work with more clarity, consistency, and confidence.",
+    "Support clients and teams through practical communication, quality thinking, and steady follow-through.",
   ],
   email: "carolina.marchioni@gmail.com",
   socials: [
@@ -25,20 +25,53 @@ export const resume: ResumeProfile = {
       image: "linkedin-icon.png",
       href: "https://www.linkedin.com/in/carolina-mr/",
     },
+  ],
+  metrics: [
+    { value: "10+", label: "Years in digital delivery" },
+    { value: "6", label: "Teams supported" },
+    { value: "100%", label: "People-centered" },
+  ],
+  expertise: [
     {
-      label: "Instagram",
-      image: "instagram-icon.png",
-      href: "https://www.instagram.com/",
+      number: "01",
+      title: "Digital Operations",
+      description: "Consolidate business operations, clarify ownership and organize workflows and systems.",
+      tools: "Business consolidation · Digital systems",
+    },
+    {
+      number: "02",
+      title: "Process Improvement",
+      description: "Assess workflows, identify recurring friction, standardize key processes and define measurable improvement priorities.",
+      tools: "Process audit · Action plan · Metrics",
+    },
+    {
+      number: "03",
+      title: "Fractional QA",
+      description: "Flexible quality support for digital teams, including risk-based testing, release readiness and repeatable QA practices.",
+      tools: "QA strategy · Test planning · Release support",
+    },
+    {
+      number: "04",
+      title: "Quality Engineering",
+      description: "Improve reliability and delivery feedback through maintainable automation, API and end-to-end testing, and quality-focused engineering practices.",
+      tools: "Automation · CI/CD · Quality visibility",
     },
   ],
   experience: [
     {
+      slug: "titan-os",
+      role: "QA Automation Engineer",
+      company: "Titan OS",
+      period: "2026 - Present",
+      details: "Develops and maintains API and end-to-end automation for smart TV platform services, strengthens CI reliability, investigates defects, and supports release quality across multiple environments.",
+    },
+    {
       slug: "fx-digital",
       role: "QA Analyst | Automation & Quality Engineering",
       company: "FX Digital",
-      period: "Jan 2025 - Present",
+      period: "2025 - 2026",
       details:
-        "Contributes to cross-platform OTT and connected TV quality initiatives across Roku, Android TV, tvOS, Vega OS, Comcast, Rogers, Fetch, and iOS. Works with Appium, TypeScript, BDD/Gherkin, GitLab CI/CD, visual validation tooling, regression automation, exploratory testing, localization, release support, production issue investigation, and QA workflow improvements while mentoring junior QA team members.",
+        "Contributed to cross-platform OTT and connected TV quality initiatives across Roku, Android TV, tvOS, Vega OS, Comcast, Rogers, Fetch, and iOS. Worked with Appium, TypeScript, BDD/Gherkin, GitLab CI/CD, visual validation tooling, regression automation, exploratory testing, localization, release support, production issue investigation, and QA workflow improvements while mentoring junior QA team members.",
     },
     {
       slug: "grupo-digital",
@@ -65,6 +98,13 @@ export const resume: ResumeProfile = {
         "Performed issue identification, validation, reporting, and tracking across platform features and services in a fully English-speaking Agile environment. Provided technical support and customer service, participated in requirement analysis, created and validated regression, smoke, and functional test cases, supported bug investigations, and contributed to onboarding and training activities.",
     },
     {
+      slug: "business-management",
+      role: "Digital Business Manager",
+      company: "Independent food business",
+      period: "Jun 2019 - Dec 2023 ",
+      details: "Led digital business management and operational consolidation, including financial visibility, process standardization, digital migration coordination, production planning, and team organization.",
+    },
+    {
       slug: "entrelazando",
       role: "Product Owner - Project Manager",
       company: "Entrelazando",
@@ -81,20 +121,76 @@ export const resume: ResumeProfile = {
         "Performed issue identification, validation, regression testing, and smoke testing within Agile delivery environments. Designed, reviewed, and executed test cases, supported test planning and project reporting, communicated directly with clients, contributed to post-launch support, and coordinated activities for a small QA team.",
     },
   ],
+  projects: [
+    {
+      number: "01",
+      type: "Quality Ownership",
+      title: "Establishing QA from the ground up",
+      summary:
+        "A structured QA approach for evolving digital products, from workflows and test management to team onboarding and client reviews.",
+      tags: ["Process", "Qase", "Web & mobile"],
+      href: "/experience/revolt-digital",
+    },
+    {
+      number: "02",
+      type: "Automation",
+      title: "Cross-platform quality for TitanOS and OTT products",
+      summary:
+        "Validation across connected TV ecosystems, with automation, release support, visual checks, and production investigation.",
+      tags: ["TitanOS", "Appium", "TypeScript", "CI/CD"],
+      href: "/experience/fx-digital",
+    },
+    {
+      number: "03",
+      type: "Product Support",
+      title: "Quality where users feel it",
+      summary:
+        "Combining technical support, requirement analysis, and testing to make digital products more dependable and easier to use.",
+      tags: ["Support", "Analysis", "User experience"],
+      href: "/experience/learnlight",
+    },
+  ],
+  education: [
+    {
+      period: "In progress",
+      title: "ISTQB AI Testing studies",
+      institution: "ISTQB",
+    },
+    {
+      period: "2026",
+      title: "ISTQB Certified Tester Foundation Level",
+      institution: "ISTQB",
+    },
+    {
+      period: "2023",
+      title: "Professional Testing Master",
+      institution: "Universidad Tecnológica Nacional",
+    },
+    {
+      period: "2009 - 2018",
+      title: "Bachelor's Degree in Psychology (Licenciatura)",
+      institution: "Universidad Nacional de La Plata (UNLP)",
+    },
+    {
+      period: "2009 - 2018",
+      title: "University Teaching Qualification in Psychology (Profesorado)",
+      institution: "Universidad Nacional de La Plata (UNLP)",
+    },
+  ],
   skills: [
-    "Problem Solving",
-    "Quality Assurance",
-    "Digital Business Management",
-    "Tailwind CSS",
-    "Product UX",
-    "Content Strategy",
+    "Project Planning",
+    "Digital Operations",
+    "Process Improvement",
     "Client Communication",
-    "Project Delivery",
+    "Team Coordination",
+    "Quality Thinking",
+    "Agile Delivery",
+    "Stakeholder Support",
   ],
   highlights: [
-    "Translates ambiguous goals into clean, usable processes that improve user and client experience.",
-    "Balances visual polish with maintainable implementation.",
-    "Comfortable owning projects from first brief to shipped release.",
+    "Turns ambiguous goals into clear, practical next steps.",
+    "Balances delivery needs with quality, communication, and user experience.",
+    "Supports teams from first brief through release and continuous improvement.",
   ],
 };
 

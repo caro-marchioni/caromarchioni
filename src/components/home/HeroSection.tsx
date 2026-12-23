@@ -1,32 +1,47 @@
-import Link from "next/link";
-import { heroProofItems } from "@/config/home";
-import { resume } from "@/lib/resume";
+import { SectionLink } from "@/app/section-link";
+
+const basePath = process.env.GITHUB_ACTIONS === "true" ? "/caromarchioni" : "";
 
 export function HeroSection() {
   return (
-    <section id="top" className="gallery-hero">
-      <div className="hero-copy">
-        <p className="hero-name">{resume.name}</p>
-        <h1>{resume.heroHeading}</h1>
-        <p className="gallery-kicker">{resume.eyebrow}</p>
-        <p className="hero-title">{resume.title}</p>
-        <div className="hero-actions">
-          <Link href="/about" className="primary-action">
-            Get to know me
-          </Link>
+    <>
+      <section id="top" className="consulting-hero photo-hero" aria-labelledby="hero-title">
+        <div
+          className="photo-hero-image"
+          aria-hidden="true"
+          style={{ backgroundImage: `url("${basePath}/images/gracia-hero.jpg")` }}
+        />
+        <div className="photo-hero-inner">
+          <div className="photo-hero-copy">
+            <h1 id="hero-title">
+              Better processes.<br />
+              <em>Stronger businesses.</em>
+            </h1>
+            <p className="consulting-lead">
+              Connecting people, technology and business operations.
+            </p>
+            <SectionLink href="#expertise" className="photo-hero-cta">
+              Explore my services <span aria-hidden="true">↓</span>
+            </SectionLink>
+          </div>
         </div>
-        <div className="hero-proof-strip" aria-label="Core focus areas">
-          {heroProofItems.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
-      </div>
+      </section>
 
-      <div className="hero-installation" aria-hidden="true">
-        <div className="hero-glow hero-glow-left" />
-        <div className="hero-glow hero-glow-right" />
-        <div className="hero-glow hero-glow-center" />
+      <div className="photo-hero-followup">
+        <dl className="consulting-proof" aria-label="Professional credentials">
+          <div><dt>10+ years</dt><dd>Software quality experience</dd></div>
+          <div><dt>4 years</dt><dd>Digital business management</dd></div>
+          <div><dt>Psychology &amp; teaching</dt><dd>University degrees · UNLP</dd></div>
+        </dl>
+        <div className="photo-service-paths" aria-label="Find the right support">
+          <SectionLink href="#business-operations">
+            Digital operations <span aria-hidden="true">↗</span>
+          </SectionLink>
+          <SectionLink href="#software-quality">
+            Fractional QA &amp; Quality Engineering <span aria-hidden="true">↗</span>
+          </SectionLink>
+        </div>
       </div>
-    </section>
+    </>
   );
 }

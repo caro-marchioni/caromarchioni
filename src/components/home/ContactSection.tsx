@@ -1,49 +1,16 @@
 import { resume } from "@/lib/resume";
 
-type ContactSectionProps = {
-  onOpenContact: () => void;
-};
-
-export function ContactSection({ onOpenContact }: ContactSectionProps) {
+export function ContactSection() {
   return (
-    <section id="contact" className="contact-gallery">
-      <div className="contact-panel">
-        <p className="gallery-kicker">Available For</p>
-        <h2>Support for businesses and teams operations</h2>
-        <p className="contact-intro">
-          Share your doubts, project or support need and I will get back to you
-          with the next steps
-        </p>
-        <div className="contact-links">
-          <button
-            type="button"
-            className="primary-action contact-primary-action"
-            onClick={onOpenContact}
-          >
-            Lets Get In Touch
-          </button>
-          <div className="contact-socials">
-            <p className="contact-socials-label">More Contact Options</p>
-            <div className="contact-socials-list">
-              {resume.socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target={
-                    social.href.startsWith("mailto:") ? undefined : "_blank"
-                  }
-                  rel={
-                    social.href.startsWith("mailto:")
-                      ? undefined
-                      : "noopener noreferrer"
-                  }
-                  className="contact-social-link"
-                >
-                  {social.label}
-                </a>
-              ))}
-            </div>
-          </div>
+    <section id="contact" className="editorial-contact" aria-labelledby="contact-section-title">
+      <div className="editorial-container editorial-contact-inner">
+        <h2 id="contact-section-title">Let&apos;s make work<br /><em>work better.</em></h2>
+        <p>Have a project or a challenge in mind? I work remotely with businesses and digital teams.</p>
+        <div className="editorial-contact-actions">
+          <a className="editorial-contact-button" href={`mailto:${resume.email}?subject=Project%20enquiry`}>
+            Start a conversation <span aria-hidden="true">↗</span>
+          </a>
+          <a className="editorial-link" href="https://www.linkedin.com/in/carolina-mr/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>

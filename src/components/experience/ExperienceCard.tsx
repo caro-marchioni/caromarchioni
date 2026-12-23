@@ -19,6 +19,7 @@ export function ExperienceCard({
     <Link
       href={`/experience/${item.slug}`}
       className="exhibit-card"
+      aria-label={`${item.role} at ${item.company}, ${item.period}`}
       style={
         {
           "--tilt": tilt,

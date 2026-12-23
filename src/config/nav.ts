@@ -6,13 +6,21 @@ export type NavItem = {
 export const navBrand = {
   initials: ["C", "M"],
   name: "Carolina Marchioni",
-  role: "QA & Automation",
+  role: "Digital Operations & Quality",
 };
 
-export const homeNavItems: NavItem[] = [{ href: "#experience", label: "Work" }];
+export const homeNavItems: NavItem[] = [
+  { href: "#expertise", label: "Services" },
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#education", label: "Education" },
+];
 
 export const secondaryNavItems: NavItem[] = [
-  { href: "/#experience", label: "Work" },
+  { href: "/#expertise", label: "Services" },
+  { href: "/#about", label: "About" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#education", label: "Education" },
 ];
 
 export const homeContactNavItem: NavItem = {

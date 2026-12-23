@@ -12,6 +12,29 @@ export type SocialLink = {
   image: string;
 };
 
+export type ExpertiseItem = {
+  number: string;
+  title: string;
+  description: string;
+  tools: string;
+};
+
+export type ProjectItem = {
+  number: string;
+  type: string;
+  title: string;
+  summary: string;
+  tags: string[];
+  href: string;
+};
+
+export type EducationItem = {
+  period: string;
+  title: string;
+  institution: string;
+  status?: string;
+};
+
 export type ResumeProfile = {
   name: string;
   eyebrow: string;
@@ -21,7 +44,11 @@ export type ResumeProfile = {
   aboutHighlights: string[];
   email: string;
   socials: SocialLink[];
+  metrics: { value: string; label: string }[];
+  expertise: ExpertiseItem[];
   experience: ExperienceItem[];
+  projects: ProjectItem[];
+  education: EducationItem[];
   skills: string[];
   highlights: string[];
 };

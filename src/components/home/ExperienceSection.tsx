@@ -1,63 +1,42 @@
-"use client";
-
-import { experienceRailConfig } from "@/config/home";
+import Link from "next/link";
 import { resume } from "@/lib/resume";
-import { useExperienceRail } from "@/hooks/useExperienceRail";
-import { ExperienceArrow } from "@/components/experience/ExperienceArrow";
-import { ExperienceCard } from "@/components/experience/ExperienceCard";
+import type { ExperienceItem } from "@/types/resume";
+
+const selectedSlugs = new Set(["titan-os", "fx-digital", "business-management"]);
+
+function CareerRow({ item }: { item: ExperienceItem }) {
+  return (
+    <article className="editorial-career-row">
+      <Link href={`/experience/${item.slug}`} className="editorial-career-link">
+        <div>
+          <p className="editorial-meta">{item.company} · {item.period}</p>
+          <h3>{item.role}</h3>
+        </div>
+        <span className="editorial-arrow" aria-hidden="true">↗</span>
+      </Link>
+    </article>
+  );
+}
 
 export function ExperienceSection() {
-  const { railRef, scrollExhibits, showArrows } = useExperienceRail(
-    resume.experience.length
-  );
-
   return (
-    <section
-      id="experience"
-      className="gallery-section"
-      aria-labelledby="experience-section-title"
-    >
-      <div className="section-heading">
-        <h3 className="gallery-kicker">Portfolio</h3>
-        <h2 id="experience-section-title">
-          A multidisciplinary background applied to real business needs
-        </h2>
-      </div>
-
-      <div className="exhibit-rail">
-        {showArrows ? (
-          <ExperienceArrow
-            direction="left"
-            onClick={() => scrollExhibits("left")}
-          />
-        ) : null}
-
-        <div ref={railRef} className="exhibit-wall">
-          {resume.experience.map((item, index) => (
-            <ExperienceCard
-              key={`${item.role}-${item.period}`}
-              accent={
-                experienceRailConfig.accentColors[
-                  index % experienceRailConfig.accentColors.length
-                ]
-              }
-              index={index}
-              item={item}
-              tilt={
-                experienceRailConfig.tilt[
-                  index % experienceRailConfig.tilt.length
-                ]
-              }
-            />
+    <section id="experience" className="editorial-section editorial-career" aria-labelledby="experience-section-title">
+      <div className="editorial-container editorial-split">
+        <header className="editorial-intro">
+          <h2 id="experience-section-title">Professional experience.</h2>
+          <p>Experience across technology, digital delivery and the day-to-day reality of running a business.</p>
+        </header>
+        <div className="editorial-career-list">
+          {resume.experience.filter(item => selectedSlugs.has(item.slug)).map(item => (
+            <CareerRow key={item.slug} item={item} />
           ))}
+          <details className="editorial-disclosure editorial-more">
+            <summary><span>More experience</span><span className="editorial-plus" aria-hidden="true" /></summary>
+            {resume.experience.filter(item => !selectedSlugs.has(item.slug)).map(item => (
+              <CareerRow key={item.slug} item={item} />
+            ))}
+          </details>
         </div>
-
-        {showArrows ? (
-          <ExperienceArrow
-            direction="right"
-            onClick={() => scrollExhibits("right")}
-          />
-        ) : null}
       </div>
     </section>
   );
