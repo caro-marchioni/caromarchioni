@@ -1,30 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import type { FormEvent } from "react";
 import { HomeIntro, ShiftLeftSection } from "@/app/home-intro";
-import Link from "next/link";
+import { ServicesSection, ServicesOutcomes } from "@/app/services-view";
 import { GalleryNav } from "@/app/gallery-nav";
 import { Turnstile } from "@/app/turnstile";
-import { copy, getResume, localizedPath, type Locale } from "@/lib/i18n";
+import { copy, getResume, type Locale } from "@/lib/i18n";
 
-const EXPERIENCE_PAGE_SIZE = 3;
-const expertise = {
-  en: {
-    title: "Expertise & experience",
-    description: "A multidisciplinary background across technology, business management and psychology.",
-    areas: ["Quality Engineering", "Digital Operations", "Process Improvement", "Agile Delivery", "Team Development"],
-  },
-  es: {
-    title: "Especialización y experiencia",
-    description: "Una trayectoria multidisciplinaria en tecnología, gestión de negocios y psicología.",
-    areas: ["Ingeniería de calidad", "Operaciones digitales", "Mejora de procesos", "Entrega ágil", "Desarrollo de equipos"],
-  },
-} as const;
 export default function HomeView({ locale }: { locale: Locale }) {
   const resume = getResume(locale);
   const t = copy[locale];
-  const profile = expertise[locale];
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isThankYouOpen, setIsThankYouOpen] = useState(false);
   const [isSubmittingInquiry, setIsSubmittingInquiry] = useState(false);
@@ -33,24 +19,6 @@ export default function HomeView({ locale }: { locale: Locale }) {
     type: "idle" | "success" | "error";
     message: string;
   }>({ type: "idle", message: "" });
-  const exhibitRailRef = useRef<HTMLDivElement>(null);
-
-  const showExperienceArrows =
-    resume.experience.length > EXPERIENCE_PAGE_SIZE;
-
-  function scrollExhibits(direction: "left" | "right") {
-    const rail = exhibitRailRef.current;
-    if (!rail) return;
-
-    const gap = parseFloat(getComputedStyle(rail).columnGap || "0") || 0;
-    const card = rail.querySelector<HTMLElement>(".exhibit-card");
-    const amount = (card?.offsetWidth ?? rail.clientWidth) + gap;
-    rail.scrollBy({
-      left: direction === "left" ? -amount : amount,
-      behavior: "smooth",
-    });
-  }
-
   async function handleInquirySubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -117,78 +85,13 @@ export default function HomeView({ locale }: { locale: Locale }) {
 
       <HomeIntro locale={locale} />
 
-      <section id="experience" className="gallery-section" aria-labelledby="experience-section-title">
-        <div className="section-heading">
-          <h2 id="experience-section-title">{profile.title}</h2>
-          <p className="immersive-expertise-intro">{profile.description}</p>
-        </div>
-
-        <ul className="immersive-expertise-areas" id="skills" aria-label={t.focusAreas}>
-          {profile.areas.map((area) => <li key={area}>{area}</li>)}
-        </ul>
-
-        <div className="exhibit-rail">
-          {showExperienceArrows ? (
-            <button
-              type="button"
-              className="exhibit-arrow exhibit-arrow-left"
-              aria-label={t.scrollLeft}
-              onClick={() => scrollExhibits("left")}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M15 5 8 12l7 7"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-          ) : null}
-
-          <div ref={exhibitRailRef} className="exhibit-wall">
-            {resume.experience.map((item) => (
-              <Link
-                key={`${item.role}-${item.period}`}
-                href={localizedPath(locale, `/experience/${item.slug}`)}
-                className="exhibit-card"
-              >
-                <div className="exhibit-info">
-                  <p className="exhibit-period">{item.period}</p>
-                  <h3>{item.role}</h3>
-                  <p className="exhibit-company">{item.company}</p>
-                  <p className="exhibit-description">{item.details}</p>
-                  <span className="exhibit-read-more">{t.readMore}</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          {showExperienceArrows ? (
-            <button
-              type="button"
-              className="exhibit-arrow exhibit-arrow-right"
-              aria-label={t.scrollRight}
-              onClick={() => scrollExhibits("right")}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="m9 5 7 7-7 7"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-          ) : null}
-        </div>
-      </section>
+      <ServicesSection locale={locale} embedded />
 
       <ShiftLeftSection locale={locale} />
+
+      <div className="services-page consulting-shell">
+        <ServicesOutcomes locale={locale} />
+      </div>
 
       <section id="contact" className="contact-gallery">
         <div className="contact-panel">
