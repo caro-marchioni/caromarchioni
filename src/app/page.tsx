@@ -4,29 +4,18 @@ import { useRef, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
 import Link from "next/link";
 import { GalleryNav } from "@/app/gallery-nav";
+import { Turnstile } from "@/app/turnstile";
 import { resume } from "@/lib/resume";
 
 const exhibitTilt = ["-2deg", "1.5deg", "-1deg", "2deg", "-1.5deg"];
 const accentColors = ["#cbb7a6", "#bab3cb", "#b9cbb3", "#c7cbb3", "#cbb3c7"];
 
 const EXPERIENCE_PAGE_SIZE = 5;
-const EMAILJS_PUBLIC_KEY = "U693Nh1mEKawPbYuK";
-const EMAILJS_SERVICE_ID = "service_of9vlm2";
-const EMAILJS_TEMPLATE_ID = "template_autoreply";
-
-type EmailJsClient = {
-  init: (publicKey: string) => void;
-  send: (
-    serviceId: string,
-    templateId: string,
-    templateParams: Record<string, string>
-  ) => Promise<unknown>;
-};
-
 export default function Home() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isThankYouOpen, setIsThankYouOpen] = useState(false);
   const [isSubmittingInquiry, setIsSubmittingInquiry] = useState(false);
+  const [challengeAttempt, setChallengeAttempt] = useState(0);
   const [inquiryStatus, setInquiryStatus] = useState<{
     type: "idle" | "success" | "error";
     message: string;
@@ -57,35 +46,37 @@ export default function Home() {
     const lastName = String(formData.get("lastName") || "").trim();
     const email = String(formData.get("email") || "").trim();
     const message = String(formData.get("message") || "").trim();
-    const emailjsClient = (window as Window & {
-      emailjs?: EmailJsClient;
-    }).emailjs;
+    const token = String(formData.get("cf-turnstile-response") || "");
 
-    if (!emailjsClient) {
+    if (!token) {
       setInquiryStatus({
         type: "error",
-        message: "The contact form is temporarily unavailable.",
+        message: "Please complete the security verification.",
       });
       return;
     }
-
-    const templateParams = {
-      firstName,
-      lastName,
-      email,
-      message,
-    };
 
     setIsSubmittingInquiry(true);
     setInquiryStatus({ type: "idle", message: "" });
 
     try {
-      emailjsClient.init(EMAILJS_PUBLIC_KEY);
-      await emailjsClient.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        templateParams
-      );
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName,
+          lastName,
+          email,
+          message,
+          token,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Unable to send your message.");
+      }
 
       form.reset();
       setInquiryStatus({
@@ -104,6 +95,7 @@ export default function Home() {
         }
       }, 2200);
     } catch (error) {
+      setChallengeAttempt(current => current + 1);
       setInquiryStatus({
         type: "error",
         message:
@@ -321,7 +313,7 @@ export default function Home() {
                   <input
                     type="text"
                     name="firstName"
-                    autoComplete="given-name"
+                    autoComplete="given-name" required maxLength={100}
                   />
                 </label>
 
@@ -330,20 +322,22 @@ export default function Home() {
                   <input
                     type="text"
                     name="lastName"
-                    autoComplete="family-name"
+                    autoComplete="family-name" required maxLength={100}
                   />
                 </label>
               </div>
 
               <label className="contact-field">
                 <span>Email</span>
-                <input type="email" name="email" autoComplete="email" />
+                <input type="email" name="email" autoComplete="email" required maxLength={254} />
               </label>
 
               <label className="contact-field">
                 <span>How could I help you?</span>
-                <textarea name="message" maxLength={2000} rows={8} />
+                <textarea required name="message" maxLength={2000} rows={8} />
               </label>
+
+              <Turnstile key={challengeAttempt} />
 
               <div className="contact-form-footer">
                 <p className={`contact-form-status contact-form-status-${inquiryStatus.type}`}>
