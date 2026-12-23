@@ -17,12 +17,12 @@ export function GalleryNav({ locale }: { locale: Locale }) {
       </div>
       <div className="gallery-nav-actions">
         <LanguageToggle locale={locale} />
-        <SectionLink href="#experience" className="gallery-nav-control gallery-link">
-          <span className="gallery-link-label">{t.work}</span>
-        </SectionLink>
-        <Link href={localizedPath(locale, "/services")} className="gallery-nav-control gallery-link">
-          <span className="gallery-link-label">{t.services}</span>
+        <Link href={localizedPath(locale, "/about")} className="gallery-nav-control gallery-link">
+          <span className="gallery-link-label">{t.about}</span>
         </Link>
+        <SectionLink href="#services" className="gallery-nav-control gallery-link">
+          <span className="gallery-link-label">{t.services}</span>
+        </SectionLink>
         <SectionLink href="#contact" className="gallery-nav-control gallery-connect">
           {t.contact}
         </SectionLink>

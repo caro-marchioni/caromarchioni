@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SectionLink } from "@/app/section-link";
 import { copy, localizedPath, type Locale } from "@/lib/i18n";
 
 const content = {
@@ -61,9 +62,9 @@ export function HomeIntro({ locale }: { locale: Locale }) {
             <h1>{c.headline}</h1>
             <p className="immersive-description">{c.description}</p>
             <div className="hero-actions">
-              <Link href={localizedPath(locale, "/services")} className="primary-action">
+              <SectionLink href="#services" className="primary-action">
                 {t.exploreServices} <span aria-hidden="true">↗</span>
-              </Link>
+              </SectionLink>
               <Link href={localizedPath(locale, "/about")} className="ghost-action">{t.about}</Link>
             </div>
           </div>
@@ -94,9 +95,9 @@ export function ShiftLeftSection({ locale }: { locale: Locale }) {
           <h2 id="shift-left-title">{c.shiftTitle[0]} <span>{c.shiftTitle[1]}</span></h2>
           {c.shiftDescription.map((paragraph) => <p key={paragraph} className="immersive-shift-description">{paragraph}</p>)}
           <div className="hero-actions immersive-shift-actions">
-            <Link href={localizedPath(locale, "/services")} className="primary-action">
+            <SectionLink href="#services" className="primary-action">
               {locale === "en" ? "Explore my services" : t.exploreServices} <span aria-hidden="true">↗</span>
-            </Link>
+            </SectionLink>
             <Link href={localizedPath(locale, "/about")} className="ghost-action">
               {c.moreAbout} <span aria-hidden="true">↗</span>
             </Link>
