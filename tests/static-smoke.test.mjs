@@ -4,48 +4,71 @@ import { readFileSync, readdirSync } from "node:fs";
 
 const out = new URL("../out/", import.meta.url);
 
-test("static homepage includes the core professional sections", () => {
-  const html = readFileSync(new URL("index.html", out), "utf8");
-  for (const id of ["about", "expertise", "experience", "education", "contact"]) {
-    assert.ok(html.includes('id="' + id + '"'), "Missing section: " + id);
+function readPage(path) {
+  return readFileSync(new URL(path, out), "utf8");
+}
+
+test("English homepage renders the immersive portfolio sections", () => {
+  const html = readPage("index.html");
+
+  for (const id of ["top", "experience", "shift-left", "contact"]) {
+    assert.ok(html.includes(`id="${id}"`), `Missing homepage section: ${id}`);
   }
-  for (const label of ["Fractional QA", "Quality Engineering", "University Teaching Qualification", "Titan OS"]) {
-    assert.ok(html.includes(label), "Missing content: " + label);
+  for (const content of [
+    "Better ways of working.",
+    "Quality Engineering",
+    "Digital Operations",
+    "Let’s talk.",
+  ]) {
+    assert.ok(html.includes(content), `Missing homepage content: ${content}`);
   }
-  assert.ok(html.includes("https://www.linkedin.com/in/carolina-mr/"));
+  assert.ok(html.includes("/images/barcelona-panorama.webp"));
+  assert.ok(html.includes("/images/shift-left.webp"));
 });
 
-test("experience routes export without case study placeholders", () => {
-  const directory = new URL("experience/", out);
-  const pages = readdirSync(directory).filter(name => name.endsWith(".html"));
-  assert.ok(pages.includes("titan-os.html"));
-  assert.ok(pages.includes("business-management.html"));
-  for (const page of pages) {
-    const html = readFileSync(new URL(page, directory), "utf8");
-    assert.ok(!html.includes("This page is ready for the full case study"), page);
+test("Spanish homepage renders localized content and routes", () => {
+  const html = readPage("es.html");
+
+  assert.ok(html.includes('<html lang="es"'));
+  for (const content of [
+    "Mejores formas de trabajar.",
+    "Ingeniería de calidad",
+    "Hablemos.",
+    "/es/services",
+    "/es/about",
+  ]) {
+    assert.ok(html.includes(content), `Missing Spanish homepage content: ${content}`);
   }
 });
 
-test("homepage provides two clear service paths and a low-friction enquiry", () => {
-  const html = readFileSync(new URL("index.html", out), "utf8");
-  for (const id of ["business-operations", "software-quality"]) {
-    assert.ok(html.includes('id="' + id + '"'), "Missing service destination: " + id);
-    assert.ok(html.includes('href="#' + id + '"'), "Missing service link: " + id);
+test("experience routes export in both languages with contribution details", () => {
+  for (const language of ["", "es/"]) {
+    const directory = new URL(`${language}experience/`, out);
+    const pages = readdirSync(directory).filter(name => name.endsWith(".html"));
+
+    assert.ok(pages.includes("titan-os.html"));
+    assert.ok(pages.includes("fx-digital.html"));
+    for (const page of pages) {
+      const html = readPage(`${language}experience/${page}`);
+      assert.ok(html.includes("Responsibilities") || html.includes("Responsabilidades"), page);
+      assert.ok(!html.includes("This page is ready for the full case study"), page);
+    }
   }
-  assert.ok(html.includes("Better processes."));
-  assert.ok(html.includes("Stronger businesses."));
-  assert.ok(html.includes("/images/gracia-hero.jpg"));
-  assert.ok(readFileSync(new URL("images/gracia-hero.jpg", out)).length > 0);
-  assert.ok(html.includes("mailto:carolina.marchioni@gmail.com?subject=Project%20enquiry"));
-  assert.ok(!/<h1[^>]*>\s*Carolina Marchioni Reyes\s*<\/h1>/.test(html));
 });
 
-test("editorial homepage retains expandable service and career content", () => {
-  const html = readFileSync(new URL("index.html", out), "utf8");
-  for (const label of ["Digital Operations", "Process Improvement", "Fractional QA", "Quality Engineering", "More experience", "Technical training"]) {
-    assert.ok(html.includes(label), "Missing content: " + label);
+test("about and services routes export in English and Spanish", () => {
+  assert.ok(readPage("about.html").includes("A multidisciplinary profile"));
+  assert.ok(readPage("es/about.html").includes("Un perfil multidisciplinario"));
+  assert.ok(readPage("services.html").includes("Digital business consulting"));
+  assert.ok(readPage("es/services.html").includes("Consultoría de negocios digitales"));
+});
+
+test("immersive homepage photography is included in the static export", () => {
+  for (const image of [
+    "images/barcelona-panorama.webp",
+    "images/consulting-workspace.webp",
+    "images/shift-left.webp",
+  ]) {
+    assert.ok(readFileSync(new URL(image, out)).length > 0, `Missing image: ${image}`);
   }
-  assert.ok(html.includes("<details"));
-  assert.ok(html.includes("/images/chocon.jpg"));
-  assert.ok(readFileSync(new URL("images/chocon.jpg", out)).length > 0);
 });
