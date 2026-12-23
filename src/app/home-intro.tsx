@@ -4,19 +4,21 @@ import { copy, localizedPath, type Locale } from "@/lib/i18n";
 
 const content = {
   en: {
-    specialty: "Digital business management · Quality engineering",
-    headline: ["Better ways of working.", "Stronger businesses."],
-    description: "I help small and growing businesses consolidate their operations, improve processes and build the foundations for sustainable growth.",
+    specialty: "Digital Business Management · Quality Engineering",
+    headline: "Making progress intentional",
+    description: "I help growing businesses consolidate their operations, improve processes and build the foundations for sustainable growth",
     proof: [
-      ["10+ years", "Software quality assurance"],
-      ["4 years", "Small business management"],
-      ["Psychology", "Degree & university teaching qualification · UNLP"],
+      ["10+ years", "Software Quality Experience · ISTQB Certified"],
+      ["4 years", "Digital Business Management"],
+      ["Psychology", "Degree and Teaching Qualification · UNLP · Argentina"],
     ],
-    shiftKicker: "My approach · Shift Left",
-    shiftTitle: ["Look left.", "Think ahead."],
+    // EN
+    shiftKicker: "Shift Left Approach",
+    shiftTitle: ["Think left", "Think ahead"],
     shiftDescription: [
-      "Quality begins long before the final result.",
-      "I apply the Shift Left mindset to technology and business operations: identifying risks early, understanding people and designing processes that prevent problems rather than repeatedly solving them.",
+      "Quality begins long before the final result",
+      "By applying the Shift Left mindset, I help organisations address complexity at its source rather than manage its consequences",
+      "My approach focuses on identifying strengths and, understanding people and designing processes that prevent problems instead of repeatedly solving them",
     ],
     moreAbout: "More about me",
     panoramaAlt: "Panoramic Barcelona skyline and the Mediterranean Sea framed by trees",
@@ -24,18 +26,19 @@ const content = {
   },
   es: {
     specialty: "Gestión digital de negocios · Ingeniería de calidad",
-    headline: ["Mejores formas de trabajar.", "Negocios más sólidos."],
-    description: "Ayudo a pequeñas empresas y negocios en crecimiento a consolidar sus operaciones, mejorar sus procesos y sentar las bases de un crecimiento sostenible.",
+    headline: "Haciendo que el progreso sea intencional",
+    description: "Ayudo a negocios en crecimiento a consolidar sus operaciones, mejorar sus procesos y sentar las bases de un crecimiento sostenible",
     proof: [
-      ["Más de 10 años", "Aseguramiento de la calidad del software"],
+      ["Más de 10 años", "Aseguramiento de la calidad del software · Certificación ISTQB"],
       ["4 años", "Gestión de pequeños negocios"],
-      ["Psicología", "Licenciatura y profesorado · UNLP"],
+      ["Psicología", "Licenciatura y Profesorado · UNLP · Argentina"],
     ],
-    shiftKicker: "Mi enfoque · Shift Left",
-    shiftTitle: ["Mira a la izquierda.", "Anticípate."],
+    // ES
+    shiftKicker: "Enfoque Shift Left",
+    shiftTitle: ["Aplica Shift Left", "Anticípate"],
     shiftDescription: [
-      "La calidad empieza mucho antes del resultado final.",
-      "Aplico la filosofía Shift Left a la tecnología y a las operaciones de negocio: identificar riesgos a tiempo, comprender a las personas y diseñar procesos que prevengan problemas en lugar de resolverlos una y otra vez.",
+      "La calidad empieza mucho antes del resultado final",
+      "Mi enfoque traslada la filosofía Shift Left al ámbito tecnológico y empresarial, integrando la prevención de riesgos, la comprensión del factor humano y el diseño de procesos que aborden las causas de los problemas, no solo sus consecuencias",
     ],
     moreAbout: "Más sobre mí",
     panoramaAlt: "Panorámica de Barcelona y el mar Mediterráneo enmarcados por árboles",
@@ -55,7 +58,7 @@ export function HomeIntro({ locale }: { locale: Locale }) {
         <section className="immersive-wrap immersive-hero">
           <div className="immersive-message">
             <p className="immersive-kicker">{c.specialty}</p>
-            <h1>{c.headline[0]} <span>{c.headline[1]}</span></h1>
+            <h1>{c.headline}</h1>
             <p className="immersive-description">{c.description}</p>
             <div className="hero-actions">
               <Link href={localizedPath(locale, "/services")} className="primary-action">

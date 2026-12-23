@@ -14,11 +14,10 @@ export function HeroSection() {
         <div className="photo-hero-inner">
           <div className="photo-hero-copy">
             <h1 id="hero-title">
-              Better processes.<br />
-              <em>Stronger businesses.</em>
+              <em>Making progress intentional</em>
             </h1>
             <p className="consulting-lead">
-              Connecting people, technology and business operations.
+              Connecting people, technology and business operations
             </p>
             <SectionLink href="#expertise" className="photo-hero-cta">
               Explore my services <span aria-hidden="true">↓</span>
@@ -29,9 +28,9 @@ export function HeroSection() {
 
       <div className="photo-hero-followup">
         <dl className="consulting-proof" aria-label="Professional credentials">
-          <div><dt>10+ years</dt><dd>Software quality experience</dd></div>
-          <div><dt>4 years</dt><dd>Digital business management</dd></div>
-          <div><dt>Psychology &amp; teaching</dt><dd>University degrees · UNLP</dd></div>
+          <div><dt>10+ years</dt><dd>Software Quality Experience · ISTQB Certified</dd></div>
+          <div><dt>4 years</dt><dd>Digital Business Management</dd></div>
+          <div><dt>Psychology &amp; Teaching</dt><dd>University Degrees · UNLP · Argentina </dd></div>
         </dl>
         <div className="photo-service-paths" aria-label="Find the right support">
           <SectionLink href="#business-operations">
