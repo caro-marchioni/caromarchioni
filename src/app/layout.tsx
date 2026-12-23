@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Space_Grotesk } from "next/font/google";
-import Script from "next/script";
 import { HashScrollManager } from "@/app/hash-scroll-manager";
 import "./globals.css";
 
@@ -24,10 +23,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={spaceGrotesk.variable}>
-        <Script
-          src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
-          strategy="afterInteractive"
-        />
         <HashScrollManager />
         {children}
       </body>
