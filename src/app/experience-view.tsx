@@ -1,36 +1,23 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageShell } from "@/components/layout/PageShell";
-import { SecondaryNav } from "@/components/layout/SecondaryNav";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { getExperienceBySlug, resume } from "@/lib/resume";
+import { SecondaryNav } from "@/app/secondary-nav";
+import { copy, getResume, localizedPath, type Locale } from "@/lib/i18n";
 
-export function generateStaticParams() {
-  return resume.experience.map((item) => ({
-    slug: item.slug,
-  }));
-}
-
-type ExperiencePageProps = {
-  params: Promise<{
-    slug: string;
-  }>;
-};
-
-export default async function ExperiencePage({
-  params,
-}: ExperiencePageProps) {
-  const { slug } = await params;
-  const item = getExperienceBySlug(slug);
+export default function ExperienceView({ slug, locale }: { slug: string; locale: Locale }) {
+  const resume = getResume(locale);
+  const t = copy[locale];
+  const item = resume.experience.find((entry) => entry.slug === slug);
 
   if (!item) {
     notFound();
   }
 
   return (
-    <PageShell nav={<SecondaryNav />}>
+    <main className="gallery-shell editorial-shell min-h-screen">
+      <SecondaryNav locale={locale} />
+
       <section className="detail-page">
-        <Link href="/#experience" className="gallery-link detail-back-link">
+        <Link href={localizedPath(locale, "/") + "#experience"} className="gallery-link detail-back-link">
           <svg
             className="detail-back-icon"
             viewBox="0 0 24 24"
@@ -45,7 +32,7 @@ export default async function ExperiencePage({
               strokeLinejoin="round"
             />
           </svg>
-          Back to experience
+          {t.backPortfolio}
         </Link>
 
         <header className="detail-header">
@@ -56,19 +43,21 @@ export default async function ExperiencePage({
         </header>
 
         {item.responsibilities?.length ? (
-          <section className="detail-placeholder detail-responsibilities" aria-labelledby="responsibilities-title">
-            <h2 id="responsibilities-title">Responsibilities &amp; contributions</h2>
-            <ul className="detail-responsibilities-list">
+          <section className="detail-placeholder" aria-labelledby="responsibilities-title">
+            <h2 id="responsibilities-title">{t.responsibilities}</h2>
+            <ul className="detail-responsibilities">
               {item.responsibilities.map((responsibility) => (
                 <li key={responsibility}>{responsibility}</li>
               ))}
             </ul>
           </section>
         ) : null}
-
       </section>
 
-      <SiteFooter />
-    </PageShell>
+      <footer className="gallery-footer">
+        <span>&copy; {new Date().getFullYear()} {resume.name}</span>
+        <span>caromarchioni</span>
+      </footer>
+    </main>
   );
 }

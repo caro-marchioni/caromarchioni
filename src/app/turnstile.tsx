@@ -11,13 +11,15 @@ type TurnstileClient = {
     options: {
       sitekey: string;
       action: string;
-      theme: string;
+      theme: "dark";
+      language: "en" | "es";
+      size: "compact" | "flexible";
     }
   ) => string;
   remove: (widgetId: string) => void;
 };
 
-export function Turnstile() {
+export function Turnstile({ locale = "en" }: { locale?: "en" | "es" }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
 
@@ -34,12 +36,14 @@ export function Turnstile() {
       sitekey: SITE_KEY,
       action: "contact",
       theme: "dark",
+      language: locale,
+      size: containerRef.current.clientWidth < 300 ? "compact" : "flexible",
     });
 
     return () => {
       turnstile.remove(widgetId);
     };
-  }, [ready]);
+  }, [ready, locale]);
 
   return (
     <>
@@ -48,7 +52,7 @@ export function Turnstile() {
         strategy="afterInteractive"
         onReady={() => setReady(true)}
       />
-      <div ref={containerRef} />
+      <div ref={containerRef} className="contact-verification" />
     </>
   );
 }
