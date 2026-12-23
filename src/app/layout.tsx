@@ -10,9 +10,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Caro Marchioni | Digital Business Manager",
+  title: "Carolina Marchioni Reyes | Digital Operations & Quality Engineering",
   description:
-    "Caro Marchioni - digital business manager with a focus on product development and strategy",
+    "Remote digital operations, process improvement, fractional QA and quality engineering for founders and digital teams.",
 };
 
 export default function RootLayout({
