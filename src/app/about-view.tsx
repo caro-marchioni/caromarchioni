@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ExpertiseSection } from "@/app/expertise-section";
 import { SecondaryNav } from "@/app/secondary-nav";
 import { copy, getResume, localizedPath, type Locale } from "@/lib/i18n";
 
@@ -55,6 +56,8 @@ export default function AboutView({ locale }: { locale: Locale }) {
           </div>
         </section>
       </section>
+
+      <ExpertiseSection locale={locale} />
 
       <footer className="gallery-footer">
         <span>&copy; {new Date().getFullYear()} {resume.name}</span>

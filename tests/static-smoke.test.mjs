@@ -11,11 +11,11 @@ function readPage(path) {
 test("English homepage renders the immersive portfolio sections", () => {
   const html = readPage("index.html");
 
-  for (const id of ["top", "experience", "shift-left", "contact"]) {
+  for (const id of ["top", "services", "shift-left", "contact"]) {
     assert.ok(html.includes(`id="${id}"`), `Missing homepage section: ${id}`);
   }
   for (const content of [
-    "Better ways of working.",
+    "Making progress intentional",
     "Quality Engineering",
     "Digital Operations",
     "Let’s talk.",
@@ -31,10 +31,10 @@ test("Spanish homepage renders localized content and routes", () => {
 
   assert.ok(html.includes('<html lang="es"'));
   for (const content of [
-    "Mejores formas de trabajar.",
-    "Ingeniería de calidad",
+    "Haciendo que el progreso sea intencional",
+    "Diagnóstico de operaciones",
     "Hablemos.",
-    "/es/services",
+    "#services",
     "/es/about",
   ]) {
     assert.ok(html.includes(content), `Missing Spanish homepage content: ${content}`);
@@ -58,6 +58,12 @@ test("experience routes export in both languages with contribution details", () 
 
 test("about and services routes export in English and Spanish", () => {
   assert.ok(readPage("about.html").includes("A multidisciplinary profile"));
+  for (const page of ["about.html", "es/about.html"]) {
+    assert.ok(readPage(page).includes('id="experience"'));
+  }
+  for (const page of ["index.html", "es.html"]) {
+    assert.ok(!readPage(page).includes('id="experience"'));
+  }
   assert.ok(readPage("es/about.html").includes("Un perfil multidisciplinario"));
   assert.ok(readPage("services.html").includes("Digital business consulting"));
   assert.ok(readPage("es/services.html").includes("Consultoría de negocios digitales"));

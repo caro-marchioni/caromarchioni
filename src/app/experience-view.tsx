@@ -17,7 +17,7 @@ export default function ExperienceView({ slug, locale }: { slug: string; locale:
       <SecondaryNav locale={locale} />
 
       <section className="detail-page">
-        <Link href={localizedPath(locale, "/") + "#experience"} className="gallery-link detail-back-link">
+        <Link href={localizedPath(locale, "/about") + "#experience"} className="gallery-link detail-back-link">
           <svg
             className="detail-back-icon"
             viewBox="0 0 24 24"
