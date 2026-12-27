@@ -14,43 +14,43 @@ const content = {
     outcomes: [
       {
         title: "Less dependency on you",
-        description: "Clear workflows and ownership, so your team knows what to do next.",
+        description: "Clear workflows and ownership, so your team knows what to do next",
       },
       {
         title: "Fewer repeated mistakes",
-        description: "Build quality into everyday work, rather than fixing issues at the end.",
+        description: "Build quality into everyday work, rather than fixing issues at the end",
       },
       {
         title: "Room to grow",
-        description: "More visibility into delivery and capacity, without making everything more complicated.",
+        description: "More visibility into delivery and capacity, without making everything more complicated",
       },
     ],
-    ways: "Find the right level of support.",
+    ways: "Find the right level of support",
     offers: [
       {
         type: "Assessment",
-        title: "Operations Clarity Audit",
+        title: "Business Health Assessment",
         description: "Not sure where to start? Identify bottlenecks and decide what to improve first.",
         outputs: [
-          "Operational assessment",
-          "Prioritized recommendations",
-          "30-day action plan",
+        "A review of your processes, tools and how the team works together",
+        "A report on what is slowing work down",
+        "Priorities list and how to measure progress",
         ],
       },
       {
         type: "Implementation",
-        title: "Operations Improvement Sprint",
-        description: "Have a specific challenge? Turn it into a practical, maintainable improvement.",
+        title: "90-Day Improvement Programme",
+        description: "Tasks are taking up a lot of your team's time? Lets design the process, test it and measure how much can be improved in 90 days.",
         outputs: [
-          "One priority workflow redesigned",
+          "A new workflow your team can use",
           "Clear ownership and documentation",
-          "Pilot and team handover",
+          "A step-by-step guide and team training",
         ],
       },
       {
         type: "Ongoing partnership",
-        title: "Fractional DBM & Quality Engineering",
-        description: "Need experienced support without another full-time hire? Build consistency over time.",
+        title: "Fractional Consulting",
+        description: "Access experienced strategic, operational and technical support for your business. Adapt, improve and grow with ongoing expert guidance",
         outputs: [
           "Operations or software quality support",
           "Agreed priorities and progress reviews",
@@ -96,21 +96,21 @@ const content = {
         description: "Más visibilidad sobre la entrega y la capacidad del equipo, sin añadir complejidad.",
       },
     ],
-    ways: "Encuentra el apoyo que necesitas.",
+    ways: "Encuentra el apoyo que necesitas",
     offers: [
       {
         type: "Diagnóstico",
         title: "Diagnóstico de operaciones",
         description: "¿No sabes por dónde empezar? Identifica cuellos de botella y decide qué mejorar primero.",
         outputs: [
-          "Evaluación operativa",
-          "Recomendaciones priorizadas",
-          "Plan de acción de 30 días",
+        "Revisión de procesos, herramientas y cómo trabaja tu equipo",
+        "Informe sobre lo que ralentiza el trabajo",
+        "Lista de prioridades y cómo medir el progreso",
         ],
       },
       {
         type: "Implementación",
-        title: "Sprint de mejora operativa",
+        title: "Programa de mejora operativa",
         description: "¿Tienes un desafío concreto? Conviértelo en una mejora práctica y sostenible.",
         outputs: [
           "Rediseño de un proceso prioritario",
@@ -192,6 +192,7 @@ export function ServicesSection({
   const t = content[locale];
   const home = localizedPath(locale, "/");
   const contactHref = home + "#contact";
+  const offers = t.offers;
 
   return (
     <section
@@ -237,7 +238,7 @@ export function ServicesSection({
         <h2 id="engagement-title">{t.ways}</h2>
 
         <div className="services-grid">
-          {t.offers.map((offer) => (
+          {offers.map((offer) => (
             <article
               className="services-card"
               key={offer.title}
