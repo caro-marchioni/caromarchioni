@@ -120,7 +120,7 @@ const content = {
       },
       {
         type: "Colaboración continua",
-        title: "Gestión digital e ingeniería de calidad",
+        title: "Consultoría fraccionada",
         description: "¿Necesitas apoyo especializado sin otra contratación a tiempo completo? Mejora de forma continua.",
         outputs: [
           "Apoyo en operaciones o calidad de software",
