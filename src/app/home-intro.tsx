@@ -70,11 +70,13 @@ export function HomeIntro({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <section className="immersive-wrap immersive-proof" aria-label={locale === "en" ? "Professional background" : "Trayectoria profesional"}>
-          {c.proof.map(([title, detail]) => (
-            <div key={title}><strong>{title}</strong><p>{detail}</p></div>
-          ))}
-        </section>
+        <div className="immersive-proof-band">
+          <section className="immersive-wrap immersive-proof" aria-label={locale === "en" ? "Professional background" : "Trayectoria profesional"}>
+            {c.proof.map(([title, detail]) => (
+              <div key={title}><strong>{title}</strong><p>{detail}</p></div>
+            ))}
+          </section>
+        </div>
       </div>
 
     </>

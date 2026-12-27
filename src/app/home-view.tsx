@@ -3,14 +3,18 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { HomeIntro, ShiftLeftSection } from "@/app/home-intro";
-import { ServicesSection, ServicesOutcomes } from "@/app/services-view";
+import { ServicesSection, ServicesExpertise } from "@/app/services-view";
 import { GalleryNav } from "@/app/gallery-nav";
+import { SectionLink } from "@/app/section-link";
 import { Turnstile } from "@/app/turnstile";
 import { copy, getResume, type Locale } from "@/lib/i18n";
 
 export default function HomeView({ locale }: { locale: Locale }) {
   const resume = getResume(locale);
   const t = copy[locale];
+  const contactLabels: Record<string, string> = locale === "en"
+    ? { calendly: "Book a call", linkedin: "Connect on LinkedIn", instagram: "Follow on Instagram" }
+    : { calendly: "Reserva una llamada", linkedin: "Conecta en LinkedIn", instagram: "Sígueme en Instagram" };
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isThankYouOpen, setIsThankYouOpen] = useState(false);
   const [isSubmittingInquiry, setIsSubmittingInquiry] = useState(false);
@@ -89,45 +93,46 @@ export default function HomeView({ locale }: { locale: Locale }) {
 
       <ShiftLeftSection locale={locale} />
 
-      <div className="services-page consulting-shell">
-        <ServicesOutcomes locale={locale} />
+      <div id="expertise" className="services-page consulting-shell" data-nav-theme="light">
+        <ServicesExpertise locale={locale} />
       </div>
 
-      <section id="contact" className="contact-gallery">
+      <section id="contact" className="contact-gallery" aria-labelledby="home-contact-title">
         <div className="contact-panel">
-          <h2>{locale === "en" ? "Let’s talk." : "Hablemos."}</h2>
-          <p className="contact-intro">
-            {locale === "en" ? "Tell me about your business and where you need support." : "Cuéntame sobre tu negocio y en qué necesitas apoyo."}
-          </p>
-          <div className="contact-links">
+          <div className="contact-copy">
+            <h2 id="home-contact-title">{locale === "en" ? "Let’s talk." : "Hablemos."}</h2>
+            <p className="contact-intro">
+              {locale === "en" ? "Tell me about your business and where you need support." : "Cuéntame sobre tu negocio y en qué necesitas apoyo."}
+            </p>
             <button
               type="button"
               className="primary-action contact-primary-action"
               onClick={() => setIsContactOpen(true)}
             >
-              {t.getInTouch}
+              {t.getInTouch} <span aria-hidden="true">↗</span>
             </button>
-            <div className="contact-socials">
-              <p className="contact-socials-label">{t.contactOptions}</p>
-              <div className="contact-socials-list">
-                {resume.socials.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target={
-                      social.href.startsWith("mailto:") ? undefined : "_blank"
-                    }
-                    rel={
-                      social.href.startsWith("mailto:")
-                        ? undefined
-                        : "noopener noreferrer"
-                    }
-                    className="contact-social-link"
-                  >
-                    {social.label}
-                  </a>
-                ))}
-              </div>
+          </div>
+          <div className="contact-methods">
+            <h3>{locale === "en" ? "Other ways to connect" : "Otras formas de contacto"}</h3>
+            <div className="contact-socials-list">
+              {resume.socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={
+                    social.href.startsWith("mailto:") ? undefined : "_blank"
+                  }
+                  rel={
+                    social.href.startsWith("mailto:")
+                      ? undefined
+                      : "noopener noreferrer"
+                  }
+                  className="contact-social-link"
+                >
+                  {contactLabels[social.label.trim().toLowerCase()] ?? social.label}
+                  <span className="contact-arrow" aria-hidden="true">↗</span>
+                </a>
+              ))}
             </div>
           </div>
         </div>
@@ -226,7 +231,9 @@ export default function HomeView({ locale }: { locale: Locale }) {
 
       <footer className="gallery-footer">
         <span>&copy; {new Date().getFullYear()} {resume.name}</span>
-        <span>caromarchioni</span>
+        <SectionLink href="#top" className="footer-top-link">
+          {locale === "en" ? "Back to top" : "Volver arriba"} <span aria-hidden="true">↑</span>
+        </SectionLink>
       </footer>
     </main>
   );

@@ -182,6 +182,39 @@ export function ServicesOutcomes({ locale }: { locale: Locale }) {
 
 // Services introduction and service cards
 
+export function ServicesExpertise({ locale }: { locale: Locale }) {
+  const t = content[locale];
+
+  return (
+  <section
+    className="services-expertise"
+    aria-labelledby="specialization-title"
+  >
+    <div className="services-expertise-intro">
+      <h2 id="specialization-title">{t.focus}</h2>
+
+      <p>{t.proof}</p>
+
+      <SectionLink
+        href={localizedPath(locale, "/about") + "#experience"}
+        className="services-text-link"
+      >
+        {t.workLink} <span aria-hidden="true">↗</span>
+      </SectionLink>
+    </div>
+
+    <div className="services-tracks">
+      {t.tracks.map((track) => (
+        <article key={track.title}>
+          <h3>{track.title}</h3>
+          <p>{track.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+);
+}
+
 export function ServicesSection({
   locale,
   embedded = false,
@@ -194,40 +227,17 @@ export function ServicesSection({
   const contactHref = home + "#contact";
   const offers = t.offers;
 
+
+
   return (
     <section
       id="services"
+      data-nav-theme={embedded ? "light" : undefined}
       className="services-page consulting-shell"
       aria-label={t.label}
     >
-      {/* Two disciplines. One approach. */}
-
-      <section
-        className="services-expertise"
-        aria-labelledby="specialization-title"
-      >
-        <div className="services-expertise-intro">
-          <h2 id="specialization-title">{t.focus}</h2>
-
-          <p>{t.proof}</p>
-
-          <SectionLink
-            href={localizedPath(locale, "/about") + "#experience"}
-            className="services-text-link"
-          >
-            {t.workLink} <span aria-hidden="true">↗</span>
-          </SectionLink>
-        </div>
-
-        <div className="services-tracks">
-          {t.tracks.map((track) => (
-            <article key={track.title}>
-              <h3>{track.title}</h3>
-              <p>{track.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      {/* Expertise — standalone Services page */}
+      {!embedded && <ServicesExpertise locale={locale} />}
 
       {/* Find the right level of support. */}
 
@@ -270,6 +280,7 @@ export function ServicesSection({
           ))}
         </div>
       </section>
+
 
       {/* Outcomes on standalone Services page only */}
 
