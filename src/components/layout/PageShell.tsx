@@ -13,7 +13,7 @@ export function PageShell({
 }: PageShellProps) {
   return (
     <main
-      className={`gallery-shell min-h-screen bg-[#f7f4ee] text-[#1b2522]${
+      className={`gallery-shell min-h-screen bg-[#FBFAF8] text-[#222222]${
         overflowHidden ? " overflow-hidden" : ""
       }`}
     >

@@ -62,7 +62,7 @@ export function GalleryNav({ locale }: { locale: Locale }) {
         <SectionLink href="#top" className="gallery-nav-control gallery-nav-mark" aria-label={t.backTop}>
           CMR
         </SectionLink>
-        <span className="editorial-wordmark">Carolina Marchioni Reyes</span>
+        <span className="editorial-wordmark">Caro Marchioni Reyes</span>
       </div>
       <div className="gallery-nav-actions">
         <LanguageToggle locale={locale} />
