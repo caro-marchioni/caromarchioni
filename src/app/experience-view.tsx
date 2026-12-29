@@ -1,6 +1,7 @@
 import { SectionLink } from "@/app/section-link";
 import { notFound } from "next/navigation";
 import { GalleryNav } from "@/app/gallery-nav";
+import { GalleryFooter } from "@/app/gallery-footer";
 import { copy, getResume, localizedPath, type Locale } from "@/lib/i18n";
 
 export default function ExperienceView({ slug, locale }: { slug: string; locale: Locale }) {
@@ -13,7 +14,7 @@ export default function ExperienceView({ slug, locale }: { slug: string; locale:
   }
 
   return (
-    <main className="gallery-shell editorial-shell min-h-screen">
+    <main className="gallery-shell editorial-shell min-h-screen" id="top">
       <GalleryNav locale={locale} current="experience" />
 
       <section className="detail-page" id="main-content" tabIndex={-1}>
@@ -54,10 +55,7 @@ export default function ExperienceView({ slug, locale }: { slug: string; locale:
         ) : null}
       </section>
 
-      <footer className="gallery-footer">
-        <span>&copy; {new Date().getFullYear()} {resume.name}</span>
-        <span>caromarchioni</span>
-      </footer>
+      <GalleryFooter locale={locale} secondaryText="caromarchioni" />
     </main>
   );
 }

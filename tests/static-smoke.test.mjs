@@ -173,3 +173,48 @@ test("all service CTAs link directly to the localized contact page", () => {
     }
   }
 });
+
+test("all pages provide localized back-to-top footer navigation", () => {
+
+  for (const file of readdirSync(out, { recursive: true })) {
+    if (!file.endsWith(".html") || file === "404.html") continue;
+
+    const html = readPage(file);
+    const spanish = file === "es.html" || file.startsWith("es/");
+    const topLabel = spanish ? "Volver arriba" : "Back to top";
+
+    const footer = html.match(
+      /<footer\b[^>]*class="gallery-footer"[^>]*>[\s\S]*?<\/footer>/i
+    )?.[0];
+
+    assert.ok(footer, `Missing footer in ${file}`);
+    assert.equal(
+      [...html.matchAll(/\bid="top"/g)].length,
+      1,
+      `Expected a unique top anchor in ${file}`
+    );
+
+    assert.ok(footer.includes('href="#top"'), file);
+    assert.ok(footer.includes(topLabel), file);
+    assert.ok(!footer.includes("footer-home-link"), file);
+  }
+});
+
+test("contact pages provide localized back-to-home navigation", () => {
+  const prefix = process.env.GITHUB_ACTIONS === "true" ? "/caromarchioni" : "";
+
+  for (const [page, home, label] of [
+    ["contact.html", "/", "Back to homepage"],
+    ["es/contact.html", "/es", "Volver al inicio"]
+  ]) {
+    const html = readPage(page);
+
+    const link = html.match(
+      /<a\b[^>]*class="detail-back-link"[^>]*>[\s\S]*?<\/a>/i
+    )?.[0];
+
+    assert.ok(link, `Missing back link in ${page}`);
+    assert.ok(link.includes(`href="${prefix}${home}"`), page);
+    assert.ok(link.includes(label), page);
+  }
+});

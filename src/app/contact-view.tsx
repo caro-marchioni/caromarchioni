@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { ContactQuestionnaire } from "@/components/contact/ContactQuestionnaire";
 import { GalleryNav } from "@/app/gallery-nav";
-import { getResume, type Locale } from "@/lib/i18n";
+import { GalleryFooter } from "@/app/gallery-footer";
+import { copy, localizedPath, type Locale } from "@/lib/i18n";
 
 const content = {
   en: {
@@ -23,13 +25,30 @@ const content = {
 
 export default function ContactView({ locale }: { locale: Locale }) {
   const t = content[locale];
-  const resume = getResume(locale);
 
   return (
     <div className="gallery-shell contact-page-shell" id="top">
       <GalleryNav locale={locale} current="contact" />
 
       <main className="contact-page" id="main-content" tabIndex={-1}>
+        <Link href={localizedPath(locale, "/")} className="detail-back-link">
+          <svg
+            className="detail-back-icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M15 5 8 12l7 7"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          {copy[locale].backHome}
+        </Link>
+
         <header className="contact-page-intro">
           <p className="gallery-kicker">{t.kicker}</p>
           <h1>{t.title}</h1>
@@ -46,12 +65,7 @@ export default function ContactView({ locale }: { locale: Locale }) {
         </section>
       </main>
 
-      <footer className="gallery-footer">
-        <span>
-          &copy; {new Date().getFullYear()} {resume.name}
-        </span>
-        <span>Making progress intentional.</span>
-      </footer>
+      <GalleryFooter locale={locale} secondaryText="Making progress intentional." />
     </div>
   );
 }

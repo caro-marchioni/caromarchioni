@@ -66,3 +66,27 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; }
 }
+
+.gallery-footer {
+  align-items: center;
+}
+
+.gallery-footer-links {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.gallery-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+}
+
+.gallery-footer-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

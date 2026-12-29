@@ -1,13 +1,11 @@
 import { HomeIntro, ShiftLeftSection } from "@/app/home-intro";
 import { ServicesSection, ServicesExpertise } from "@/app/services-view";
 import { GalleryNav } from "@/app/gallery-nav";
-import { SectionLink } from "@/app/section-link";
+import { GalleryFooter } from "@/app/gallery-footer";
 import { ContactSection } from "@/components/home/ContactSection";
-import { copy, getResume, type Locale } from "@/lib/i18n";
+import { type Locale } from "@/lib/i18n";
 
 export default function HomeView({ locale }: { locale: Locale }) {
-  const resume = getResume(locale);
-  const t = copy[locale];
 
   return (
     <main className="gallery-shell editorial-shell immersive-homepage min-h-screen">
@@ -26,12 +24,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
 
       <ContactSection locale={locale} />
 
-      <footer className="gallery-footer">
-        <span>&copy; {new Date().getFullYear()} {resume.name}</span>
-        <SectionLink href="#top" className="footer-top-link">
-          {t.backTop} <span aria-hidden="true">↑</span>
-        </SectionLink>
-      </footer>
+      <GalleryFooter locale={locale} />
     </main>
   );
 }
