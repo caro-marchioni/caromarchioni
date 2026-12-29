@@ -11,6 +11,32 @@ function github(endpoint, ...options) {
 }
 
 async function probe(route) {
+  const redirects = new Map([
+    ["/services", "/#services"],
+    ["/services/", "/#services"],
+    ["/services.html", "/#services"],
+    ["/es/services", "/es#services"],
+    ["/es/services/", "/es#services"],
+    ["/es/services.html", "/es#services"]
+  ]);
+
+  if (redirects.has(route)) {
+    const response = await fetch(origin + route, {
+      redirect: "manual",
+      signal: AbortSignal.timeout(12000),
+    });
+
+    const location = response.headers.get("Location");
+
+    if (response.status !== 301 || !location ||
+        new URL(location, origin).href !== origin + redirects.get(route)) {
+      throw new Error("Unexpected redirect");
+    }
+
+    console.log(route, response.status, location, "OK");
+    return;
+  }
+
   const response = await fetch(origin + route, {
     redirect: "error",
     signal: AbortSignal.timeout(12000),
@@ -44,7 +70,13 @@ async function check() {
   }
   if (production) {
     console.log("Live routing checks (independent of build status)");
-    const routes = ["/", "/es", "/about", "/es/about", "/services", "/es/services", "/api/contact"];
+    const routes = [
+      "/", "/es", "/about", "/es/about",
+      "/contact", "/es/contact",
+      "/services", "/services/", "/services.html",
+      "/es/services", "/es/services/", "/es/services.html",
+      "/api/contact"
+    ];
     await Promise.all(routes.map(async route => {
       try {
         await probe(route);

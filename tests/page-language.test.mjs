@@ -19,5 +19,5 @@ test("missing root lang fails even with similar attributes and localized links",
 
 test("matching root language passes in both locales", () => {
   assert.equal(hasExpectedLanguage(page('lang="en"'), "/"), true);
-  assert.equal(hasExpectedLanguage(page("class='site' lang='es'"), "/es/services"), true);
+  assert.equal(hasExpectedLanguage(page("class='site' lang='es'"), "/es/about"), true);
 });

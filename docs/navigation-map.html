@@ -22,13 +22,13 @@
       text-align:center;padding:12px;font-weight:600;position:relative
     }
     #cmr-navigation .hub small {display:block;font-weight:400;font-size:12px;margin-top:3px}
-    #cmr-navigation .tree {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;padding-top:38px}
+    #cmr-navigation .tree {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;padding-top:38px}
     #cmr-navigation .tree:before,#cmr-navigation .tree:after,
     #cmr-navigation .branch:before,#cmr-navigation .step:before {
       content:"";position:absolute;background:var(--wire)
     }
     #cmr-navigation .tree:before {height:19px;width:1px;left:50%;top:0}
-    #cmr-navigation .tree:after {height:1px;top:18px;left:12.5%;right:12.5%}
+    #cmr-navigation .tree:after {height:1px;top:18px;left:16.6667%;right:16.6667%}
     #cmr-navigation .branch {position:relative;padding:0 5px;min-width:0;--tone:var(--pages)}
     #cmr-navigation .branch:before {height:20px;width:1px;top:-20px;left:50%}
     #cmr-navigation .contact {--tone:var(--contact)}
@@ -88,22 +88,12 @@
         <div class="step">Role details<small>Responsibilities</small><span class="jump">↩ Selected card</span></div>
       </div>
     </section>
-    <section class="branch">
-      <div class="node"><b>Services</b><span class="route">/services</span></div>
-      <div class="children">
-        <div class="step">Consulting expertise<span class="jump">→ Experience grid</span></div>
-        <div class="step">3 service offers<small>Assessment<br>Implementation<br>Ongoing support</small><span class="jump contact">→ Contact</span></div>
-        <div class="step">Outcomes</div>
-        <div class="step">Let’s talk<span class="jump contact">→ Contact</span></div>
-      </div>
-    </section>
     <section class="branch contact">
-      <div class="node"><b>Contact</b><span class="route">/#contact</span></div>
+      <div class="node"><b>Contact</b><span class="route">/contact</span></div>
       <div class="children">
-        <div class="step">Get in touch<small>Enquiry form</small><span class="jump">↩ Close or Esc</span></div>
-        <div class="step">Send enquiry<small>Thank you</small><span class="jump">↑ Top of Home</span></div>
-        <div class="step">Book a call<span class="jump">↗ Calendly</span></div>
-        <div class="step">Connect<span class="jump">↗ LinkedIn</span></div>
+        <div class="step">Business questionnaire<small>3 steps</small></div>
+        <div class="step">Send enquiry<small>Confirmation message</small></div>
+        
       </div>
     </section>
   </div>

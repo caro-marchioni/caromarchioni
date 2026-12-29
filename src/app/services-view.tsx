@@ -1,7 +1,6 @@
 
-import { GalleryNav } from "@/app/gallery-nav";
 import { SectionLink } from "@/app/section-link";
-import { getResume, localizedPath, type Locale } from "@/lib/i18n";
+import { localizedPath, type Locale } from "@/lib/i18n";
 
 const content = {
   en: {
@@ -152,34 +151,6 @@ const content = {
   },
 };
 
-// Business outcomes
-// More clarity. Less friction.
-
-export function ServicesOutcomes({ locale }: { locale: Locale }) {
-  const t = content[locale];
-
-  return (
-    <section
-      className="services-outcomes"
-      aria-labelledby="outcomes-title"
-    >
-      <h2 id="outcomes-title">{t.outcomesTitle}</h2>
-
-      <div className="services-outcomes-grid">
-        {t.outcomes.map((outcome) => (
-          <article key={outcome.title}>
-            <span className="services-check" aria-hidden="true">
-              ✓
-            </span>
-            <h3>{outcome.title}</h3>
-            <p>{outcome.description}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 // Services introduction and service cards
 
 export function ServicesExpertise({ locale }: { locale: Locale }) {
@@ -235,14 +206,6 @@ export function ServicesSection({
       className="services-page consulting-shell"
       aria-label={t.label}
     >
-      {/* Expertise — standalone Services page */}
-      {!embedded && (
-        <>
-          <h1 id="main-content" tabIndex={-1}>{t.label}</h1>
-          <ServicesExpertise locale={locale} />
-        </>
-      )}
-
       {/* Find the right level of support. */}
 
       <section
@@ -283,56 +246,6 @@ export function ServicesSection({
           ))}
         </div>
       </section>
-
-
-      {/* Outcomes on standalone Services page only */}
-
-      {!embedded && <ServicesOutcomes locale={locale} />}
-
-      {/* Contact on standalone Services page only */}
-
-      {!embedded && (
-        <section
-          className="services-contact"
-          aria-labelledby="services-contact-title"
-        >
-          <div>
-            <h2 id="services-contact-title">
-              {t.contactHeading}
-            </h2>
-            <p>{t.working}</p>
-          </div>
-
-          <SectionLink
-            href={contactHref}
-            className="services-button"
-          >
-            {t.contactButton}{" "}
-            <span aria-hidden="true">↗</span>
-          </SectionLink>
-        </section>
-      )}
     </section>
-  );
-}
-
-// Standalone Services page
-
-export default function ServicesView({ locale }: { locale: Locale }) {
-  const resume = getResume(locale);
-
-  return (
-    <main className="gallery-shell editorial-shell consulting-shell min-h-screen">
-      <GalleryNav locale={locale} current="services" />
-
-      <ServicesSection locale={locale} />
-
-      <footer className="gallery-footer">
-        <span>
-          &copy; {new Date().getFullYear()} {resume.name}
-        </span>
-        <span>caromarchioni</span>
-      </footer>
-    </main>
   );
 }
