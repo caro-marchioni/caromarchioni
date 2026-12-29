@@ -1,16 +1,11 @@
+import { validBody } from "./fixtures/contact-submission.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../worker/index.mjs";
 
 const origin = "https://caromarchionireyes.com";
 
-const validBody = {
-  firstName: "Test",
-  lastName: "User",
-  email: "test@example.com",
-  message: "Testing the contact form.",
-  token: "test-token"
-};
+
 
 function request(body = validBody, options = {}) {
   return new Request(`${origin}/api/contact`, {
@@ -62,7 +57,7 @@ test("sends a valid contact enquiry", async t => {
   assert.equal(sent.length, 1);
   assert.equal(sent[0].to, "carolina.marchioni@gmail.com");
   assert.equal(sent[0].from, "info@caromarchionireyes.com");
-  assert.equal(sent[0].replyTo, validBody.email);
+  assert.equal(sent[0].replyTo, validBody.answers.email);
 });
 
 test("rejects GET requests", async t => {
@@ -97,7 +92,7 @@ test("rejects an invalid email", async t => {
   const { env, sent } = setup(t);
 
   const response = await worker.fetch(
-    request({ ...validBody, email: "invalid" }),
+    request({ ...validBody, answers: { ...validBody.answers, email: "invalid" } }),
     env
   );
 
@@ -105,11 +100,11 @@ test("rejects an invalid email", async t => {
   assert.equal(sent.length, 0);
 });
 
-test("rejects an empty message", async t => {
+test("rejects an empty business description", async t => {
   const { env, sent } = setup(t);
 
   const response = await worker.fetch(
-    request({ ...validBody, message: "" }),
+    request({ ...validBody, answers: { ...validBody.answers, businessDescription: "" } }),
     env
   );
 
@@ -117,11 +112,11 @@ test("rejects an empty message", async t => {
   assert.equal(sent.length, 0);
 });
 
-test("rejects messages exceeding 2000 characters", async t => {
+test("rejects business descriptions exceeding 1500 characters", async t => {
   const { env } = setup(t);
 
   const response = await worker.fetch(
-    request({ ...validBody, message: "a".repeat(2001) }),
+    request({ ...validBody, answers: { ...validBody.answers, businessDescription: "a".repeat(1501) } }),
     env
   );
 
@@ -182,4 +177,150 @@ test("preserves static website routing", async t => {
 
   assert.equal(response.status, 200);
   assert.equal(await response.text(), "Static website");
+});
+
+test("includes English questionnaire content in the email", async t => {
+  const { env, sent } = setup(t);
+  const response = await worker.fetch(request(), env);
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { success: true });
+  assert.equal(sent.length, 1);
+  assert.ok(sent[0].text.includes("Language: en"));
+  assert.ok(sent[0].text.includes(validBody.answers.companyName));
+  assert.ok(sent[0].text.includes(validBody.answers.businessDescription));
+});
+
+test("includes Spanish questionnaire content in the email", async t => {
+  const { env, sent } = setup(t);
+  const response = await worker.fetch(
+    request({ ...validBody, locale: "es" }),
+    env
+  );
+
+  assert.equal(response.status, 200);
+  assert.equal(sent.length, 1);
+  assert.ok(sent[0].text.includes("Language: es"));
+  assert.ok(sent[0].text.includes(validBody.answers.companyName));
+});
+
+test("formats questionnaire option labels in the email", async t => {
+  const { env, sent } = setup(t);
+  const { default: questionnaire } = await import(
+    "../src/lib/contact-questionnaire.json",
+    { with: { type: "json" } }
+  );
+
+  const response = await worker.fetch(request(), env);
+
+  assert.equal(response.status, 200);
+
+  for (const step of questionnaire) {
+    for (const question of step.questions) {
+      assert.ok(sent[0].text.includes(question.label.en));
+
+      if (!question.options) continue;
+
+      const answer = validBody.answers[question.id];
+      const values = Array.isArray(answer) ? answer : [answer];
+
+      for (const option of question.options) {
+        if (values.includes(option.value)) {
+          assert.ok(sent[0].text.includes(option.label.en));
+        }
+      }
+    }
+  }
+});
+
+test("excludes security credentials from the email", async t => {
+  const { env, sent } = setup(t);
+  const response = await worker.fetch(request(), env);
+
+  assert.equal(response.status, 200);
+  assert.equal(sent[0].text.includes(validBody.token), false);
+  assert.equal(sent[0].text.includes(env.TURNSTILE_SECRET_KEY), false);
+});
+
+test("rejects a mismatched Turnstile hostname", async t => {
+  const { env, sent } = setup(t);
+
+  fetch.mock.mockImplementation(async () =>
+    Response.json({
+      success: true,
+      hostname: "example.com",
+      action: "contact"
+    })
+  );
+
+  const response = await worker.fetch(request(), env);
+
+  assert.equal(response.status, 403);
+  assert.equal(sent.length, 0);
+});
+
+test("handles a missing Turnstile secret", async t => {
+  const { env, sent } = setup(t, {
+    TURNSTILE_SECRET_KEY: undefined
+  });
+
+  const response = await worker.fetch(request(), env);
+
+  assert.equal(response.status, 503);
+  assert.equal(sent.length, 0);
+});
+
+test("rejects malformed JSON", async t => {
+  const { env, sent } = setup(t);
+  const response = await worker.fetch(
+    request(validBody, { body: "invalid-json" }),
+    env
+  );
+
+  assert.equal(response.status, 400);
+  assert.equal(sent.length, 0);
+});
+
+test("rejects unsupported content types", async t => {
+  const { env, sent } = setup(t);
+  const response = await worker.fetch(
+    request(validBody, {
+      headers: {
+        "Content-Type": "text/plain",
+        Origin: origin
+      }
+    }),
+    env
+  );
+
+  assert.equal(response.status, 415);
+  assert.equal(sent.length, 0);
+});
+
+test("rejects oversized requests", async t => {
+  const { env, sent } = setup(t);
+  const response = await worker.fetch(
+    request(validBody, { body: "a".repeat(49153) }),
+    env
+  );
+
+  assert.equal(response.status, 413);
+  assert.equal(sent.length, 0);
+});
+
+test("rejects legacy contact submissions", async t => {
+  const { env, sent } = setup(t);
+  const response = await worker.fetch(
+    request({
+      firstName: "Jane",
+      lastName: "Smith",
+      email: "jane@example.com",
+      message: "Legacy enquiry",
+      token: "test-token"
+    }),
+    env
+  );
+
+  assert.equal(response.status, 400);
+  assert.equal(sent.length, 0);
 });

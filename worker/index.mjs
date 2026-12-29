@@ -1,7 +1,10 @@
+import { validateContactSubmission } from "./contact-validation.mjs";
+import questionnaire from "../src/lib/contact-questionnaire.json" with { type: "json" };
+
 const DOMAIN = "caromarchionireyes.com";
 const RECIPIENT = "carolina.marchioni@gmail.com";
 const SENDER = `info@${DOMAIN}`;
-const MAX_BODY_BYTES = 16384;
+const MAX_BODY_BYTES = 49152;
 
 function json(data, status = 200) {
   return Response.json(data, {
@@ -61,33 +64,12 @@ export default {
       return json({ error: "Invalid request" }, 400);
     }
 
-    if (!data || typeof data !== "object" || Array.isArray(data)) {
-      return json({ error: "Invalid request" }, 400);
-    }
-
-    const { firstName, lastName, email, message, token } = data;
-
-    if (
-      [firstName, lastName, email, message, token]
-        .some(value => typeof value !== "string")
-    ) {
-      return json({ error: "Invalid form fields" }, 400);
-    }
-
-    if (
-      !firstName.trim() ||
-      firstName.length > 100 ||
-      !lastName.trim() ||
-      lastName.length > 100 ||
-      email.length > 254 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-      !message.trim() ||
-      message.length > 2000 ||
-      !token ||
-      token.length > 2048
-    ) {
+    const validation = validateContactSubmission(data);
+    if (!validation.valid) {
       return json({ error: "Please check your form fields." }, 400);
     }
+
+    const { answers, locale, token } = validation.data;
 
     if (!env.TURNSTILE_SECRET_KEY) {
       return json({ error: "Service temporarily unavailable." }, 503);
@@ -128,16 +110,25 @@ export default {
       await env.EMAIL.send({
         from: SENDER,
         to: RECIPIENT,
-        replyTo: email,
+        replyTo: answers.email,
         subject: "New website enquiry",
         text: [
           "New enquiry from caromarchionireyes.com",
-          "",
-          `Name: ${firstName.trim()} ${lastName.trim()}`,
-          `Email: ${email}`,
-          "",
-          "Message:",
-          message.trim()
+          `Language: ${locale}`,
+          ...questionnaire.flatMap(step => [
+            "",
+            step.title[locale],
+            ...step.questions.flatMap(question => {
+              const answer = answers[question.id];
+              const label = value => question.options?.find(
+                option => option.value === value
+              )?.label[locale] ?? value;
+              const text = Array.isArray(answer)
+                ? answer.map(label).join(", ")
+                : label(answer);
+              return ["", question.label[locale], text || "—"];
+            })
+          ])
         ].join("\n")
       });
 
