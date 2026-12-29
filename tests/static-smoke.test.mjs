@@ -318,3 +318,32 @@ test("global navigation identifies the current About or Contact page", () => {
     );
   }
 });
+
+test("all service cards are fully clickable localized contact links", () => {
+  const prefix = process.env.GITHUB_ACTIONS === "true" ? "/caromarchioni" : "";
+
+  for (const [page, destination, label] of [
+    ["index.html", "/contact", "Discuss this service"],
+    ["es.html", "/es/contact", "Consultar sobre este servicio"]
+  ]) {
+    const html = readPage(page);
+
+    const cards = [...html.matchAll(
+      /<a\b[^>]*class="services-card"[^>]*>[\s\S]*?<\/a>/gi
+    )].map(match => match[0]);
+
+    assert.equal(cards.length, 3, page);
+
+    for (const card of cards) {
+      assert.ok(card.includes(`href="${prefix}${destination}"`), page);
+      assert.ok(card.includes(`aria-label="${label}`), page);
+      assert.ok(card.includes('class="services-type"'), page);
+      assert.ok(card.includes("<h3"), page);
+      assert.ok(card.includes('class="services-description"'), page);
+      assert.ok(card.includes("<ul"), page);
+      assert.ok(card.includes("<li"), page);
+      assert.ok(card.includes('class="services-text-link"'), page);
+      assert.equal([...card.matchAll(/<a\b/gi)].length, 1, "Nested link");
+    }
+  }
+});

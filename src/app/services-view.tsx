@@ -215,8 +215,10 @@ export function ServicesSection({
 
         <div className="services-grid">
           {offers.map((offer) => (
-            <article
+            <SectionLink
+              href={contactHref}
               className="services-card"
+              aria-label={`${discuss} – ${offer.title}`}
               key={offer.title}
             >
               <p className="services-type">{offer.type}</p>
@@ -233,15 +235,11 @@ export function ServicesSection({
                 ))}
               </ul>
 
-              <SectionLink
-                href={contactHref}
-                aria-label={`${discuss} – ${offer.title}`}
-                className="services-text-link"
-              >
+              <span className="services-text-link">
                 {discuss}{" "}
                 <span aria-hidden="true">↗</span>
-              </SectionLink>
-            </article>
+              </span>
+            </SectionLink>
           ))}
         </div>
       </section>
