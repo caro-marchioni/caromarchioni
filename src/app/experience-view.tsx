@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SecondaryNav } from "@/app/secondary-nav";
+import { GalleryNav } from "@/app/gallery-nav";
 import { copy, getResume, localizedPath, type Locale } from "@/lib/i18n";
 
 export default function ExperienceView({ slug, locale }: { slug: string; locale: Locale }) {
@@ -14,7 +14,7 @@ export default function ExperienceView({ slug, locale }: { slug: string; locale:
 
   return (
     <main className="gallery-shell editorial-shell min-h-screen">
-      <SecondaryNav locale={locale} />
+      <GalleryNav locale={locale} current="experience" />
 
       <section className="detail-page">
         <Link href={localizedPath(locale, "/about") + "#experience"} className="gallery-link detail-back-link">

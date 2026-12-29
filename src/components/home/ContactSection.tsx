@@ -9,8 +9,8 @@ export function ContactSection({ locale }: { locale: Locale }) {
   const resume = getResume(locale);
   const t = copy[locale];
   const contactLabels: Record<string, string> = locale === "en"
-    ? { calendly: "Book a call", linkedin: "Connect on LinkedIn", instagram: "Follow on Instagram" }
-    : { calendly: "Reserva una llamada", linkedin: "Conecta en LinkedIn", instagram: "Sígueme en Instagram" };
+    ? { calendly: "Book a call", linkedin: "Connect on LinkedIn" }
+    : { calendly: "Reserva una llamada", linkedin: "Conecta en LinkedIn" };
   const form = useContactForm(locale);
 
   return (

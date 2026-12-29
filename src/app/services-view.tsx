@@ -1,5 +1,5 @@
 
-import { SecondaryNav } from "@/app/secondary-nav";
+import { GalleryNav } from "@/app/gallery-nav";
 import { SectionLink } from "@/app/section-link";
 import { getResume, localizedPath, type Locale } from "@/lib/i18n";
 
@@ -30,7 +30,7 @@ const content = {
       {
         type: "Assessment",
         title: "Business Health Assessment",
-        description: "Not sure where to start? Identify bottlenecks and decide what to improve first.",
+        description: "Not sure where to begin? Lets work together to identify bottlenecks and decide what to improve first and set a 30 days plan to get started.",
         outputs: [
         "A review of your processes, tools and how the team works together",
         "A report on what is slowing work down",
@@ -320,7 +320,7 @@ export default function ServicesView({ locale }: { locale: Locale }) {
 
   return (
     <main className="gallery-shell editorial-shell consulting-shell min-h-screen">
-      <SecondaryNav locale={locale} current="services" />
+      <GalleryNav locale={locale} current="services" />
 
       <ServicesSection locale={locale} />
 

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
+import { hasExpectedLanguage } from "../scripts/page-language.mjs";
 
 const out = new URL("../out/", import.meta.url);
 
@@ -11,6 +12,7 @@ function readPage(path) {
 test("English homepage renders the immersive portfolio sections", () => {
   const html = readPage("index.html");
 
+  assert.ok(hasExpectedLanguage(html, "/"));
   for (const id of ["top", "services", "shift-left", "contact"]) {
     assert.ok(html.includes(`id="${id}"`), `Missing homepage section: ${id}`);
   }
@@ -29,7 +31,7 @@ test("English homepage renders the immersive portfolio sections", () => {
 test("Spanish homepage renders localized content and routes", () => {
   const html = readPage("es.html");
 
-  assert.ok(html.includes('<html lang="es"'));
+  assert.ok(hasExpectedLanguage(html, "/es"));
   for (const content of [
     "Haciendo que el progreso sea intencional",
     "Diagnóstico de operaciones",
@@ -57,14 +59,19 @@ test("experience routes export in both languages with contribution details", () 
 });
 
 test("about and services routes export in English and Spanish", () => {
-  assert.ok(readPage("about.html").includes("A multidisciplinary profile"));
+  assert.ok(!readPage("about.html").includes("A multidisciplinary profile"));
   for (const page of ["about.html", "es/about.html"]) {
-    assert.ok(readPage(page).includes('id="experience"'));
+    const html = readPage(page);
+    assert.ok(html.includes('class="detail-summary"'));
+    assert.ok(!html.includes('id="about-expertise"'));
+    assert.ok(!html.includes('class="skill-dial"'));
+    assert.ok(html.includes('id="experience"'));
+    assert.ok(html.includes('class="experience-grid"'));
   }
   for (const page of ["index.html", "es.html"]) {
     assert.ok(!readPage(page).includes('id="experience"'));
   }
-  assert.ok(readPage("es/about.html").includes("Un perfil multidisciplinario"));
+  assert.ok(!readPage("es/about.html").includes("Un perfil multidisciplinario"));
   assert.ok(readPage("services.html").includes("Digital business consulting"));
   assert.ok(readPage("es/services.html").includes("Consultoría de negocios digitales"));
 });

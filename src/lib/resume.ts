@@ -19,28 +19,20 @@ type ResumeProfile = {
   eyebrow: string;
   heroHeading: string;
   title: string;
-  aboutSummary: string;
-  aboutHighlights: string[];
+  aboutSummary: string[];
   email: string;
   socials: SocialLink[];
   experience: ExperienceItem[];
-  skills: string[];
-  highlights?: string[];
 };
 
 export const resume: ResumeProfile = {
-  name: "Carolina Marchioni Reyes",
-  eyebrow: "People-centered business & operations support",
+  name: "Caro Marchioni Reyes",
+  eyebrow: "Digital Business Manager & Quality Engineer",
   heroHeading: "Helping small & medium businesses thrive",
   title:
-    "I help business owners and growing teams improve processes, strengthen client experience and bring more structure to daily operations.",
-  aboutSummary:
-    "I work across operations, quality, client experience, and team support, with experience spanning digital products, clinics, and small service businesses. My background combines QA, process improvement, psychology, and teaching, which means I tend to approach business problems through both structure and people.",
-  aboutHighlights: [
-    "Support for small businesses, clinics, and growing teams that need clearer systems and steadier day-to-day operations.",
-    "Work shaped by quality oversight, service design, training, and practical coordination across stakeholders.",
-    "A people-centered approach informed by a psychology degree and university teaching experience.",
-  ],
+    "With my help business owners and growing teams improve processes, strengthen client experience and bring more structure to daily operations.",
+  aboutSummary: [
+    "I help growing businesses simplify day-to-day operations. My background in psychology and teaching shapes how I approach that work. I start by listening to the people who know the process best.",  ],
   email: "carolina.marchioni@gmail.com",
   socials: [
         {
@@ -52,11 +44,6 @@ export const resume: ResumeProfile = {
       label: "LinkedIn",
       image: "linkedin-icon.png",
       href: "https://www.linkedin.com/in/carolina-mr/",
-    },
-    {
-      label: "Instagram",
-      image: "instagram-icon.png",
-      href: "https://www.instagram.com/",
     },
 
   ],
@@ -177,21 +164,6 @@ export const resume: ResumeProfile = {
         "Led a small team of three people."
       ]
     }
-  ],
-  skills: [
-    "Problem Solving",
-    "Quality Assurance",
-    "Digital Business Management",
-    "Tailwind CSS",
-    "Product UX",
-    "Content Strategy",
-    "Client Communication",
-    "Project Delivery",
-  ],
-  highlights: [
-    "Translates ambiguous goals into clean, usable processes that improve user and client experience.",
-    "Balances visual polish with maintainable implementation.",
-    "Comfortable owning projects from first brief to shipped release.",
   ],
 };
 
