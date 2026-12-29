@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
+import { hasExpectedLanguage } from "../scripts/page-language.mjs";
 
 const out = new URL("../out/", import.meta.url);
 
@@ -11,6 +12,7 @@ function readPage(path) {
 test("English homepage renders the immersive portfolio sections", () => {
   const html = readPage("index.html");
 
+  assert.ok(hasExpectedLanguage(html, "/"));
   for (const id of ["top", "services", "shift-left", "contact"]) {
     assert.ok(html.includes(`id="${id}"`), `Missing homepage section: ${id}`);
   }
@@ -29,7 +31,7 @@ test("English homepage renders the immersive portfolio sections", () => {
 test("Spanish homepage renders localized content and routes", () => {
   const html = readPage("es.html");
 
-  assert.ok(html.includes('<html lang="es"'));
+  assert.ok(hasExpectedLanguage(html, "/es"));
   for (const content of [
     "Haciendo que el progreso sea intencional",
     "Diagnóstico de operaciones",

@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit --incremental false",
-    "test:smoke": "node --test tests/static-smoke.test.mjs"
+    "test:smoke": "node --test tests/static-smoke.test.mjs tests/page-language.test.mjs"
   },
   "dependencies": {
     "next": "15.5.31",

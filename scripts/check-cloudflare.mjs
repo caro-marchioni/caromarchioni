@@ -1,5 +1,6 @@
 // Read-only. Uses the caller's GitHub CLI login and never submits a contact form.
 import { execFileSync } from "node:child_process";
+import { hasExpectedLanguage } from "./page-language.mjs";
 
 const target = process.argv[2];
 const repo = "repos/caro-marchioni/caromarchioni";
@@ -15,11 +16,10 @@ async function probe(route) {
     signal: AbortSignal.timeout(12000),
   });
   const body = await response.text();
-  const lang = route.startsWith("/es") ? "es" : "en";
   const canonical = body.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/i)?.[1];
   const valid = route === "/api/contact"
     ? response.status === 405 && JSON.parse(body).error === "Method not allowed"
-    : response.status === 200 && body.includes('lang="' + lang + '"') &&
+    : response.status === 200 && hasExpectedLanguage(body, route) &&
       canonical && new URL(canonical).href === origin + route;
   if (!valid) throw new Error("Unexpected status or content (" + response.status + ")");
   console.log(route, response.status, "OK");
