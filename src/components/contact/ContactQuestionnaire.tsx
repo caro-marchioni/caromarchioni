@@ -148,6 +148,12 @@ export function ContactQuestionnaire({ locale }: { locale: Locale }) {
 
     if (question.type === "multiple") {
       const selected = Array.isArray(value) ? value : [];
+      const hintId = `${question.id}-hint`;
+      const hint = question.required
+        ? locale === "en"
+          ? "Select at least one option (required)."
+          : "Selecciona al menos una opción (obligatorio)."
+        : t.multiple;
 
       return (
         <fieldset
@@ -155,11 +161,11 @@ export function ContactQuestionnaire({ locale }: { locale: Locale }) {
           className="question-field"
           id={question.id}
           tabIndex={-1}
-          aria-describedby={error ? errorId : undefined}
+          aria-describedby={error ? `${hintId} ${errorId}` : hintId}
           aria-invalid={Boolean(error)}
         >
           <legend>{label}</legend>
-          <p className="question-hint">{t.multiple}</p>
+          <p id={hintId} className="question-hint">{hint}</p>
 
           <div className="question-options">
             {question.options?.map(option => (
