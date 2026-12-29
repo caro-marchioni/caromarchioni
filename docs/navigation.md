@@ -1,6 +1,6 @@
 # Website navigation
 
-The site has ten pages per language. Services are presented on the homepage. The three service offers lead to the homepage contact section, which links to the dedicated contact questionnaire.
+The site has ten pages per language. Services are presented on the homepage. All three service offers link directly to the dedicated contact questionnaire in the corresponding language.
 
 ```mermaid
 flowchart TD
@@ -13,7 +13,7 @@ flowchart TD
   About --> Grid
   Grid -->|Choose a role| Role[Experience detail]
   Role -->|Back to experience| Grid
-  Offers -->|Discuss this service| Contact[Home · Contact]
+  Offers -->|Discuss this service| Form
   Contact -->|Get in touch| Form
   Form -->|Successful submission| Confirmation[Thank you]
   Contact --> Calendly[Calendly ↗]
@@ -45,7 +45,7 @@ Run `npm run build` followed by `npm run test:smoke`. The export test walks inte
 Before release, check both languages on desktop and mobile.
 
 1. Tab to Skip to content and press Enter. Confirm the sticky header leaves the content visible.
-2. Confirm Services is absent from the header. From the homepage, use Explore services to reach the cards. Follow a card to Contact, go Back, then switch languages. Confirm the URL keeps the section.
+2. Confirm Services is absent from the header. From the homepage, use Explore services to reach the cards. Follow each service card directly to the Contact page and confirm the correct language is preserved.
 3. Follow the professional experience link, open a role, and return to the same card. Refresh and verify the card remains visible.
 4. Open Contact from an inner page. Refresh and verify the contact questionnaire, keyboard navigation and step validation. No submission is needed.
 5. Check the Cloudflare build and live routes as described in AGENTS.md. If a link regresses, record the source and target URLs, locale, and viewport. Restore the last working navigation revision with approval, rebuild, and repeat these checks.
