@@ -19,6 +19,25 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    if (request.method === "GET" || request.method === "HEAD") {
+      const redirects = new Map([
+        ["/services", "/"],
+        ["/services/", "/"],
+        ["/services.html", "/"],
+        ["/es/services", "/es"],
+        ["/es/services/", "/es"],
+        ["/es/services.html", "/es"]
+      ]);
+
+      const destination = redirects.get(url.pathname);
+
+      if (destination) {
+        url.pathname = destination;
+        url.hash = "services";
+        return Response.redirect(url.toString(), 301);
+      }
+    }
+
     if (url.pathname !== "/api/contact") {
       return env.ASSETS.fetch(request);
     }

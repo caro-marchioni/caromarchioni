@@ -8,7 +8,7 @@ import { copy, localizedPath, type Locale } from "@/lib/i18n";
 
 type GalleryNavProps = {
   locale: Locale;
-  current?: "home" | "about" | "services" | "experience" | "contact";
+  current?: "home" | "about" | "experience" | "contact";
 };
 
 export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
@@ -85,13 +85,6 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
           aria-current={current === "about" ? "page" : undefined}
         >
           <span className="gallery-link-label">{t.about}</span>
-        </Link>
-        <Link
-          href={localizedPath(locale, "/services")}
-          className="gallery-nav-control gallery-link"
-          aria-current={current === "services" ? "page" : undefined}
-        >
-          <span className="gallery-link-label">{t.services}</span>
         </Link>
         <SectionLink href={localizedPath(locale, "/contact")} className="gallery-nav-control gallery-connect">
           {t.contact}

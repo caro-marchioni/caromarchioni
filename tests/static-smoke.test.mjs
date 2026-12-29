@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { hasExpectedLanguage } from "../scripts/page-language.mjs";
 
 const out = new URL("../out/", import.meta.url);
@@ -58,7 +58,7 @@ test("experience routes export in both languages with contribution details", () 
   }
 });
 
-test("about and services routes export in English and Spanish", () => {
+test("about routes export in English and Spanish", () => {
   assert.ok(!readPage("about.html").includes("A multidisciplinary profile"));
   for (const page of ["about.html", "es/about.html"]) {
     const html = readPage(page);
@@ -72,8 +72,6 @@ test("about and services routes export in English and Spanish", () => {
     assert.ok(!readPage(page).includes('id="experience"'));
   }
   assert.ok(!readPage("es/about.html").includes("Un perfil multidisciplinario"));
-  assert.ok(readPage("services.html").includes("Digital business consulting"));
-  assert.ok(readPage("es/services.html").includes("Consultoría de negocios digitales"));
 });
 
 test("immersive homepage photography is included in the static export", () => {
@@ -132,4 +130,25 @@ test("every page is reachable and internal links preserve the locale and section
       if (spanish(page) === spanish(home)) assert.ok(reachable.has(page), "Unreachable page " + page);
     }
   }
+});
+
+test("services remain on the homepage without standalone pages or navigation links", () => {
+  for (const page of ["services.html", "es/services.html"]) {
+    assert.equal(existsSync(new URL(page, out)), false, page);
+  }
+
+  for (const page of ["index.html", "es.html"]) {
+    const html = readPage(page);
+
+    assert.ok(html.includes('id="services"'));
+    assert.ok(html.includes('id="expertise"'));
+
+    const nav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/i)?.[0];
+
+    assert.ok(nav, `Missing navigation in ${page}`);
+    assert.doesNotMatch(nav, /href="(?:[^"]*\/)?services\/?"/i);
+  }
+
+  assert.ok(readPage("index.html").includes("Business Health Assessment"));
+  assert.ok(readPage("es.html").includes("Diagnóstico de operaciones"));
 });
