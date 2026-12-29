@@ -11,7 +11,11 @@ import {
   type Question,
 } from "@/lib/contact-questionnaire";
 
-type Answers = Record<string, string | string[]>;
+import {
+  validateAnswers,
+  type Answers,
+  type ValidationErrorCode,
+} from "@/lib/contact-answer-validation.mjs";
 
 export function ContactQuestionnaire({ locale }: { locale: Locale }) {
   const t = questionnaireCopy[locale];
@@ -67,29 +71,34 @@ export function ContactQuestionnaire({ locale }: { locale: Locale }) {
   }
 
   function validateStep() {
+    const result = validateAnswers(currentStep.questions, answers);
+
+    const messages: Record<ValidationErrorCode, string> = {
+      REQUIRED: t.requiredError,
+      INVALID_TYPE: t.invalidError,
+      INVALID_EMAIL: t.emailError,
+      INVALID_URL: t.urlError,
+      MAX_LENGTH: t.lengthError,
+      INVALID_SELECTION: t.selectionError,
+      INVALID_MULTIPLE: t.multipleError,
+    };
+
     const nextErrors: Record<string, string> = {};
 
-    for (const question of currentStep.questions) {
-      const value = answers[question.id];
-
-      const empty = Array.isArray(value)
-        ? value.length === 0
-        : !value?.trim();
-
-      if (question.required && empty) {
-        nextErrors[question.id] = t.requiredError;
-      }
+    for (const id of result.errors) {
+      const code = result.fieldErrors[id];
+      nextErrors[id] = code ? messages[code] : t.invalidError;
     }
 
     setErrors(nextErrors);
 
-    const firstError = Object.keys(nextErrors)[0];
+    const firstError = result.errors[0];
 
     if (firstError) {
       document.getElementById(firstError)?.focus();
     }
 
-    return Object.keys(nextErrors).length === 0;
+    return result.errors.length === 0;
   }
 
   async function handleContinue(event: FormEvent<HTMLFormElement>) {
@@ -291,7 +300,7 @@ export function ContactQuestionnaire({ locale }: { locale: Locale }) {
         ))}
       </ol>
 
-      <form onSubmit={handleContinue}>
+      <form noValidate onSubmit={handleContinue}>
         <div className="questionnaire-step-heading">
           <p>
             {t.step} {step + 1} {t.of} {questionnaire.length}
