@@ -112,7 +112,7 @@ const translatedExperience: Record<string, Partial<(typeof resume.experience)[nu
 };
 
 const spanishProfile = {
-  "name": "Carolina Marchioni Reyes",
+  "name": "Caro Marchioni Reyes",
   "eyebrow": "Gestión y operaciones con foco en las personas",
   "heroHeading": "Ayudo a pequeñas y medianas empresas a crecer",
   "title": "Acompaño a empresas y equipos en crecimiento para mejorar sus procesos, fortalecer la experiencia del cliente y organizar las operaciones del día a día.",

@@ -29,11 +29,11 @@ type ResumeProfile = {
 };
 
 export const resume: ResumeProfile = {
-  name: "Carolina Marchioni Reyes",
+  name: "Caro Marchioni Reyes",
   eyebrow: "People-centered business & operations support",
   heroHeading: "Helping small & medium businesses thrive",
   title:
-    "I help business owners and growing teams improve processes, strengthen client experience and bring more structure to daily operations.",
+    "With my help business owners and growing teams improve processes, strengthen client experience and bring more structure to daily operations.",
   aboutSummary:
     "I work across operations, quality, client experience, and team support, with experience spanning digital products, clinics, and small service businesses. My background combines QA, process improvement, psychology, and teaching, which means I tend to approach business problems through both structure and people.",
   aboutHighlights: [
@@ -52,11 +52,6 @@ export const resume: ResumeProfile = {
       label: "LinkedIn",
       image: "linkedin-icon.png",
       href: "https://www.linkedin.com/in/carolina-mr/",
-    },
-    {
-      label: "Instagram",
-      image: "instagram-icon.png",
-      href: "https://www.instagram.com/",
     },
 
   ],
@@ -187,11 +182,6 @@ export const resume: ResumeProfile = {
     "Content Strategy",
     "Client Communication",
     "Project Delivery",
-  ],
-  highlights: [
-    "Translates ambiguous goals into clean, usable processes that improve user and client experience.",
-    "Balances visual polish with maintainable implementation.",
-    "Comfortable owning projects from first brief to shipped release.",
   ],
 };
 

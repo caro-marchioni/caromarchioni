@@ -30,7 +30,7 @@ const content = {
       {
         type: "Assessment",
         title: "Business Health Assessment",
-        description: "Not sure where to start? Identify bottlenecks and decide what to improve first.",
+        description: "Not sure where to begin? Lets work together to identify bottlenecks and decide what to improve first and set a 30 days plan to get started.",
         outputs: [
         "A review of your processes, tools and how the team works together",
         "A report on what is slowing work down",
