@@ -18,7 +18,9 @@ flowchart TD
   Form -->|Successful submission| Confirmation[Thank you]
   Contact --> Calendly[Calendly ↗]
   Contact --> LinkedIn[LinkedIn ↗]
-  Home -->|Footer · Back to top| Home
+  About -->|Back to homepage| Home
+  Form -->|Back to homepage| Home
+  Footer[Shared footer] -->|Back to top| Current[Current page · Top]
 ```
 
 ## Route map
@@ -38,6 +40,14 @@ flowchart TD
 
 The seven role slugs are `titan-os`, `fx-digital`, `grupo-digital`, `revolt-digital`, `learnlight`, `entrelazando` and `globant`. Keep them identical across languages. The language switch follows the current URL, including its fragment. Scrolling alone does not set a fragment.
 
+## Return navigation
+
+- All 20 content pages provide a Back to top link at the bottom right.
+- About and Contact provide an explicit Back to homepage link at the top left.
+- Experience details retain their return link to the corresponding experience card.
+- Navigation preserves the selected language.
+- The footer contains no Back to homepage link.
+
 ## Navigation checks
 
 Run `npm run build` followed by `npm run test:smoke`. The export test walks internal links from each homepage, checks fragment targets and language counterparts, and flags unreachable pages. The error page and external sites are excluded. Use the same GITHUB_ACTIONS setting for build and tests when checking the GitHub Pages prefix.
@@ -48,7 +58,8 @@ Before release, check both languages on desktop and mobile.
 2. Confirm Services is absent from the header. From the homepage, use Explore services to reach the cards. Follow each service card directly to the Contact page and confirm the correct language is preserved.
 3. Follow the professional experience link, open a role, and return to the same card. Refresh and verify the card remains visible.
 4. Open Contact from an inner page. Refresh and verify the contact questionnaire, keyboard navigation and step validation. No submission is needed.
-5. Check the Cloudflare build and live routes as described in AGENTS.md. If a link regresses, record the source and target URLs, locale, and viewport. Restore the last working navigation revision with approval, rebuild, and repeat these checks.
+5. Verify the Back to top footer link on every page type and the Back to homepage link on About and Contact. Check both languages, mobile layout and keyboard navigation.
+6. Check the Cloudflare build and live routes as described in AGENTS.md. If a link regresses, record the source and target URLs, locale, and viewport. Restore the last working navigation revision with approval, rebuild, and repeat these checks.
 
 ## Legacy redirects
 

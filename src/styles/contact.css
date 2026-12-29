@@ -84,16 +84,6 @@
   right: max(var(--page-padding), calc((100% - var(--page-width)) / 2));
   border-top: 1px solid var(--line);
 }
-.immersive-homepage .footer-top-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-}
-.immersive-homepage .footer-top-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 @media (max-width: 760px) {
   .immersive-homepage .contact-gallery .contact-panel {
     grid-template-columns: minmax(0, 1fr);
