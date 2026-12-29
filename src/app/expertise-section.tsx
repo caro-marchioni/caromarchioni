@@ -52,18 +52,18 @@ export function ExpertiseSection({
   return (
     <section
       id="experience"
-      className="gallery-section"
+      className="about-section"
       aria-labelledby="experience-section-title"
     >
-      <div className="section-heading">
+      <header className="about-heading">
         <h2 id="experience-section-title">
           {profile.title}
         </h2>
 
-        <p className="immersive-expertise-intro">
+        <p className="about-subtitle">
           {profile.description}
         </p>
-      </div>
+      </header>
 
       {/* Expertise areas */}
 

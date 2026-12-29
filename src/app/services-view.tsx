@@ -1,5 +1,5 @@
 
-import { SecondaryNav } from "@/app/secondary-nav";
+import { GalleryNav } from "@/app/gallery-nav";
 import { SectionLink } from "@/app/section-link";
 import { getResume, localizedPath, type Locale } from "@/lib/i18n";
 
@@ -320,7 +320,7 @@ export default function ServicesView({ locale }: { locale: Locale }) {
 
   return (
     <main className="gallery-shell editorial-shell consulting-shell min-h-screen">
-      <SecondaryNav locale={locale} current="services" />
+      <GalleryNav locale={locale} current="services" />
 
       <ServicesSection locale={locale} />
 

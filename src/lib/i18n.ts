@@ -113,30 +113,13 @@ const translatedExperience: Record<string, Partial<(typeof resume.experience)[nu
 
 const spanishProfile = {
   "name": "Caro Marchioni Reyes",
-  "eyebrow": "Gestión y operaciones con foco en las personas",
+  "eyebrow": "Gestión de negocios digitales e ingeniería de calidad",
   "heroHeading": "Ayudo a pequeñas y medianas empresas a crecer",
   "title": "Acompaño a empresas y equipos en crecimiento para mejorar sus procesos, fortalecer la experiencia del cliente y organizar las operaciones del día a día.",
-  "aboutSummary": "Trabajo en operaciones, calidad, experiencia del cliente y apoyo a equipos, con experiencia en productos digitales, clínicas y pequeñas empresas de servicios. Mi trayectoria combina QA, mejora de procesos, psicología y docencia. Por eso abordo los desafíos de negocio poniendo el foco tanto en las personas como en la organización.",
-  "aboutHighlights": [
-    "Apoyo a pequeñas empresas, clínicas y equipos en crecimiento que necesitan sistemas más claros y operaciones diarias más estables.",
-    "Experiencia en gestión de calidad, diseño de servicios, formación y coordinación práctica entre las partes implicadas.",
-    "Un enfoque centrado en las personas, respaldado por mi formación en psicología y docencia universitaria."
+  "aboutSummary": [
+    "Ayudo a empresas en crecimiento a simplificar su día a día. Mi formación en psicología y mi experiencia docente me enseñaron a empezar por escuchar a quienes mejor conocen cada proceso.",
+    "En un centro de salud mental, gestionaba las agendas de los profesionales y ayudaba a probar el software que usábamos para organizar las citas. Esa experiencia sigue guiando mi trabajo con equipos digitales. Identifico dónde una herramienta o un proceso complica el trabajo y ayudo al equipo a resolverlo.",
   ],
-  "skills": [
-    "Resolución de problemas",
-    "Aseguramiento de la calidad",
-    "Gestión de negocios digitales",
-    "Tailwind CSS",
-    "UX de producto",
-    "Estrategia de contenidos",
-    "Comunicación con clientes",
-    "Entrega de proyectos"
-  ],
-  "highlights": [
-    "Transformo objetivos poco definidos en procesos claros y utilizables que mejoran la experiencia del usuario y del cliente.",
-    "Combino el cuidado visual con soluciones fáciles de mantener.",
-    "Me siento cómoda liderando proyectos desde la definición inicial hasta su puesta en producción."
-  ]
 };
 
 export function getResume(locale: Locale): typeof resume {
@@ -158,12 +141,10 @@ export const copy = {
     exploreServices: "Explore services",
     contact: "Contact",
     backTop: "Back to top",
-    backHome: "Back to home",
+    backHome: "Back to homepage",
     backPortfolio: "Back to portfolio",
     language: "Language",
     about: "About Me",
-    overview: "Overview",
-    aboutHeading: "A multidisciplinary profile built around people and operations.",
     responsibilities: "Responsibilities & contributions",
     knowMe: "Get to know me",
     focusAreas: "Core focus areas",
@@ -176,9 +157,7 @@ export const copy = {
     scrollLeft: "Scroll experience left",
     scrollRight: "Scroll experience right",
     readMore: "Read more ↗",
-    timeline: "Expertise",
     skillsHeading: "Skills that connect people, processes and quality.",
-    skills: "Skills",
     available: "Available For",
     contactHeading: "Let’s talk about your business.",
     contactIntro: "Tell me about your challenges or what you need support with, and we can explore the next steps.",
@@ -212,8 +191,6 @@ export const copy = {
     backPortfolio: "Volver a la experiencia",
     language: "Idioma",
     about: "Sobre mí",
-    overview: "Mi perfil",
-    aboutHeading: "Un perfil multidisciplinario centrado en las personas y las operaciones.",
     responsibilities: "Responsabilidades y contribuciones",
     knowMe: "Conóceme",
     focusAreas: "Áreas de especialización",
@@ -226,9 +203,7 @@ export const copy = {
     scrollLeft: "Desplazar experiencia a la izquierda",
     scrollRight: "Desplazar experiencia a la derecha",
     readMore: "Leer más ↗",
-    timeline: "Especialización",
     skillsHeading: "Competencias que conectan personas, procesos y calidad.",
-    skills: "Competencias",
     available: "Servicios",
     contactHeading: "Hablemos de tu negocio.",
     contactIntro: "Cuéntame tus dudas, tu proyecto o qué tipo de apoyo necesitas y te contactaré para definir los próximos pasos.",

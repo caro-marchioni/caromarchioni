@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ExpertiseSection } from "@/app/expertise-section";
-import { SecondaryNav } from "@/app/secondary-nav";
+import { GalleryNav } from "@/app/gallery-nav";
 import { copy, getResume, localizedPath, type Locale } from "@/lib/i18n";
 
 export default function AboutView({ locale }: { locale: Locale }) {
@@ -8,10 +8,10 @@ export default function AboutView({ locale }: { locale: Locale }) {
   const t = copy[locale];
   return (
     <main className="gallery-shell editorial-shell min-h-screen">
-      <SecondaryNav locale={locale} />
+      <GalleryNav locale={locale} current="about" />
 
-      <section className="detail-page">
-        <Link href={localizedPath(locale, "/")} className="gallery-link detail-back-link">
+      <section className="about-section" aria-labelledby="about-title">
+        <Link href={localizedPath(locale, "/")} className="detail-back-link">
           <svg
             className="detail-back-icon"
             viewBox="0 0 24 24"
@@ -29,34 +29,13 @@ export default function AboutView({ locale }: { locale: Locale }) {
           {t.backHome}
         </Link>
 
-        <header className="detail-header">
-          <p className="gallery-kicker">{t.about}</p>
-          <h1>{resume.name}</h1>
-          <p className="detail-company">{resume.eyebrow}</p>
-          <p className="detail-summary">{resume.aboutSummary}</p>
+        <header className="about-heading">
+          <h1 id="about-title">{resume.name}</h1>
+          <p className="about-subtitle">{resume.eyebrow}</p>
+          {resume.aboutSummary.map((paragraph) => (
+            <p className="detail-summary" key={paragraph}>{paragraph}</p>
+          ))}
         </header>
-
-        <section className="detail-placeholder">
-          <p className="gallery-kicker">{t.overview}</p>
-          <h2>{t.aboutHeading}</h2>
-          <div className="about-points">
-            {resume.aboutHighlights.map((item) => (
-              <p key={item}>{item}</p>
-            ))}
-          </div>
-        </section>
-
-        <section className="detail-placeholder" aria-labelledby="about-expertise">
-          <h2 id="about-expertise">{t.timeline}</h2>
-          <div className="skill-dial" aria-label={t.skills}>
-            {resume.skills.map((skill) => <span key={skill}>{skill}</span>)}
-          </div>
-          {resume.highlights?.length ? (
-            <div className="about-points">
-              {resume.highlights.map((highlight) => <p key={highlight}>{highlight}</p>)}
-            </div>
-          ) : null}
-        </section>
       </section>
 
       <ExpertiseSection locale={locale} />

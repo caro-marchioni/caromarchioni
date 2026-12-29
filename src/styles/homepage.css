@@ -18,42 +18,6 @@
   color: var(--ink);
   background: var(--paper);
 }
-/* The navbar uses the exact background and contrast palette of the section below. */
-.immersive-homepage > .gallery-nav {
-  flex-shrink: 0;
-  background: var(--editorial-dark);
-  color: var(--ink);
-  border-bottom-color: rgba(240,138,117, .25);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  transition: none;
-}
-.immersive-homepage > .gallery-nav[data-theme="light"] {
-  --ink: var(--editorial-ink);
-  --muted: var(--editorial-muted);
-  --accent: var(--editorial-muted);
-  background: var(--editorial-light);
-  color: var(--ink);
-  border-bottom-color: var(--editorial-line);
-}
-.immersive-homepage .gallery-nav .gallery-link,
-.immersive-homepage .gallery-nav .gallery-connect { color: var(--ink); }
-.immersive-homepage .gallery-nav .gallery-nav-mark {
-  color: var(--accent);
-  border-color: currentColor;
-  background: transparent;
-  height: 36px;
-}
-.immersive-homepage .gallery-nav .language-divider { color: var(--muted); }
-.immersive-homepage .gallery-nav .gallery-connect {
-  border-color: currentColor;
-  background: transparent;
-}
-.immersive-homepage .gallery-nav .gallery-connect:hover {
-  background: #FBFAF8;
-  color: #222222;
-  border-color: #222222;
-}
 .immersive-homepage :focus-visible { outline: 3px solid #F08A75; outline-offset: 4px; }
 .immersive-homepage > .gallery-nav[data-theme="light"] :focus-visible,
 .immersive-homepage > [data-nav-theme="light"] :focus-visible {

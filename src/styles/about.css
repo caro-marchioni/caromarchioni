@@ -1,3 +1,41 @@
+.about-section {
+  width: min(var(--page-width), calc(100% - 2 * var(--page-padding)));
+  margin-inline: auto;
+  padding-block: clamp(32px, 4vw, 56px);
+}
+
+.about-section + .about-section {
+  border-top: 1px solid var(--line);
+}
+
+.about-heading :is(h1, h2) {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--heading-font);
+  font-size: clamp(34px, 4.5vw, 60px);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.about-heading h1 {
+  font-size: clamp(38px, 5.5vw, 72px);
+}
+
+.about-subtitle {
+  margin: 12px 0 24px;
+  color: var(--accent);
+  font-size: clamp(16px, 1.4vw, 18px);
+  font-weight: 700;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.about-heading .detail-summary {
+  margin-block: 16px 0;
+}
+
 /* About page — professional experience grid */
 .experience-grid {
   display: grid;

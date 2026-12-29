@@ -6,7 +6,15 @@ import { SectionLink } from "@/app/section-link";
 import { LanguageToggle } from "@/app/language-toggle";
 import { copy, localizedPath, type Locale } from "@/lib/i18n";
 
-export function GalleryNav({ locale }: { locale: Locale }) {
+type GalleryNavProps = {
+  locale: Locale;
+  current?: "home" | "about" | "services" | "experience";
+};
+
+export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
+  const onHome = current === "home";
+  const home = onHome ? "" : localizedPath(locale, "/");
+  const BrandLink = onHome ? SectionLink : Link;
   const t = copy[locale];
   const navRef = useRef<HTMLElement>(null);
   const [lightNav, setLightNav] = useState(false);
@@ -59,20 +67,32 @@ export function GalleryNav({ locale }: { locale: Locale }) {
   return (
     <nav ref={navRef} className="gallery-nav" data-theme={lightNav ? "light" : "dark"}>
       <div className="gallery-nav-brand">
-        <SectionLink href="#top" className="gallery-nav-control gallery-nav-mark" aria-label={t.backTop}>
+        <BrandLink
+          href={onHome ? "#top" : home}
+          className="gallery-nav-control gallery-nav-mark"
+          aria-label={onHome ? t.backTop : t.backHome}
+        >
           CMR
-        </SectionLink>
+        </BrandLink>
         <span className="editorial-wordmark">Caro Marchioni Reyes</span>
       </div>
       <div className="gallery-nav-actions">
         <LanguageToggle locale={locale} />
-        <Link href={localizedPath(locale, "/about")} className="gallery-nav-control gallery-link">
+        <Link
+          href={localizedPath(locale, "/about")}
+          className="gallery-nav-control gallery-link"
+          aria-current={current === "about" ? "page" : undefined}
+        >
           <span className="gallery-link-label">{t.about}</span>
         </Link>
-        <SectionLink href="#services" className="gallery-nav-control gallery-link">
+        <SectionLink
+          href={home + "#services"}
+          className="gallery-nav-control gallery-link"
+          aria-current={current === "services" ? "page" : undefined}
+        >
           <span className="gallery-link-label">{t.services}</span>
         </SectionLink>
-        <SectionLink href="#contact" className="gallery-nav-control gallery-connect">
+        <SectionLink href={home + "#contact"} className="gallery-nav-control gallery-connect">
           {t.contact}
         </SectionLink>
       </div>
