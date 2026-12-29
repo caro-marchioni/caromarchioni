@@ -13,6 +13,8 @@
   --ink: #FBFAF8;
   --muted: #E4E1DD;
   --accent: #F08A75;
+  --cta-border: var(--cta-interactive-background);
+  --cta-focus: var(--cta-interactive-background);
   --line: #555555;
   --surface: #333333;
   color: var(--ink);
@@ -62,6 +64,8 @@
   --foreground: var(--editorial-ink);
   --muted: var(--editorial-muted);
   --accent: var(--editorial-muted);
+  --cta-border: var(--cta-background);
+  --cta-focus: var(--editorial-ink);
   --surface: var(--editorial-surface);
   --line: var(--editorial-line);
   width: 100%;

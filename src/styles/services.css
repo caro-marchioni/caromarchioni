@@ -44,9 +44,8 @@
 }
 .services-button {
   padding: 14px 20px;
-  border: 1px solid transparent;
+  border: 1px solid var(--cta-border);
   border-radius: 3px;
-  transition: background .2s ease, color .2s ease;
 }
 .services-text-link {
   text-decoration: underline;
@@ -55,7 +54,6 @@
   justify-content: space-between;
 }
 .services-text-link:hover { text-decoration-color: currentColor; }
-.services-button:focus-visible,
 .services-text-link:focus-visible {
   outline: 2px solid var(--consulting-plum);
   outline-offset: 4px;
@@ -187,17 +185,6 @@
   margin-bottom: 16px;
 }
 .services-contact p { color: #e4e1dd; }
-.services-contact .services-button {
-  background: var(--button-gradient);
-  border-color: currentColor;
-  color: var(--button-text);
-}
-.services-contact .services-button:hover {
-  background: var(--surface);
-  color: var(--ink);
-  border-color: var(--accent);
-}
-.services-contact .services-button:focus-visible { outline-color: #fff; }
 .consulting-shell .gallery-footer {
   color: var(--consulting-muted);
   border-color: var(--consulting-line);

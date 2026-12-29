@@ -378,30 +378,24 @@
   font: inherit;
   font-size: 14px;
   font-weight: 600;
-  transition: background-color 180ms ease,
-              color 180ms ease;
 }
 
 .questionnaire-next {
   margin-left: auto;
-  background: var(--ink);
-  color: var(--button-text);
-  border: 1px solid var(--ink);
-}
-
-.questionnaire-next:not(:disabled):hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  border: 1px solid var(--cta-border);
 }
 
 .questionnaire-back {
+  transition: background-color 180ms ease,
+              color 180ms ease;
   background: transparent;
   color: var(--ink);
   border: 1px solid #999490;
 }
 
-.questionnaire-back:not(:disabled):hover {
-  background: var(--sage);
+.questionnaire-back:not(:disabled):is(:hover, :focus-visible, :active) {
+  background: var(--ink);
+  color: var(--paper);
   border-color: var(--ink);
 }
 

@@ -78,7 +78,6 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
         <span className="editorial-wordmark">Caro Marchioni Reyes</span>
       </div>
       <div className="gallery-nav-actions">
-        <LanguageToggle locale={locale} />
         <Link
           href={localizedPath(locale, "/about")}
           className="gallery-nav-control gallery-link"
@@ -86,9 +85,14 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
         >
           <span className="gallery-link-label">{t.about}</span>
         </Link>
-        <SectionLink href={localizedPath(locale, "/contact")} className="gallery-nav-control gallery-connect">
+        <SectionLink
+          href={localizedPath(locale, "/contact")}
+          className="gallery-nav-control gallery-connect"
+          aria-current={current === "contact" ? "page" : undefined}
+        >
           {t.contact}
         </SectionLink>
+        <LanguageToggle locale={locale} />
       </div>
     </nav>
   );
