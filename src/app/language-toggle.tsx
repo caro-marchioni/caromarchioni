@@ -1,36 +1,40 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { copy, localizedPath, type Locale } from "@/lib/i18n";
-import { setPendingHash } from "@/app/hash-scroll-manager";
+import { SectionLink } from "@/app/section-link";
 
 export function LanguageToggle({ locale }: { locale: Locale }) {
   const pathname = usePathname();
-  const router = useRouter();
+  const [hash, setHash] = useState("");
+
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    window.addEventListener("pageshow", syncHash);
+    return () => {
+      window.removeEventListener("hashchange", syncHash);
+      window.removeEventListener("pageshow", syncHash);
+    };
+  }, [pathname]);
+
   const englishPath = pathname.replace(/^\/es(?=\/|$)/, "") || "/";
   const other: Locale = locale === "en" ? "es" : "en";
   const target = localizedPath(other, englishPath);
   const label = other === "en" ? "English" : "Español";
 
   const otherLink = (
-    <Link
-      href={target}
+    <SectionLink
+      href={target + hash}
       lang={other}
       hrefLang={other}
       aria-label={label}
       className="language-option"
-      onClick={(event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        const hash = window.location.hash;
-        if (!hash) return;
-        event.preventDefault();
-        setPendingHash(hash);
-        router.push(target + hash);
-      }}
     >
       {other.toUpperCase()}
-    </Link>
+    </SectionLink>
   );
 
   return (

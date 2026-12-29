@@ -1,3 +1,10 @@
+dialog.contact-modal {
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; border: 0; color: inherit; background: transparent;
+}
+dialog.contact-modal:not([open]) { display: none; }
+dialog.contact-modal::backdrop { background: transparent; }
+body:has(dialog.contact-modal[open]) { overflow: hidden; }
 .contact-modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; }
 .contact-modal-backdrop { position: absolute; inset: 0; background: #222222d4; }
 .contact-modal-panel { position: relative; z-index: 1; width: min(700px, 100%); max-height: calc(100dvh - 32px); overflow: auto; background: var(--paper); color: var(--ink); padding: clamp(18px, 4vw, 34px); border-radius: 3px; }

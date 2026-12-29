@@ -66,6 +66,7 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
 
   return (
     <nav ref={navRef} className="gallery-nav" data-theme={lightNav ? "light" : "dark"}>
+      <a className="skip-link" href="#main-content">{t.skipNavigation}</a>
       <div className="gallery-nav-brand">
         <BrandLink
           href={onHome ? "#top" : home}
@@ -85,13 +86,13 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
         >
           <span className="gallery-link-label">{t.about}</span>
         </Link>
-        <SectionLink
-          href={home + "#services"}
+        <Link
+          href={localizedPath(locale, "/services")}
           className="gallery-nav-control gallery-link"
           aria-current={current === "services" ? "page" : undefined}
         >
           <span className="gallery-link-label">{t.services}</span>
-        </SectionLink>
+        </Link>
         <SectionLink href={home + "#contact"} className="gallery-nav-control gallery-connect">
           {t.contact}
         </SectionLink>

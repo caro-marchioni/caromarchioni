@@ -85,3 +85,51 @@ test("immersive homepage photography is included in the static export", () => {
     assert.ok(readFileSync(new URL(image, out)).length > 0, `Missing image: ${image}`);
   }
 });
+
+test("every page is reachable and internal links preserve the locale and section", () => {
+  const pages = new Map();
+  for (const file of readdirSync(out, { recursive: true })) {
+    if (!file.endsWith(".html") || file === "404.html") continue;
+    const route = file === "index.html" ? "/" : "/" + file.slice(0, -5);
+    pages.set(route, readPage(file));
+  }
+
+  const prefix = process.env.GITHUB_ACTIONS === "true" ? "/caromarchioni" : "";
+  const origin = "https://example.test";
+  const spanish = route => /^\/es(?:\/|$)/.test(route);
+  const links = new Map();
+  for (const [route, html] of pages) {
+    const destinations = new Set();
+    links.set(route, destinations);
+    const counterpart = spanish(route) ? route.slice(3) || "/" : "/es" + (route === "/" ? "" : route);
+    let switcher;
+    for (const [tag, href] of html.matchAll(/<a\s[^>]*?\bhref="([^"]*)"[^>]*>/gi)) {
+      const url = new URL(href, origin + prefix + route);
+      if (url.origin !== origin) continue;
+      assert.ok(url.pathname.startsWith(prefix), href);
+      const target = url.pathname.slice(prefix.length) || "/";
+      const destination = pages.get(target);
+      assert.ok(destination, route + " links to missing page " + href);
+      if (url.hash) {
+        assert.ok(destination.includes('id="' + url.hash.slice(1) + '"'), route + " links to missing section " + href);
+      }
+      if (/\bhreflang=/i.test(tag)) {
+        switcher = target;
+      } else {
+        assert.equal(spanish(target), spanish(route), route + " changes language via " + href);
+        destinations.add(target);
+      }
+    }
+    assert.equal(switcher, counterpart, "Wrong language switch on " + route);
+  }
+
+  for (const home of ["/", "/es"]) {
+    const reachable = new Set([home]);
+    for (const page of reachable) {
+      for (const next of links.get(page)) reachable.add(next);
+    }
+    for (const page of pages.keys()) {
+      if (spanish(page) === spanish(home)) assert.ok(reachable.has(page), "Unreachable page " + page);
+    }
+  }
+});

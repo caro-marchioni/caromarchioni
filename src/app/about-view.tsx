@@ -10,7 +10,7 @@ export default function AboutView({ locale }: { locale: Locale }) {
     <main className="gallery-shell editorial-shell min-h-screen">
       <GalleryNav locale={locale} current="about" />
 
-      <section className="about-section" aria-labelledby="about-title">
+      <section className="about-section" id="main-content" tabIndex={-1} aria-labelledby="about-title">
         <Link href={localizedPath(locale, "/")} className="detail-back-link">
           <svg
             className="detail-back-icon"
