@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { Locale } from "@/lib/i18n";
+import { Turnstile } from "@/app/turnstile";
+import { useQuestionnaireSubmission } from "@/hooks/useQuestionnaireSubmission";
 import {
   questionnaire,
   questionnaireCopy,
@@ -13,6 +15,13 @@ type Answers = Record<string, string | string[]>;
 
 export function ContactQuestionnaire({ locale }: { locale: Locale }) {
   const t = questionnaireCopy[locale];
+
+  const {
+    submit,
+    isSubmitting,
+    submissionError,
+    challengeAttempt
+  } = useQuestionnaireSubmission(locale);
 
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
@@ -83,17 +92,27 @@ export function ContactQuestionnaire({ locale }: { locale: Locale }) {
     return Object.keys(nextErrors).length === 0;
   }
 
-  function handleContinue(event: FormEvent<HTMLFormElement>) {
+  async function handleContinue(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!validateStep()) return;
-
-    shouldFocus.current = true;
+    if (isSubmitting || !validateStep()) return;
 
     if (isLastStep) {
-      setCompleted(true);
+      const formData = new FormData(event.currentTarget);
+      const token = String(formData.get("cf-turnstile-response") || "");
+
+      const success = await submit(answers, token);
+
+      if (success) {
+        shouldFocus.current = true;
+        setCompleted(true);
+        setAnswers({});
+      }
+
       return;
     }
+
+    shouldFocus.current = true;
 
     setStep(previous => previous + 1);
   }
@@ -230,26 +249,17 @@ export function ContactQuestionnaire({ locale }: { locale: Locale }) {
       <section className="questionnaire-complete">
         <h2 ref={headingRef} tabIndex={-1}>
           {locale === "en"
-            ? "Questionnaire completed."
-            : "Cuestionario completado."}
+            ? "Thank you for getting in touch."
+            : "Gracias por ponerte en contacto."}
         </h2>
 
         <p role="status">
           {locale === "en"
-            ? "Preview only. Your answers have not been submitted."
-            : "Vista previa. Tus respuestas no se han enviado."}
+            ? "Your enquiry has been submitted successfully. I will review your answers and get back to you."
+            : "Tu consulta se ha enviado correctamente. Revisaré tus respuestas y me pondré en contacto contigo."}
         </p>
 
-        <button
-          type="button"
-          className="questionnaire-back"
-          onClick={() => {
-            shouldFocus.current = true;
-            setCompleted(false);
-          }}
-        >
-          {locale === "en" ? "Review answers" : "Revisar respuestas"}
-        </button>
+
       </section>
     );
   }
@@ -286,9 +296,23 @@ export function ContactQuestionnaire({ locale }: { locale: Locale }) {
           </h3>
         </div>
 
-        <div className="questionnaire-fields">
+        <fieldset className="questionnaire-fields" disabled={isSubmitting}>
           {currentStep.questions.map(renderQuestion)}
-        </div>
+        </fieldset>
+
+        {isLastStep && (
+          <Turnstile
+            key={challengeAttempt}
+            locale={locale}
+            theme="light"
+          />
+        )}
+
+        {isLastStep && submissionError && (
+          <p className="question-error" role="alert">
+            {submissionError}
+          </p>
+        )}
 
         <p className="questionnaire-privacy">{t.privacy}</p>
 
@@ -298,14 +322,22 @@ export function ContactQuestionnaire({ locale }: { locale: Locale }) {
               type="button"
               className="questionnaire-back"
               onClick={handleBack}
+              disabled={isSubmitting}
             >
               ← {t.back}
             </button>
           )}
 
-          <button type="submit" className="questionnaire-next">
+          <button
+            type="submit"
+            className="questionnaire-next"
+            disabled={isSubmitting}
+            aria-busy={isSubmitting}
+          >
             {isLastStep
-              ? locale === "en" ? "Finish preview" : "Finalizar vista previa"
+              ? isSubmitting
+                ? locale === "en" ? "Sending..." : "Enviando..."
+                : t.submit
               : t.continue}
             <span aria-hidden="true"> →</span>
           </button>

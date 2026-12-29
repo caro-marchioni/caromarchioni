@@ -11,7 +11,7 @@ type TurnstileClient = {
     options: {
       sitekey: string;
       action: string;
-      theme: "dark";
+      theme: "dark" | "light";
       language: "en" | "es";
       size: "compact" | "flexible";
     }
@@ -19,7 +19,13 @@ type TurnstileClient = {
   remove: (widgetId: string) => void;
 };
 
-export function Turnstile({ locale = "en" }: { locale?: "en" | "es" }) {
+export function Turnstile({
+  locale = "en",
+  theme = "dark",
+}: {
+  locale?: "en" | "es";
+  theme?: "dark" | "light";
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
 
@@ -35,7 +41,7 @@ export function Turnstile({ locale = "en" }: { locale?: "en" | "es" }) {
     const widgetId = turnstile.render(containerRef.current, {
       sitekey: SITE_KEY,
       action: "contact",
-      theme: "dark",
+      theme,
       language: locale,
       size: containerRef.current.clientWidth < 300 ? "compact" : "flexible",
     });
@@ -43,7 +49,7 @@ export function Turnstile({ locale = "en" }: { locale?: "en" | "es" }) {
     return () => {
       turnstile.remove(widgetId);
     };
-  }, [ready, locale]);
+  }, [ready, locale, theme]);
 
   return (
     <>

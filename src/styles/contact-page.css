@@ -198,6 +198,10 @@
 .questionnaire-fields {
   display: grid;
   gap: 24px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
 }
 
 .question-field {
@@ -385,7 +389,7 @@
   border: 1px solid var(--ink);
 }
 
-.questionnaire-next:hover {
+.questionnaire-next:not(:disabled):hover {
   background: var(--accent);
   border-color: var(--accent);
 }
@@ -396,20 +400,46 @@
   border: 1px solid #999490;
 }
 
-.questionnaire-back:hover {
+.questionnaire-back:not(:disabled):hover {
   background: var(--sage);
   border-color: var(--ink);
 }
 
-/* Completion preview */
+/* Submission and verification states */
+
+.questionnaire .contact-verification {
+  margin-top: 24px;
+  min-width: 0;
+}
+
+.questionnaire form > .question-error {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.questionnaire-next:disabled,
+.questionnaire-back:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.questionnaire-next[aria-busy="true"] {
+  cursor: progress;
+}
+
+.questionnaire-fields:disabled .question-option {
+  cursor: not-allowed;
+}
+
+/* Submission confirmation */
 
 .questionnaire-complete {
   text-align: center;
   padding-block: 24px;
 }
 
-.questionnaire-complete .questionnaire-back {
-  margin-top: 24px;
+.questionnaire-complete h2 {
+  scroll-margin-top: calc(var(--nav-height) + 24px);
 }
 
 /* Responsive questionnaire */
