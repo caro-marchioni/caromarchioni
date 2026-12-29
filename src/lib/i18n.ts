@@ -118,7 +118,6 @@ const spanishProfile = {
   "title": "Acompaño a empresas y equipos en crecimiento para mejorar sus procesos, fortalecer la experiencia del cliente y organizar las operaciones del día a día.",
   "aboutSummary": [
     "Ayudo a empresas en crecimiento a simplificar su día a día. Mi formación en psicología y mi experiencia docente me enseñaron a empezar por escuchar a quienes mejor conocen cada proceso.",
-    "En un centro de salud mental, gestionaba las agendas de los profesionales y ayudaba a probar el software que usábamos para organizar las citas. Esa experiencia sigue guiando mi trabajo con equipos digitales. Identifico dónde una herramienta o un proceso complica el trabajo y ayudo al equipo a resolverlo.",
   ],
 };
 
