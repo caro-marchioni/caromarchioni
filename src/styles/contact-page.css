@@ -472,3 +472,7 @@
     padding-inline: 16px;
   }
 }
+
+.contact-page-shell .footer-top-link:focus-visible {
+  outline-color: var(--paper);
+}
