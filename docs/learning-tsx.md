@@ -14,9 +14,8 @@ This project already follows that split:
 src/app/                         Route files and Next app setup
 src/components/                  Reusable UI components written in .tsx
 src/hooks/                       Reusable behavior written in .ts
-src/config/                      Editable constants written in .ts
 src/lib/                         Shared data written in .ts
-src/types/                       TypeScript types written in .ts
+src/styles/                      Shared and page-specific styles
 ```
 
 ## What TSX Is
@@ -42,7 +41,7 @@ That looks like HTML, but it is React UI syntax. TypeScript checks it because th
 Start with this file:
 
 ```txt
-src/components/home/HeroSection.tsx
+src/app/home-intro.tsx
 ```
 
 It is a good first TSX file because it mostly renders content and has almost no logic.
@@ -50,8 +49,8 @@ It is a good first TSX file because it mostly renders content and has almost no 
 Then read:
 
 ```txt
-src/components/layout/GlobalNav.tsx
-src/components/ui/NavLogo.tsx
+src/app/home-view.tsx
+src/components/home/ThankYouModal.tsx
 src/components/home/ContactSection.tsx
 ```
 
@@ -92,10 +91,10 @@ The `key` helps React track each item.
 ### Props Pass Data Into Components
 
 ```tsx
-<ContactSection onOpenContact={() => setIsContactOpen(true)} />
+<ContactSection locale={locale} />
 ```
 
-`onOpenContact` is a prop. It lets the parent pass behavior into the child component.
+`locale` tells the contact section which language to display.
 
 ### Hooks Keep Logic Out Of UI
 
@@ -147,9 +146,9 @@ It is harder to type-check, harder to maintain, and less secure.
 
 ## Learning Path
 
-1. Read `HeroSection.tsx`.
-2. Read `SkillsSection.tsx`.
+1. Read `home-intro.tsx`.
+2. Read `home-view.tsx`.
 3. Read `ContactSection.tsx`.
 4. Read `ContactModal.tsx`.
 5. Read `useContactForm.ts`.
-6. Compare `page.tsx` before and after the refactor: it now composes sections instead of owning all markup and behavior.
+6. Trace the form submission from `ContactModal` to `useContactForm`.

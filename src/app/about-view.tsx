@@ -51,9 +51,11 @@ export default function AboutView({ locale }: { locale: Locale }) {
           <div className="skill-dial" aria-label={t.skills}>
             {resume.skills.map((skill) => <span key={skill}>{skill}</span>)}
           </div>
-          <div className="about-points">
-            {resume.highlights.map((highlight) => <p key={highlight}>{highlight}</p>)}
-          </div>
+          {resume.highlights?.length ? (
+            <div className="about-points">
+              {resume.highlights.map((highlight) => <p key={highlight}>{highlight}</p>)}
+            </div>
+          ) : null}
         </section>
       </section>
 

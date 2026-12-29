@@ -1,0 +1,32 @@
+/* About page — professional experience grid */
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+.experience-grid .exhibit-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 335px;
+  aspect-ratio: 1 / 1;
+  scroll-snap-align: none;
+}
+.experience-grid .exhibit-info {
+  height: 100%;
+}
+@media (max-width: 1000px) {
+  .experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .experience-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .experience-grid .exhibit-card {
+    aspect-ratio: auto;
+    min-height: 300px;
+  }
+}

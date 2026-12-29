@@ -1,0 +1,168 @@
+.gallery-shell { background: var(--paper); }
+.primary-action, .services-button, .contact-primary-action { background: var(--accent); color: var(--button-text); }
+.primary-action:hover, .services-button:hover, .contact-primary-action:hover { background: #B8432F; color: var(--button-text); border-color: var(--accent); }
+.ghost-action, .services-text-link { color: var(--ink); }
+.ghost-action:hover, .services-text-link:hover { color: var(--accent); }
+.gallery-kicker, .services-type { color: var(--accent); }
+/* Header stays sticky and overlays the panorama at the top. */
+.immersive-wrap { width: min(var(--page-width), calc(100% - 2 * var(--page-padding))); margin-inline: auto; }
+.immersive-hero-stage {
+  isolation: isolate; position: relative; overflow: hidden;
+  background: #222222; margin-top: calc(-1 * var(--nav-height)); padding-top: var(--nav-height);
+}
+.immersive-hero-media { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #222222; }
+.immersive-hero-media img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 48%; filter: saturate(.97) brightness(.98);
+}
+.immersive-hero-media::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(0deg,#222222be 0%,rgba(34,34,34, 0.544) 10%,rgba(34,34,34, 0.2) 45%,transparent 82%),
+    linear-gradient(90deg,rgba(34,34,34, 0.827) 0%,rgba(34,34,34,.80) 23%,rgba(34,34,34,.50) 44%,rgba(34,34,34,.12) 68%,rgba(34,34,34,.02) 100%),
+    linear-gradient(180deg,rgba(34,34,34,.63),transparent 30%);
+}
+.immersive-hero {
+  min-height: clamp(500px, 69svh, 690px); display: flex; align-items: center;
+  padding-block: 64px 66px;
+}
+.immersive-message { max-width: 760px; min-width: 0; position: relative; }
+.immersive-kicker {
+  display: flex; align-items: center; gap: 12px; color: var(--accent);
+  font-size: 11px; letter-spacing: .13em; text-transform: uppercase; font-weight: 700;
+  margin: 0 0 24px; line-height: 1.4;
+}
+.immersive-kicker::before { content: ""; width: 31px; height: 1px; background: var(--amber); flex-shrink: 0; }
+.immersive-message h1 {
+  font-size: clamp(48px, 5.25vw, 80px); line-height: 1.045; max-width: 14ch;
+  letter-spacing: -.062em; font-weight: 700; margin: 0; text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(0,0,0,.17);
+}
+.immersive-message h1 span { display: block; color: var(--accent); }
+.immersive-description {
+  font-size: clamp(16px,1.52vw,20px); line-height: 1.6; max-width: 47ch;
+  color: #ecede4; margin: 24px 0 0; text-shadow: 0 1px 5px rgba(0,0,0,.45);
+}
+.immersive-message .hero-actions { margin-top: 28px; gap: 18px 26px; }
+.immersive-message .primary-action { gap: 24px; }
+.immersive-message .ghost-action { text-decoration: none; border-bottom: 1px solid rgba(240,138,117,.5); min-height: 40px; }
+.immersive-proof {
+  position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  border-top: 1px solid rgba(240,138,117,.29); padding-bottom: 29px;
+}
+.immersive-proof > div { padding: 21px 26px 0; min-width: 0; border-left: 1px solid rgba(240,138,117,.20); }
+.immersive-proof > div:first-child { border: 0; padding-left: 0; }
+.immersive-proof strong { display: block; font-size: clamp(23px,2.4vw,36px); font-weight: 400; color: #e5eadf; letter-spacing: -.045em; line-height: 1.2; }
+.immersive-proof p { color: var(--muted); font-size: 13px; line-height: 1.45; margin: 6px 0 0; max-width: 30ch; }
+/* Existing portfolio, About, Services and contact views keep their content and behavior. */
+.section-heading h2, .detail-header h1, .detail-placeholder h2, .contact-panel h2, .contact-modal-header h2, .thank-you-panel h2, .services-page h1, .services-page h2 {
+  font-family: var(--heading-font); font-weight: 700; letter-spacing: -.045em;
+  color: var(--ink); background: none;
+}
+.exhibit-card, .exhibit-card:nth-child(3n+2), .exhibit-card:nth-child(3n+3), .services-card, .services-card:first-child, .services-card:nth-child(2), .services-card:nth-child(3) {
+  background: var(--surface); border: 1px solid var(--line);
+}
+.services-outcomes { background: var(--sage); }
+.services-contact, .contact-gallery { background: #222222; }
+.contact-panel .gallery-kicker { color: var(--accent); }
+/* Shift Left: the street photograph is part of the composition, not a framed card. */
+.immersive-shift-left { isolation: isolate; position: relative; overflow: hidden; background: #222222; border-top: 1px solid var(--line); }
+.immersive-shift-media { position: absolute; inset: 0; z-index: -1; background: #222222; overflow: hidden; }
+.immersive-shift-media img { position: absolute; right: 0; top: 0; width: 58%; height: 100%; object-fit: cover; object-position: 58% 76%; filter: saturate(.83) brightness(.93); }
+.immersive-shift-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#222222 0%,#222222 31%,rgba(34,34,34,.94) 41%,rgba(34,34,34,.58) 52%,rgba(34,34,34,.09) 69%,transparent 100%),linear-gradient(0deg,rgba(34,34,34,.34),transparent 25%); }
+.immersive-shift-inner { min-height: clamp(470px,43vw,595px); padding-block: clamp(46px,6.3vw,90px); display: flex; align-items: center; }
+.immersive-shift-copy { max-width: 570px; position: relative; min-width: 0; }
+.immersive-shift-copy .immersive-kicker { margin-bottom: 20px; }
+.immersive-shift-copy h2 { font-size: clamp(42px,5vw,69px); font-weight: 700; line-height: 1.04; letter-spacing: -.061em; margin: 0; }
+.immersive-shift-copy h2 span { display: block; color: var(--accent); }
+.immersive-shift-description { font-size: clamp(16px,1.44vw,19px); line-height: 1.65; color: #e0e5dc; max-width: 43ch; margin: 24px 0 0; }
+#top { scroll-margin-top: 0; }
+#approach, #services, #shift-left, #experience, #skills, #contact { scroll-margin-top: calc(var(--nav-height) + 10px); }
+@media (min-width: 1500px) { .immersive-hero-media img { object-position: center 50%; } }
+@media (max-width: 900px) {
+  .immersive-hero { min-height: 560px; padding-block: 64px 50px; }
+  .immersive-hero-media img { object-position: 54% 46%; }
+  .immersive-hero-media::after { background: linear-gradient(0deg,#222222 0%,rgba(34,34,34,.86) 24%,rgba(34,34,34,.15) 70%),linear-gradient(90deg,rgba(34,34,34,.95),rgba(34,34,34,.72) 42%,rgba(34,34,34,.17) 100%),linear-gradient(180deg,rgba(34,34,34,.65),transparent 40%); }
+  .immersive-shift-inner { min-height: 480px; }
+  .immersive-shift-media img { width: 63%; object-position: 57% 72%; }
+  .immersive-shift-media::after { background: linear-gradient(90deg,#222222 0%,rgba(34,34,34,.98) 24%,rgba(34,34,34,.8) 44%,rgba(34,34,34,.20) 77%,transparent 100%); }
+  .immersive-shift-copy { max-width: 55%; }
+  .immersive-shift-copy h2 { font-size: clamp(38px,5.5vw,57px); }
+}
+@media (max-width: 760px) {
+  :root { --nav-height: 64px; --page-padding: 20px; }
+}
+@media (max-width: 560px) {
+  .immersive-hero-stage { overflow: hidden; }
+  .immersive-hero { min-height: 0; padding: 105px 0 43px; align-items: end; }
+  .immersive-hero-media img { width: 100%; height: 390px; object-position: 50% 48%; filter: saturate(.95) brightness(.96); }
+  .immersive-hero-media::after { background: linear-gradient(180deg,rgba(34,34,34, 0.6) 0%,rgba(34,34,34, 0.37) 100px,rgba(34,34,34, 0.77) 215px,#222222 410px,#222222 100%); }
+  .immersive-kicker { font-size: 10px; letter-spacing: .07em; margin-bottom: 16px; gap: 8px; }
+  .immersive-kicker::before { width: 18px; }
+  .immersive-message h1 { font-size: clamp(40px,10.7vw,56px); letter-spacing: -.055em; }
+  .immersive-description { font-size: 16px; margin-top: 20px; }
+  .immersive-message .hero-actions { gap: 10px 17px; margin-top: 20px; }
+  .immersive-message .primary-action { padding: 12px 15px; gap: 14px; font-size: 13px; }
+  .immersive-message .ghost-action { font-size: 13px; }
+  .immersive-proof { grid-template-columns: 1fr; padding-bottom: 18px; }
+  .immersive-proof > div, .immersive-proof > div:first-child { padding: 14px 0; border-left: 0; border-bottom: 1px solid rgba(240,138,117,.16); }
+  .immersive-proof > div:last-child { border-bottom: 0; }
+  .immersive-proof strong { font-size: 24px; }
+  .immersive-proof p { max-width: none; margin-top: 4px; }
+  .immersive-shift-media { position: relative; inset: auto; z-index: auto; aspect-ratio: 1984 / 2048; max-height: 440px; }
+  .immersive-shift-media img { width: 100%; height: 100%; object-position: center 73%; }
+  .immersive-shift-media::after { background: linear-gradient(0deg,#222222 0%,rgba(34,34,34,.65) 5%,transparent 22%); }
+  .immersive-shift-inner { min-height: 0; padding: 16px 0 42px; }
+  .immersive-shift-copy { max-width: 100%; }
+  .immersive-shift-copy h2 { font-size: clamp(38px,10.5vw,51px); }
+  .immersive-shift-description { font-size: 16px; margin-top: 18px; }
+}
+@media (max-width: 360px) {
+  :root { --page-padding: 15px; }
+}
+.immersive-homepage #experience .section-heading h2 { margin-top: 0; margin-bottom: 12px; }
+.immersive-expertise-intro { color: var(--muted); font-size: 16px; line-height: 1.65; margin: 0; }
+.immersive-expertise-areas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 8px 20px;
+  list-style: none;
+  padding: 14px 0;
+  margin: 0 0 22px;
+  border-block: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.immersive-shift-actions { gap: 8px 22px; margin-top: 24px; }
+.immersive-shift-actions .ghost-action { min-height: 44px; }
+.immersive-homepage .contact-panel h2 { margin: 0; font-size: clamp(30px, 3.2vw, 44px); }
+.immersive-homepage .contact-intro { margin: 10px 0 16px; }
+@media (max-width: 760px) {
+  .immersive-expertise-areas { gap: 8px 14px; margin-bottom: 16px; }
+  .immersive-shift-actions { gap: 6px 16px; }
+  .immersive-shift-actions .primary-action { padding: 12px 15px; font-size: 13px; }
+  .immersive-shift-actions .ghost-action { font-size: 13px; }
+}
+#experience {
+  background-color: var(--paper);
+}
+/* Embedded services and relocated expertise */
+.immersive-homepage #services { padding-block: clamp(36px, 5vw, 65px); }
+.immersive-homepage #services .services-section { margin-bottom: 0; }
+#experience .section-heading h2 { margin-top: 0; margin-bottom: 12px; }
+/* Homepage services and outcomes spacing */
+.immersive-homepage #services .services-expertise {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+.immersive-homepage .services-section,
+.immersive-homepage .services-outcomes {
+  margin-bottom: 0;
+}
