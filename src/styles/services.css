@@ -153,6 +153,21 @@
 }
 .services-card li + li { margin-top: 10px; }
 .services-card .services-text-link { margin-top: auto; }
+
+.services-card {
+  cursor: pointer;
+}
+
+.services-card:focus-visible {
+  outline: 3px solid var(--consulting-ink);
+  outline-offset: 4px;
+}
+
+.services-card:is(:hover, :focus-visible) .services-text-link {
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
+}
+
 .services-expertise {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);

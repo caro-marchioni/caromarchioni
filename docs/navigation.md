@@ -1,6 +1,6 @@
 # Website navigation
 
-The site has ten pages per language. Services are presented on the homepage. All three service offers link directly to the dedicated contact questionnaire in the corresponding language.
+The site has ten pages per language. Services are presented on the homepage. All three service cards are fully clickable and link directly to the dedicated contact questionnaire in the corresponding language. Each card is a single keyboard-accessible link.
 
 ```mermaid
 flowchart TD
@@ -13,7 +13,7 @@ flowchart TD
   About --> Grid
   Grid -->|Choose a role| Role[Experience detail]
   Role -->|Back to experience| Grid
-  Offers -->|Discuss this service| Form
+  Offers -->|Select a service card| Form
   Contact -->|Get in touch| Form
   Form -->|Successful submission| Confirmation[Thank you]
   Contact --> Calendly[Calendly ↗]
@@ -74,7 +74,7 @@ Run `npm run build` followed by `npm run test:smoke`. The export test walks inte
 Before release, check both languages on desktop and mobile.
 
 1. Tab to Skip to content and press Enter. Confirm the sticky header leaves the content visible.
-2. Confirm Services is absent from the header. From the homepage, use Explore services to reach the cards. Follow each service card directly to the Contact page and confirm the correct language is preserved.
+2. Confirm Services is absent from the header. From the homepage, use Explore services to reach the cards. Click anywhere on each service card and confirm navigation to the Contact page in the correct language. Verify that each card is a single keyboard tab stop.
 3. Follow the professional experience link, open a role, and return to the same card. Refresh and verify the card remains visible.
 4. Open Contact from an inner page. Refresh and verify the contact questionnaire, keyboard navigation and step validation. No submission is needed.
 5. Verify the Back to top footer link on every page type and the Back to homepage link on About and Contact. Check both languages, mobile layout and keyboard navigation.
