@@ -8,7 +8,7 @@ import { copy, localizedPath, type Locale } from "@/lib/i18n";
 
 type GalleryNavProps = {
   locale: Locale;
-  current?: "home" | "about" | "services" | "experience";
+  current?: "home" | "about" | "services" | "experience" | "contact";
 };
 
 export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
@@ -93,7 +93,7 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
         >
           <span className="gallery-link-label">{t.services}</span>
         </Link>
-        <SectionLink href={home + "#contact"} className="gallery-nav-control gallery-connect">
+        <SectionLink href={localizedPath(locale, "/contact")} className="gallery-nav-control gallery-connect">
           {t.contact}
         </SectionLink>
       </div>
