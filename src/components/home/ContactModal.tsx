@@ -1,26 +1,16 @@
-"use client";
-
-import type { FormEvent } from "react";
 import { Turnstile } from "@/app/turnstile";
+import type { useContactForm } from "@/hooks/useContactForm";
+import { copy, type Locale } from "@/lib/i18n";
 
-type ContactModalProps = {
-  inquiryStatus: {
-    type: "idle" | "success" | "error";
-    message: string;
-  };
-  isSubmittingInquiry: boolean;
-  challengeAttempt: number;
-  onClose: () => void;
-  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+type Props = {
+  locale: Locale;
+  form: ReturnType<typeof useContactForm>;
 };
 
-export function ContactModal({
-  inquiryStatus,
-  isSubmittingInquiry,
-  challengeAttempt,
-  onClose,
-  onSubmit,
-}: ContactModalProps) {
+export function ContactModal({ locale, form }: Props) {
+  const { setIsContactOpen, handleInquirySubmit, challengeAttempt, inquiryStatus, isSubmittingInquiry } = form;
+  const t = copy[locale];
+
   return (
     <div
       className="contact-modal"
@@ -28,71 +18,62 @@ export function ContactModal({
       aria-modal="true"
       aria-labelledby="contact-modal-title"
     >
-      <div className="contact-modal-backdrop" onClick={onClose} />
+      <div
+        className="contact-modal-backdrop"
+        onClick={() => setIsContactOpen(false)}
+      />
       <div className="contact-modal-panel">
         <div className="contact-modal-header">
           <div>
-            <h2 id="contact-modal-title">Start a conversation</h2>
+            <h2 id="contact-modal-title">{t.inquiryTitle}</h2>
           </div>
           <button
             type="button"
             className="contact-modal-close"
-            onClick={onClose}
-            aria-label="Close contact form"
+            onClick={() => setIsContactOpen(false)}
+            aria-label={t.closeForm}
           >
-            Close
+            {t.close}
           </button>
         </div>
 
-        <form className="contact-form" onSubmit={onSubmit}>
+        <form className="contact-form" onSubmit={handleInquirySubmit}>
           <div className="contact-form-grid">
             <label className="contact-field">
-              <span>First Name</span>
+              <span>{t.firstName}</span>
               <input
                 type="text"
                 name="firstName"
-                autoComplete="given-name"
-                required
-                maxLength={100}
+                autoComplete="given-name" required maxLength={100}
               />
             </label>
 
             <label className="contact-field">
-              <span>Last Name</span>
+              <span>{t.lastName}</span>
               <input
                 type="text"
                 name="lastName"
-                autoComplete="family-name"
-                required
-                maxLength={100}
+                autoComplete="family-name" required maxLength={100}
               />
             </label>
           </div>
 
           <label className="contact-field">
-            <span>Email</span>
-            <input
-              type="email"
-              name="email"
-              autoComplete="email"
-              required
-              maxLength={254}
-            />
+            <span>{t.email}</span>
+            <input type="email" name="email" autoComplete="email" required maxLength={254} />
           </label>
 
           <label className="contact-field">
-            <span>How could I help you?</span>
-            <textarea name="message" required maxLength={2000} rows={8} />
+            <span>{t.message}</span>
+            <textarea required name="message" maxLength={2000} rows={8} />
           </label>
 
-          <Turnstile key={challengeAttempt} />
+          <Turnstile key={challengeAttempt} locale={locale} />
 
           <div className="contact-form-footer">
-            <p
-              className={`contact-form-status contact-form-status-${inquiryStatus.type}`}
-            >
+            <p className={`contact-form-status contact-form-status-${inquiryStatus.type}`}>
               {inquiryStatus.type === "idle"
-                ? "Complete the security check before sending. Maximum 2000 characters."
+                ? t.maxChars
                 : inquiryStatus.message}
             </p>
             <button
@@ -100,7 +81,7 @@ export function ContactModal({
               className="primary-action"
               disabled={isSubmittingInquiry}
             >
-              {isSubmittingInquiry ? "Sending..." : "Send"}
+              {isSubmittingInquiry ? t.sending : t.send}
             </button>
           </div>
         </form>

@@ -25,7 +25,7 @@ type ResumeProfile = {
   socials: SocialLink[];
   experience: ExperienceItem[];
   skills: string[];
-  highlights: string[];
+  highlights?: string[];
 };
 
 export const resume: ResumeProfile = {

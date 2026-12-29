@@ -1,0 +1,187 @@
+/* Homepage — approved editorial palette and adaptive navigation. */
+.immersive-homepage {
+  --editorial-dark: #222222;
+  --editorial-light: #F3F0EC;
+  --editorial-surface: #FBFAF8;
+  --editorial-ink: #222222;
+  --editorial-muted: #555555;
+  --editorial-line: #D0CBC5;
+  --background: var(--editorial-dark);
+  --paper: var(--editorial-dark);
+  --nav-surface: var(--editorial-dark);
+  --foreground: #FBFAF8;
+  --ink: #FBFAF8;
+  --muted: #E4E1DD;
+  --accent: #F08A75;
+  --line: #555555;
+  --surface: #333333;
+  color: var(--ink);
+  background: var(--paper);
+}
+/* The navbar uses the exact background and contrast palette of the section below. */
+.immersive-homepage > .gallery-nav {
+  flex-shrink: 0;
+  background: var(--editorial-dark);
+  color: var(--ink);
+  border-bottom-color: rgba(240,138,117, .25);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: none;
+}
+.immersive-homepage > .gallery-nav[data-theme="light"] {
+  --ink: var(--editorial-ink);
+  --muted: var(--editorial-muted);
+  --accent: var(--editorial-muted);
+  background: var(--editorial-light);
+  color: var(--ink);
+  border-bottom-color: var(--editorial-line);
+}
+.immersive-homepage .gallery-nav .gallery-link,
+.immersive-homepage .gallery-nav .gallery-connect { color: var(--ink); }
+.immersive-homepage .gallery-nav .gallery-nav-mark {
+  color: var(--accent);
+  border-color: currentColor;
+  background: transparent;
+  height: 36px;
+}
+.immersive-homepage .gallery-nav .language-divider { color: var(--muted); }
+.immersive-homepage .gallery-nav .gallery-connect {
+  border-color: currentColor;
+  background: transparent;
+}
+.immersive-homepage .gallery-nav .gallery-connect:hover {
+  background: #FBFAF8;
+  color: #222222;
+  border-color: #222222;
+}
+.immersive-homepage :focus-visible { outline: 3px solid #F08A75; outline-offset: 4px; }
+.immersive-homepage > .gallery-nav[data-theme="light"] :focus-visible,
+.immersive-homepage > [data-nav-theme="light"] :focus-visible {
+  outline: 3px solid #222222;
+  outline-offset: 4px;
+}
+/* Hero: keep the panorama visible with a neutral, localized contrast gradient. */
+.immersive-homepage .immersive-hero-stage,
+.immersive-homepage .immersive-hero-media {
+  background: var(--editorial-dark);
+}
+.immersive-homepage .immersive-hero-media img {
+  object-position: center 48%;
+  filter: none;
+}
+.immersive-homepage .immersive-hero-media::after {
+  background: linear-gradient(90deg, rgba(0,0,0,.64) 0%, rgba(0,0,0,.59) 38%, rgba(0,0,0,.40) 50%, rgba(0,0,0,.10) 68%, transparent 82%);
+}
+.immersive-homepage .immersive-hero {
+  min-height: clamp(500px, 48vw, 660px);
+  padding-block: 64px;
+}
+.immersive-homepage .immersive-message h1,
+.immersive-homepage .immersive-description { text-shadow: none; }
+.immersive-homepage .immersive-description {
+  font-size: clamp(17px, 1.52vw, 20px);
+}
+.immersive-homepage .immersive-message .ghost-action {
+  min-height: 44px;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.immersive-homepage .immersive-proof-band { background: var(--editorial-dark); }
+.immersive-homepage .immersive-proof {
+  border-top-color: rgba(240,138,117, .32);
+}
+.immersive-homepage .immersive-proof p { max-width: 33ch; }
+/* Services and Expertise share a single light editorial surface. */
+.immersive-homepage > [data-nav-theme="light"] {
+  --ink: var(--editorial-ink);
+  --foreground: var(--editorial-ink);
+  --muted: var(--editorial-muted);
+  --accent: var(--editorial-muted);
+  --surface: var(--editorial-surface);
+  --line: var(--editorial-line);
+  width: 100%;
+  max-width: none;
+  padding: clamp(48px, 6vw, 88px) max(var(--page-padding), calc((100% - var(--page-width)) / 2));
+  color: var(--ink);
+  background: var(--editorial-light);
+}
+.immersive-homepage > #services[data-nav-theme="light"] {
+  padding-block: clamp(48px, 6vw, 88px);
+}
+.immersive-homepage #services .services-section,
+.immersive-homepage #expertise .services-expertise {
+  max-width: var(--page-width);
+  margin: 0 auto;
+}
+.immersive-homepage #services h2 { margin-bottom: 34px; }
+.immersive-homepage #services .services-grid { gap: 18px; }
+.immersive-homepage #services .services-card {
+  background: var(--editorial-surface);
+  border: 1px solid var(--editorial-line);
+  border-top: 3px solid #999490;
+  border-radius: 3px;
+  color: var(--editorial-ink);
+  padding: clamp(22px, 2.4vw, 34px);
+}
+.exhibit-card:is(:hover, :focus-visible), #services .services-card:is(:hover, :focus-within) {
+  background-color: var(--sage);
+  border-color: var(--amber);
+  box-shadow: 0 8px 22px rgb(34 34 34 / 12%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit-card,
+  .services-card {
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+  .exhibit-card:is(:hover, :focus-visible),
+  .services-card:is(:hover, :focus-within) {
+    transform: translateY(-4px);
+  }
+}
+.immersive-homepage #services .services-type {
+  color: var(--editorial-muted);
+  margin: 0 0 16px;
+}
+.immersive-homepage #services .services-card h3 {
+  font-size: clamp(21px, 1.8vw, 25px);
+  line-height: 1.09;
+  font-weight: 700;
+  min-height: 2.2em;
+  margin: 0 0 18px;
+}
+.immersive-homepage #services .services-description { line-height: 1.65; }
+.immersive-homepage #services .services-card ul {
+  margin: 22px 0 20px;
+  padding-top: 20px;
+  color: var(--editorial-ink);
+  line-height: 1.55;
+}
+.immersive-homepage > [data-nav-theme="light"] .services-text-link {
+  color: var(--editorial-ink);
+  min-height: 44px;
+  text-decoration-color: currentColor;
+}
+.immersive-homepage #expertise { scroll-margin-top: calc(var(--nav-height) + 10px); }
+.immersive-homepage #expertise .services-expertise {
+  border: 0;
+  padding-block: 0;
+  align-items: start;
+}
+.immersive-homepage #expertise h2 { max-width: 13ch; margin-bottom: 24px; }
+.immersive-homepage #expertise .services-tracks article { padding: 18px 0 22px; }
+.immersive-homepage #expertise .services-tracks article:first-child { padding-top: 0; }
+.immersive-homepage #expertise .services-text-link { margin-top: 12px; }
+/* Think Left retains its photograph, typography and composition. */
+.immersive-homepage .immersive-shift-left,
+.immersive-homepage .immersive-shift-media {
+  background: var(--editorial-dark);
+}
+.immersive-homepage .immersive-shift-left { border-top-color: #999490; }
+.immersive-homepage .immersive-shift-media img {
+  width: 58%;
+  object-position: 58% 76%;
+}
+.immersive-homepage .immersive-shift-media::after {
+  background: linear-gradient(90deg, var(--editorial-dark) 0%, var(--editorial-dark) 31%, rgba(34,34,34,.94) 41%, rgba(34,34,34,.58) 52%, rgba(34,34,34,.09) 69%, transparent 100%), linear-gradient(0deg, rgba(34,34,34,.34), transparent 25%);
+}
