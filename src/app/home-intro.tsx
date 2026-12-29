@@ -59,7 +59,7 @@ export function HomeIntro({ locale }: { locale: Locale }) {
         <section className="immersive-wrap immersive-hero">
           <div className="immersive-message">
             <p className="immersive-kicker">{c.specialty}</p>
-            <h1>{c.headline}</h1>
+            <h1 id="main-content" tabIndex={-1}>{c.headline}</h1>
             <p className="immersive-description">{c.description}</p>
             <div className="hero-actions">
               <SectionLink href="#services" className="primary-action">

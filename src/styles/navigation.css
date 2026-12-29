@@ -44,7 +44,6 @@
   font-family: var(--heading-font); font-weight: 700; font-size: 15px;
   letter-spacing: -.025em; line-height: 1.15;
 }
-.gallery-link { color: #e5e7df; }
 .gallery-link:hover, .gallery-link[aria-current="page"] {
   color: var(--accent); text-decoration: underline; text-underline-offset: 5px;
 }
@@ -78,4 +77,18 @@
   .gallery-nav-actions { gap: 2px; }
   .gallery-nav-control { font-size: 10px; padding-inline: 5px; }
   .gallery-nav-mark { padding: 0; width: 32px; min-height: 32px; }
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--page-padding);
+  top: 8px;
+  padding: 12px 16px;
+  background: #222;
+  color: #fff;
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: none; z-index: 1; }
+#main-content, .experience-grid .exhibit-card {
+  scroll-margin-top: calc(var(--nav-height) + 16px);
 }

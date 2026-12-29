@@ -224,10 +224,9 @@ export function ServicesSection({
 }) {
   const t = content[locale];
   const home = localizedPath(locale, "/");
-  const contactHref = home + "#contact";
+  const contactHref = embedded ? "#contact" : home + "#contact";
   const offers = t.offers;
-
-
+  const discuss = locale === "en" ? "Discuss this service" : "Consultar sobre este servicio";
 
   return (
     <section
@@ -237,7 +236,12 @@ export function ServicesSection({
       aria-label={t.label}
     >
       {/* Expertise — standalone Services page */}
-      {!embedded && <ServicesExpertise locale={locale} />}
+      {!embedded && (
+        <>
+          <h1 id="main-content" tabIndex={-1}>{t.label}</h1>
+          <ServicesExpertise locale={locale} />
+        </>
+      )}
 
       {/* Find the right level of support. */}
 
@@ -269,11 +273,10 @@ export function ServicesSection({
 
               <SectionLink
                 href={contactHref}
+                aria-label={`${discuss} – ${offer.title}`}
                 className="services-text-link"
               >
-                {locale === "en"
-                  ? "Discuss this service"
-                  : "Consultar sobre este servicio"}{" "}
+                {discuss}{" "}
                 <span aria-hidden="true">↗</span>
               </SectionLink>
             </article>

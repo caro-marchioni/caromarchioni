@@ -1,0 +1,118 @@
+<div id="cmr-navigation">
+  <style>
+    #cmr-navigation {
+      color-scheme: light dark;
+      --ink: var(--foreground, CanvasText);
+      --paper: var(--background, Canvas);
+      --pages: var(--viz-series-1, LinkText);
+      --contact: var(--viz-series-2, VisitedText);
+      --wire: color-mix(in srgb,var(--ink) 45%,var(--paper));
+      --quiet: color-mix(in srgb,var(--ink) 73%,var(--paper));
+      container-type:inline-size;
+      font: 14px/1.45 system-ui,sans-serif;
+      color:var(--ink);
+      padding:12px 4px;
+    }
+    #cmr-navigation * {box-sizing:border-box}
+    #cmr-navigation .mast {padding:0 0 20px}
+    #cmr-navigation h2 {margin:0 0 3px;font-size:20px;letter-spacing:-.6px}
+    #cmr-navigation .meta {font-size:12px;color:var(--quiet)}
+    #cmr-navigation .hub {
+      background:var(--ink);color:var(--paper);border-radius:9px;
+      text-align:center;padding:12px;font-weight:600;position:relative
+    }
+    #cmr-navigation .hub small {display:block;font-weight:400;font-size:12px;margin-top:3px}
+    #cmr-navigation .tree {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;padding-top:38px}
+    #cmr-navigation .tree:before,#cmr-navigation .tree:after,
+    #cmr-navigation .branch:before,#cmr-navigation .step:before {
+      content:"";position:absolute;background:var(--wire)
+    }
+    #cmr-navigation .tree:before {height:19px;width:1px;left:50%;top:0}
+    #cmr-navigation .tree:after {height:1px;top:18px;left:12.5%;right:12.5%}
+    #cmr-navigation .branch {position:relative;padding:0 5px;min-width:0;--tone:var(--pages)}
+    #cmr-navigation .branch:before {height:20px;width:1px;top:-20px;left:50%}
+    #cmr-navigation .contact {--tone:var(--contact)}
+    #cmr-navigation .node {
+      background:color-mix(in srgb,var(--tone) 10%,var(--paper));
+      border:1px solid color-mix(in srgb,var(--tone) 54%,var(--paper));
+      padding:11px 3px;text-align:center;border-radius:8px;
+    }
+    #cmr-navigation .node b {display:block;font-size:15px;letter-spacing:-.3px}
+    #cmr-navigation .route {font:12px/1.5 ui-monospace,monospace;color:var(--quiet)}
+    #cmr-navigation .children {padding:8px 0 0 12px}
+    #cmr-navigation .step {position:relative;padding:10px 0 8px 14px;font-size:13px;font-weight:500;overflow-wrap:anywhere}
+    #cmr-navigation .step:before {width:11px;top:19px;height:1px;left:0}
+    #cmr-navigation .step:after {content:"";position:absolute;left:0;top:-8px;bottom:0;width:1px;background:var(--wire)}
+    #cmr-navigation .step:last-child:after {bottom:auto;height:28px}
+    #cmr-navigation .step small {display:block;font-size:12px;font-weight:400;color:var(--quiet);margin-top:3px}
+    #cmr-navigation .jump {display:block;margin-top:3px;font-size:12px;color:color-mix(in srgb,var(--tone) 62%,var(--ink));font-weight:600}
+    #cmr-navigation .roles {border-top:1px solid var(--wire);margin-top:18px;padding:12px 5px 0}
+    #cmr-navigation summary {font-weight:500;padding:8px 0}
+    #cmr-navigation ol {columns:2;padding-left:22px;margin:6px 0;color:var(--quiet);font-size:13px}
+    #cmr-navigation li {break-inside:avoid;padding:3px 0}
+    @container (max-width:570px) {
+      #cmr-navigation .tree {display:block;padding:0 0 0 18px}
+      #cmr-navigation .tree:before,#cmr-navigation .tree:after {display:none}
+      #cmr-navigation .branch {padding:17px 0 0 18px;border-left:1px solid var(--wire)}
+      #cmr-navigation .branch:before {width:18px;height:1px;top:45px;left:0}
+      #cmr-navigation .node {display:flex;align-items:center;justify-content:space-between;padding:12px;gap:6px;flex-wrap:wrap}
+      #cmr-navigation .children {padding-top:6px}
+      #cmr-navigation .step {padding-block:8px 5px}
+      #cmr-navigation ol {columns:1}
+    }
+  </style>
+  <div class="mast">
+    <h2>Caro Marchioni Reyes</h2>
+    <div class="meta">Website navigation · 10 pages per language</div>
+  </div>
+  <div class="hub">Global navigation
+    <small>EN ⇄ ES &nbsp;·&nbsp; Same page and linked section</small>
+  </div>
+  <div class="tree">
+    <section class="branch">
+      <div class="node"><b>CMR · Home</b><span class="route">/</span></div>
+      <div class="children">
+        <div class="step">Introduction<span class="jump">→ About Me</span></div>
+        <div class="step">Explore services<small>3 offers on Home</small><span class="jump contact">→ Contact</span></div>
+        <div class="step">Think left<small>Think ahead</small><span class="jump">→ Offers or About</span></div>
+        <div class="step">Expertise<span class="jump">→ Experience grid</span></div>
+        <div class="step">Footer<small>↑ Back to top</small></div>
+      </div>
+    </section>
+    <section class="branch">
+      <div class="node"><b>About Me</b><span class="route">/about</span></div>
+      <div class="children">
+        <div class="step">Profile<span class="jump">← Home</span></div>
+        <div class="step">Expertise &amp; experience<small>Areas of focus</small></div>
+        <div class="step">Experience grid<small>7 role cards</small><span class="jump">↓ Open a role</span></div>
+        <div class="step">Role details<small>Responsibilities</small><span class="jump">↩ Selected card</span></div>
+      </div>
+    </section>
+    <section class="branch">
+      <div class="node"><b>Services</b><span class="route">/services</span></div>
+      <div class="children">
+        <div class="step">Consulting expertise<span class="jump">→ Experience grid</span></div>
+        <div class="step">3 service offers<small>Assessment<br>Implementation<br>Ongoing support</small><span class="jump contact">→ Contact</span></div>
+        <div class="step">Outcomes</div>
+        <div class="step">Let’s talk<span class="jump contact">→ Contact</span></div>
+      </div>
+    </section>
+    <section class="branch contact">
+      <div class="node"><b>Contact</b><span class="route">/#contact</span></div>
+      <div class="children">
+        <div class="step">Get in touch<small>Enquiry form</small><span class="jump">↩ Close or Esc</span></div>
+        <div class="step">Send enquiry<small>Thank you</small><span class="jump">↑ Top of Home</span></div>
+        <div class="step">Book a call<span class="jump">↗ Calendly</span></div>
+        <div class="step">Connect<span class="jump">↗ LinkedIn</span></div>
+      </div>
+    </section>
+  </div>
+  <details class="roles">
+    <summary class="cursor-interaction">7 experience pages</summary>
+    <ol>
+      <li>Titan OS</li><li>FX Digital</li><li>Grupo Digital</li><li>Revolt</li>
+      <li>Learnlight</li><li>Entrelazando</li><li>Globant</li>
+    </ol>
+  </details>
+  <div class="meta">English routes shown · Spanish prefix /es &nbsp;·&nbsp; ↗ External site</div>
+</div>

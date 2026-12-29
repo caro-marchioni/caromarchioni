@@ -82,7 +82,8 @@ export function ExpertiseSection({
       <div className="experience-grid">
         {resume.experience.map((item) => (
           <Link
-            key={`${item.role}-${item.period}`}
+            id={item.slug}
+            key={item.slug}
             href={localizedPath(
               locale,
               `/experience/${item.slug}`

@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import { Turnstile } from "@/app/turnstile";
 import type { useContactForm } from "@/hooks/useContactForm";
 import { copy, type Locale } from "@/lib/i18n";
@@ -11,11 +12,19 @@ export function ContactModal({ locale, form }: Props) {
   const { setIsContactOpen, handleInquirySubmit, challengeAttempt, inquiryStatus, isSubmittingInquiry } = form;
   const t = copy[locale];
 
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current!;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
+
   return (
-    <div
+    <dialog
+      ref={dialogRef}
       className="contact-modal"
-      role="dialog"
-      aria-modal="true"
+      onCancel={() => setIsContactOpen(false)}
       aria-labelledby="contact-modal-title"
     >
       <div
@@ -86,6 +95,6 @@ export function ContactModal({ locale, form }: Props) {
           </div>
         </form>
       </div>
-    </div>
+    </dialog>
   );
 }

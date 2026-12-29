@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SectionLink } from "@/app/section-link";
 import { notFound } from "next/navigation";
 import { GalleryNav } from "@/app/gallery-nav";
 import { copy, getResume, localizedPath, type Locale } from "@/lib/i18n";
@@ -16,8 +16,8 @@ export default function ExperienceView({ slug, locale }: { slug: string; locale:
     <main className="gallery-shell editorial-shell min-h-screen">
       <GalleryNav locale={locale} current="experience" />
 
-      <section className="detail-page">
-        <Link href={localizedPath(locale, "/about") + "#experience"} className="gallery-link detail-back-link">
+      <section className="detail-page" id="main-content" tabIndex={-1}>
+        <SectionLink href={localizedPath(locale, "/about") + "#" + item.slug} className="detail-back-link">
           <svg
             className="detail-back-icon"
             viewBox="0 0 24 24"
@@ -33,7 +33,7 @@ export default function ExperienceView({ slug, locale }: { slug: string; locale:
             />
           </svg>
           {t.backPortfolio}
-        </Link>
+        </SectionLink>
 
         <header className="detail-header">
           <p className="gallery-kicker">{item.period}</p>
