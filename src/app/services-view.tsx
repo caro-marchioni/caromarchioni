@@ -194,8 +194,7 @@ export function ServicesSection({
   embedded?: boolean;
 }) {
   const t = content[locale];
-  const home = localizedPath(locale, "/");
-  const contactHref = embedded ? "#contact" : home + "#contact";
+  const contactHref = localizedPath(locale, "/contact");
   const offers = t.offers;
   const discuss = locale === "en" ? "Discuss this service" : "Consultar sobre este servicio";
 

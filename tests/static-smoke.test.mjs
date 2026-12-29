@@ -152,3 +152,24 @@ test("services remain on the homepage without standalone pages or navigation lin
   assert.ok(readPage("index.html").includes("Business Health Assessment"));
   assert.ok(readPage("es.html").includes("Diagnóstico de operaciones"));
 });
+
+test("all service CTAs link directly to the localized contact page", () => {
+  const prefix = process.env.GITHUB_ACTIONS === "true" ? "/caromarchioni" : "";
+
+  for (const [page, label, destination] of [
+    ["index.html", "Discuss this service", "/contact"],
+    ["es.html", "Consultar sobre este servicio", "/es/contact"]
+  ]) {
+    const html = readPage(page);
+
+    const links = [...html.matchAll(/<a\b[^>]*>/gi)]
+      .map(match => match[0])
+      .filter(tag => tag.includes(`aria-label="${label}`));
+
+    assert.equal(links.length, 3);
+
+    for (const link of links) {
+      assert.ok(link.includes(`href="${prefix}${destination}"`), link);
+    }
+  }
+});
