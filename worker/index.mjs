@@ -1,7 +1,10 @@
+import { validateContactSubmission } from "./contact-validation.mjs";
+import questionnaire from "../src/lib/contact-questionnaire.json" with { type: "json" };
+
 const DOMAIN = "caromarchionireyes.com";
 const RECIPIENT = "carolina.marchioni@gmail.com";
 const SENDER = `info@${DOMAIN}`;
-const MAX_BODY_BYTES = 16384;
+const MAX_BODY_BYTES = 49152;
 
 function json(data, status = 200) {
   return Response.json(data, {
@@ -21,15 +24,15 @@ export default {
     }
 
     if (request.method !== "POST") {
-      return json({ error: "Method not allowed" }, 405);
+      return json({ code: "METHOD_NOT_ALLOWED", error: "Method not allowed" }, 405);
     }
 
     if (request.headers.get("Origin") !== `https://${DOMAIN}`) {
-      return json({ error: "Forbidden" }, 403);
+      return json({ code: "FORBIDDEN", error: "Forbidden" }, 403);
     }
 
     if (!request.headers.get("Content-Type")?.includes("application/json")) {
-      return json({ error: "Invalid content type" }, 415);
+      return json({ code: "INVALID_CONTENT_TYPE", error: "Invalid content type" }, 415);
     }
 
     let data;
@@ -49,7 +52,7 @@ export default {
 
         if (size > MAX_BODY_BYTES) {
           await reader.cancel();
-          return json({ error: "Request too large" }, 413);
+          return json({ code: "PAYLOAD_TOO_LARGE", error: "Request too large" }, 413);
         }
 
         body += decoder.decode(value, { stream: true });
@@ -58,39 +61,18 @@ export default {
       body += decoder.decode();
       data = JSON.parse(body);
     } catch {
-      return json({ error: "Invalid request" }, 400);
+      return json({ code: "INVALID_REQUEST", error: "Invalid request" }, 400);
     }
 
-    if (!data || typeof data !== "object" || Array.isArray(data)) {
-      return json({ error: "Invalid request" }, 400);
+    const validation = validateContactSubmission(data);
+    if (!validation.valid) {
+      return json({ code: "VALIDATION_ERROR", error: "Please check your form fields." }, 400);
     }
 
-    const { firstName, lastName, email, message, token } = data;
-
-    if (
-      [firstName, lastName, email, message, token]
-        .some(value => typeof value !== "string")
-    ) {
-      return json({ error: "Invalid form fields" }, 400);
-    }
-
-    if (
-      !firstName.trim() ||
-      firstName.length > 100 ||
-      !lastName.trim() ||
-      lastName.length > 100 ||
-      email.length > 254 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-      !message.trim() ||
-      message.length > 2000 ||
-      !token ||
-      token.length > 2048
-    ) {
-      return json({ error: "Please check your form fields." }, 400);
-    }
+    const { answers, locale, token } = validation.data;
 
     if (!env.TURNSTILE_SECRET_KEY) {
-      return json({ error: "Service temporarily unavailable." }, 503);
+      return json({ code: "SERVICE_UNAVAILABLE", error: "Service temporarily unavailable." }, 503);
     }
 
     try {
@@ -108,42 +90,59 @@ export default {
         }
       );
 
+      if (!verification.ok) {
+        return json({
+          code: "SERVICE_UNAVAILABLE",
+          error: "Security verification unavailable."
+        }, 503);
+      }
+
       const result = await verification.json();
 
       if (
-        !verification.ok ||
         !result.success ||
         result.hostname !== DOMAIN ||
         result.action !== "contact"
       ) {
         return json({
+          code: "SECURITY_VERIFICATION_FAILED",
           error: "Security verification failed. Please try again."
         }, 403);
       }
     } catch {
-      return json({ error: "Security verification unavailable." }, 503);
+      return json({ code: "SERVICE_UNAVAILABLE", error: "Security verification unavailable." }, 503);
     }
 
     try {
       await env.EMAIL.send({
         from: SENDER,
         to: RECIPIENT,
-        replyTo: email,
+        replyTo: answers.email,
         subject: "New website enquiry",
         text: [
           "New enquiry from caromarchionireyes.com",
-          "",
-          `Name: ${firstName.trim()} ${lastName.trim()}`,
-          `Email: ${email}`,
-          "",
-          "Message:",
-          message.trim()
+          `Language: ${locale}`,
+          ...questionnaire.flatMap(step => [
+            "",
+            step.title[locale],
+            ...step.questions.flatMap(question => {
+              const answer = answers[question.id];
+              const label = value => question.options?.find(
+                option => option.value === value
+              )?.label[locale] ?? value;
+              const text = Array.isArray(answer)
+                ? answer.map(label).join(", ")
+                : label(answer);
+              return ["", question.label[locale], text || "—"];
+            })
+          ])
         ].join("\n")
       });
 
       return json({ success: true });
     } catch {
       return json({
+        code: "DELIVERY_FAILED",
         error: "Unable to send your message. Please try again."
       }, 502);
     }

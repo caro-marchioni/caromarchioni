@@ -55,7 +55,7 @@
 .immersive-proof strong { display: block; font-size: clamp(23px,2.4vw,36px); font-weight: 400; color: #e5eadf; letter-spacing: -.045em; line-height: 1.2; }
 .immersive-proof p { color: var(--muted); font-size: 13px; line-height: 1.45; margin: 6px 0 0; max-width: 30ch; }
 /* Existing portfolio, About, Services and contact views keep their content and behavior. */
-.detail-header h1, .detail-placeholder h2, .contact-panel h2, .contact-modal-header h2, .thank-you-panel h2, .services-page h1, .services-page h2 {
+.detail-header h1, .detail-placeholder h2, .contact-panel h2, .services-page h1, .services-page h2 {
   font-family: var(--heading-font); font-weight: 700; letter-spacing: -.045em;
   color: var(--ink); background: none;
 }

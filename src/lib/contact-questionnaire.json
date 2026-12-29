@@ -1,0 +1,459 @@
+[
+  {
+    "title": {
+      "en": "Your business",
+      "es": "Tu negocio"
+    },
+    "questions": [
+      {
+        "id": "companyName",
+        "label": {
+          "en": "Company name",
+          "es": "Nombre de la empresa"
+        },
+        "type": "text",
+        "required": true,
+        "maxLength": 150
+      },
+      {
+        "id": "contactName",
+        "label": {
+          "en": "Contact name and role",
+          "es": "Nombre y cargo"
+        },
+        "type": "text",
+        "required": true,
+        "maxLength": 150
+      },
+      {
+        "id": "email",
+        "label": {
+          "en": "Contact email",
+          "es": "Correo electrónico"
+        },
+        "type": "email",
+        "required": true,
+        "maxLength": 254
+      },
+      {
+        "id": "website",
+        "label": {
+          "en": "Company website",
+          "es": "Sitio web de la empresa"
+        },
+        "type": "url",
+        "required": false,
+        "maxLength": 500
+      },
+      {
+        "id": "businessDescription",
+        "label": {
+          "en": "What does your business do?",
+          "es": "¿A qué se dedica tu negocio?"
+        },
+        "type": "textarea",
+        "required": true,
+        "maxLength": 1500
+      },
+      {
+        "id": "teamSize",
+        "label": {
+          "en": "How many people work in your business?",
+          "es": "¿Cuántas personas trabajan en tu negocio?"
+        },
+        "type": "single",
+        "required": true,
+        "options": [
+          {
+            "value": "solo",
+            "label": {
+              "en": "Just me",
+              "es": "Solo yo"
+            }
+          },
+          {
+            "value": "2-5",
+            "label": {
+              "en": "2–5",
+              "es": "2–5"
+            }
+          },
+          {
+            "value": "6-10",
+            "label": {
+              "en": "6–10",
+              "es": "6–10"
+            }
+          },
+          {
+            "value": "11-30",
+            "label": {
+              "en": "11–30",
+              "es": "11–30"
+            }
+          },
+          {
+            "value": "31+",
+            "label": {
+              "en": "31+",
+              "es": "31+"
+            }
+          }
+        ]
+      },
+      {
+        "id": "customerType",
+        "label": {
+          "en": "Who are your main customers?",
+          "es": "¿Quiénes son tus principales clientes?"
+        },
+        "type": "single",
+        "required": true,
+        "options": [
+          {
+            "value": "b2b",
+            "label": {
+              "en": "Businesses (B2B)",
+              "es": "Empresas (B2B)"
+            }
+          },
+          {
+            "value": "b2c",
+            "label": {
+              "en": "Consumers (B2C)",
+              "es": "Consumidores (B2C)"
+            }
+          },
+          {
+            "value": "both",
+            "label": {
+              "en": "Both",
+              "es": "Ambos"
+            }
+          },
+          {
+            "value": "other",
+            "label": {
+              "en": "Other",
+              "es": "Otros"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Your objectives",
+      "es": "Tus objetivos"
+    },
+    "questions": [
+      {
+        "id": "businessStage",
+        "label": {
+          "en": "What stage is your business currently in?",
+          "es": "¿En qué etapa se encuentra tu negocio?"
+        },
+        "type": "single",
+        "required": true,
+        "options": [
+          {
+            "value": "starting",
+            "label": {
+              "en": "Starting operations",
+              "es": "Inicio de operaciones"
+            }
+          },
+          {
+            "value": "consolidating",
+            "label": {
+              "en": "Consolidating operations",
+              "es": "Consolidación de operaciones"
+            }
+          },
+          {
+            "value": "growing",
+            "label": {
+              "en": "Growing and expanding",
+              "es": "Crecimiento y expansión"
+            }
+          },
+          {
+            "value": "scaling",
+            "label": {
+              "en": "Scaling the team and processes",
+              "es": "Escalado del equipo y los procesos"
+            }
+          },
+          {
+            "value": "transforming",
+            "label": {
+              "en": "Restructuring or transforming",
+              "es": "Reestructuración o transformación"
+            }
+          }
+        ]
+      },
+      {
+        "id": "improvementAreas",
+        "label": {
+          "en": "Which areas would you like to improve?",
+          "es": "¿Qué áreas te gustaría mejorar?"
+        },
+        "type": "multiple",
+        "required": true,
+        "options": [
+          {
+            "value": "growth",
+            "label": {
+              "en": "Business consolidation and growth",
+              "es": "Consolidación y crecimiento del negocio"
+            }
+          },
+          {
+            "value": "processes",
+            "label": {
+              "en": "Processes and workflows",
+              "es": "Procesos y flujos de trabajo"
+            }
+          },
+          {
+            "value": "team",
+            "label": {
+              "en": "Team organization and delegation",
+              "es": "Organización del equipo y delegación"
+            }
+          },
+          {
+            "value": "delivery",
+            "label": {
+              "en": "Project and delivery management",
+              "es": "Gestión de proyectos y entregas"
+            }
+          },
+          {
+            "value": "automation",
+            "label": {
+              "en": "Tools and automation",
+              "es": "Herramientas y automatización"
+            }
+          },
+          {
+            "value": "quality",
+            "label": {
+              "en": "Software quality and testing",
+              "es": "Calidad de software y testing"
+            }
+          },
+          {
+            "value": "other",
+            "label": {
+              "en": "Other / Not sure yet",
+              "es": "Otros / Aún no lo sé"
+            }
+          }
+        ]
+      },
+      {
+        "id": "challenges",
+        "label": {
+          "en": "What are your biggest challenges right now?",
+          "es": "¿Cuáles son tus principales desafíos actualmente?"
+        },
+        "type": "multiple",
+        "required": true,
+        "options": [
+          {
+            "value": "dependency",
+            "label": {
+              "en": "Founder dependency",
+              "es": "Dependencia de la persona fundadora"
+            }
+          },
+          {
+            "value": "roles",
+            "label": {
+              "en": "Unclear roles and responsibilities",
+              "es": "Roles y responsabilidades poco claros"
+            }
+          },
+          {
+            "value": "workflows",
+            "label": {
+              "en": "Inconsistent workflows",
+              "es": "Flujos de trabajo inconsistentes"
+            }
+          },
+          {
+            "value": "delays",
+            "label": {
+              "en": "Delivery delays",
+              "es": "Retrasos en las entregas"
+            }
+          },
+          {
+            "value": "capacity",
+            "label": {
+              "en": "Limited capacity to grow",
+              "es": "Capacidad de crecimiento limitada"
+            }
+          },
+          {
+            "value": "communication",
+            "label": {
+              "en": "Communication and coordination issues",
+              "es": "Problemas de comunicación y coordinación"
+            }
+          },
+          {
+            "value": "manual",
+            "label": {
+              "en": "Manual or repetitive work",
+              "es": "Trabajo manual o repetitivo"
+            }
+          },
+          {
+            "value": "fragmentation",
+            "label": {
+              "en": "Fragmented tools and information",
+              "es": "Herramientas e información fragmentadas"
+            }
+          },
+          {
+            "value": "rework",
+            "label": {
+              "en": "Quality issues and rework",
+              "es": "Problemas de calidad y retrabajo"
+            }
+          },
+          {
+            "value": "other",
+            "label": {
+              "en": "Other / Not sure",
+              "es": "Otros / No lo sé"
+            }
+          }
+        ]
+      },
+      {
+        "id": "objectives",
+        "label": {
+          "en": "What would you like to achieve by working together?",
+          "es": "¿Qué te gustaría conseguir trabajando juntos?"
+        },
+        "type": "multiple",
+        "required": true,
+        "options": [
+          {
+            "value": "standardize",
+            "label": {
+              "en": "Standardize processes",
+              "es": "Estandarizar procesos"
+            }
+          },
+          {
+            "value": "quality",
+            "label": {
+              "en": "Improve delivery quality",
+              "es": "Mejorar la calidad de las entregas"
+            }
+          },
+          {
+            "value": "independence",
+            "label": {
+              "en": "Reduce founder dependency",
+              "es": "Reducir la dependencia de la persona fundadora"
+            }
+          },
+          {
+            "value": "ownership",
+            "label": {
+              "en": "Clarify roles and ownership",
+              "es": "Clarificar roles y responsabilidades"
+            }
+          },
+          {
+            "value": "coordination",
+            "label": {
+              "en": "Improve team coordination",
+              "es": "Mejorar la coordinación del equipo"
+            }
+          },
+          {
+            "value": "efficiency",
+            "label": {
+              "en": "Increase operational efficiency",
+              "es": "Aumentar la eficiencia operativa"
+            }
+          },
+          {
+            "value": "automation",
+            "label": {
+              "en": "Automate repetitive tasks",
+              "es": "Automatizar tareas repetitivas"
+            }
+          },
+          {
+            "value": "visibility",
+            "label": {
+              "en": "Improve visibility and reporting",
+              "es": "Mejorar la visibilidad y los informes"
+            }
+          },
+          {
+            "value": "growth",
+            "label": {
+              "en": "Prepare for sustainable growth",
+              "es": "Preparar el negocio para un crecimiento sostenible"
+            }
+          },
+          {
+            "value": "other",
+            "label": {
+              "en": "Other / Not sure",
+              "es": "Otros / No lo sé"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Additional context",
+      "es": "Contexto adicional"
+    },
+    "questions": [
+      {
+        "id": "tools",
+        "label": {
+          "en": "What tools or platforms do you currently use to manage your business?",
+          "es": "¿Qué herramientas o plataformas utilizas para gestionar tu negocio?"
+        },
+        "type": "textarea",
+        "required": true,
+        "maxLength": 1500
+      },
+      {
+        "id": "previousConsulting",
+        "label": {
+          "en": "Have you previously worked with a consultant or implemented improvement initiatives?",
+          "es": "¿Has trabajado anteriormente con un consultor o implementado iniciativas de mejora?"
+        },
+        "type": "textarea",
+        "required": false,
+        "maxLength": 1500
+      },
+      {
+        "id": "additionalInformation",
+        "label": {
+          "en": "Is there anything else we should know before our meeting?",
+          "es": "¿Hay algo más que debamos saber antes de nuestra reunión?"
+        },
+        "type": "textarea",
+        "required": false,
+        "maxLength": 1500
+      }
+    ]
+  }
+]
