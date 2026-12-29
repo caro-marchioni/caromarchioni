@@ -69,6 +69,7 @@ test("rejects GET requests", async t => {
   );
 
   assert.equal(response.status, 405);
+  assert.equal((await response.json()).code, "METHOD_NOT_ALLOWED");
 });
 
 test("rejects requests from another origin", async t => {
@@ -85,6 +86,7 @@ test("rejects requests from another origin", async t => {
   );
 
   assert.equal(response.status, 403);
+  assert.equal((await response.json()).code, "FORBIDDEN");
   assert.equal(sent.length, 0);
 });
 
@@ -97,6 +99,7 @@ test("rejects an invalid email", async t => {
   );
 
   assert.equal(response.status, 400);
+  assert.equal((await response.json()).code, "VALIDATION_ERROR");
   assert.equal(sent.length, 0);
 });
 
@@ -109,6 +112,7 @@ test("rejects an empty business description", async t => {
   );
 
   assert.equal(response.status, 400);
+  assert.equal((await response.json()).code, "VALIDATION_ERROR");
   assert.equal(sent.length, 0);
 });
 
@@ -121,6 +125,7 @@ test("rejects business descriptions exceeding 1500 characters", async t => {
   );
 
   assert.equal(response.status, 400);
+  assert.equal((await response.json()).code, "VALIDATION_ERROR");
 });
 
 test("rejects a failed Turnstile verification", async t => {
@@ -133,6 +138,7 @@ test("rejects a failed Turnstile verification", async t => {
   const response = await worker.fetch(request(), env);
 
   assert.equal(response.status, 403);
+  assert.equal((await response.json()).code, "SECURITY_VERIFICATION_FAILED");
   assert.equal(sent.length, 0);
 });
 
@@ -150,6 +156,7 @@ test("rejects a mismatched Turnstile action", async t => {
   const response = await worker.fetch(request(), env);
 
   assert.equal(response.status, 403);
+  assert.equal((await response.json()).code, "SECURITY_VERIFICATION_FAILED");
   assert.equal(sent.length, 0);
 });
 
@@ -165,6 +172,7 @@ test("handles email delivery failure", async t => {
   const response = await worker.fetch(request(), env);
 
   assert.equal(response.status, 502);
+  assert.equal((await response.json()).code, "DELIVERY_FAILED");
 });
 
 test("preserves static website routing", async t => {
@@ -256,6 +264,7 @@ test("rejects a mismatched Turnstile hostname", async t => {
   const response = await worker.fetch(request(), env);
 
   assert.equal(response.status, 403);
+  assert.equal((await response.json()).code, "SECURITY_VERIFICATION_FAILED");
   assert.equal(sent.length, 0);
 });
 
@@ -267,6 +276,7 @@ test("handles a missing Turnstile secret", async t => {
   const response = await worker.fetch(request(), env);
 
   assert.equal(response.status, 503);
+  assert.equal((await response.json()).code, "SERVICE_UNAVAILABLE");
   assert.equal(sent.length, 0);
 });
 
@@ -278,6 +288,7 @@ test("rejects malformed JSON", async t => {
   );
 
   assert.equal(response.status, 400);
+  assert.equal((await response.json()).code, "INVALID_REQUEST");
   assert.equal(sent.length, 0);
 });
 
@@ -294,6 +305,7 @@ test("rejects unsupported content types", async t => {
   );
 
   assert.equal(response.status, 415);
+  assert.equal((await response.json()).code, "INVALID_CONTENT_TYPE");
   assert.equal(sent.length, 0);
 });
 
@@ -305,6 +317,7 @@ test("rejects oversized requests", async t => {
   );
 
   assert.equal(response.status, 413);
+  assert.equal((await response.json()).code, "PAYLOAD_TOO_LARGE");
   assert.equal(sent.length, 0);
 });
 
@@ -322,5 +335,37 @@ test("rejects legacy contact submissions", async t => {
   );
 
   assert.equal(response.status, 400);
+  assert.equal((await response.json()).code, "VALIDATION_ERROR");
+  assert.equal(sent.length, 0);
+});
+
+test("handles a Turnstile service HTTP failure", async t => {
+  const { env, sent } = setup(t);
+
+  fetch.mock.mockImplementation(async () =>
+    Response.json(
+      { success: false },
+      { status: 503 }
+    )
+  );
+
+  const response = await worker.fetch(request(), env);
+
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).code, "SERVICE_UNAVAILABLE");
+  assert.equal(sent.length, 0);
+});
+
+test("handles a Turnstile network failure", async t => {
+  const { env, sent } = setup(t);
+
+  fetch.mock.mockImplementation(async () => {
+    throw new Error("Network unavailable");
+  });
+
+  const response = await worker.fetch(request(), env);
+
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).code, "SERVICE_UNAVAILABLE");
   assert.equal(sent.length, 0);
 });
