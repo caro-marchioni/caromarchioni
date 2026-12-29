@@ -1,6 +1,30 @@
 .gallery-shell { background: var(--paper); }
-.primary-action, .services-button, .contact-primary-action { background: var(--accent); color: var(--button-text); }
-.primary-action:hover, .services-button:hover, .contact-primary-action:hover { background: #B8432F; color: var(--button-text); border-color: var(--accent); }
+:is(.primary-action, .services-button, .contact-primary-action, .questionnaire-next, .gallery-connect) {
+  background: var(--cta-background);
+  color: var(--cta-foreground);
+  border-color: var(--cta-border);
+}
+
+:is(.primary-action, .services-button, .contact-primary-action, .questionnaire-next, .gallery-connect):not(:disabled):is(:hover, :focus-visible, :active) {
+  background: var(--cta-interactive-background);
+  color: var(--cta-interactive-foreground);
+  border-color: var(--cta-border);
+}
+
+:is(.primary-action, .services-button, .contact-primary-action, .questionnaire-next, .gallery-connect):focus-visible {
+  outline: 3px solid var(--cta-focus);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.primary-action, .services-button, .contact-primary-action, .questionnaire-next, .gallery-connect) {
+    transition: background-color 180ms ease, color 180ms ease, transform 120ms ease;
+  }
+
+  :is(.primary-action, .services-button, .contact-primary-action, .questionnaire-next, .gallery-connect):not(:disabled):active {
+    transform: scale(.98);
+  }
+}
 .ghost-action, .services-text-link { color: var(--ink); }
 .ghost-action:hover, .services-text-link:hover { color: var(--accent); }
 .gallery-kicker, .services-type { color: var(--accent); }

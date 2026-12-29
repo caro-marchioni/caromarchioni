@@ -218,3 +218,103 @@ test("contact pages provide localized back-to-home navigation", () => {
     assert.ok(link.includes(label), page);
   }
 });
+
+test("primary CTA colours meet accessibility contrast requirements", () => {
+  const base = readFileSync(new URL("../src/styles/base.css", import.meta.url), "utf8");
+  const home = readFileSync(new URL("../src/styles/homepage.css", import.meta.url), "utf8");
+
+  function token(css, name) {
+    const match = css.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6});`, "i"));
+    assert.ok(match, `Missing token: ${name}`);
+    return match[1];
+  }
+
+  function luminance(hex) {
+    const rgb = hex.slice(1).match(/.{2}/g).map(value => {
+      const n = parseInt(value, 16) / 255;
+      return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
+    });
+
+    return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
+  }
+
+  function contrast(a, b) {
+    const values = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (values[0] + 0.05) / (values[1] + 0.05);
+  }
+
+  const background = token(base, "cta-background");
+  const foreground = token(base, "cta-foreground");
+  const interactive = token(base, "cta-interactive-background");
+  const interactiveText = token(base, "cta-interactive-foreground");
+
+  assert.equal(background, "#B8432F");
+  assert.equal(foreground, "#FFFFFF");
+  assert.equal(interactive, "#F08A75");
+  assert.equal(interactiveText, "#222222");
+
+  assert.ok(contrast(background, foreground) >= 4.5);
+  assert.ok(contrast(interactive, interactiveText) >= 4.5);
+
+  for (const surface of [
+    token(base, "paper"),
+    token(base, "surface"),
+    token(home, "editorial-light"),
+    token(home, "editorial-surface")
+  ]) {
+    assert.ok(contrast(background, surface) >= 3);
+  }
+
+  assert.ok(contrast(interactive, token(home, "editorial-dark")) >= 3);
+});
+
+test("global navigation places the language switcher after About and Contact", () => {
+  for (const file of readdirSync(out, { recursive: true })) {
+    if (!file.endsWith(".html") || file === "404.html") continue;
+
+    const nav = readPage(file).match(
+      /<nav\b[^>]*class="gallery-nav"[^>]*>[\s\S]*?<\/nav>/i
+    )?.[0];
+
+    assert.ok(nav, `Missing global navigation in ${file}`);
+
+    const about = nav.indexOf("gallery-nav-control gallery-link");
+    const contact = nav.indexOf("gallery-nav-control gallery-connect");
+    const language = nav.indexOf('class="language-toggle"');
+
+    assert.ok(about >= 0, `Missing About link in ${file}`);
+    assert.ok(contact > about, `Incorrect Contact position in ${file}`);
+    assert.ok(language > contact, `Incorrect language switcher position in ${file}`);
+  }
+});
+
+test("global navigation identifies the current About or Contact page", () => {
+  for (const file of readdirSync(out, { recursive: true })) {
+    if (!file.endsWith(".html") || file === "404.html") continue;
+
+    const html = readPage(file);
+
+    const about = html.match(
+      /<a\b[^>]*class="gallery-nav-control gallery-link"[^>]*>/i
+    )?.[0];
+
+    const contact = html.match(
+      /<a\b[^>]*class="gallery-nav-control gallery-connect"[^>]*>/i
+    )?.[0];
+
+    assert.ok(about, file);
+    assert.ok(contact, file);
+
+    assert.equal(
+      about.includes('aria-current="page"'),
+      ["about.html", "es/about.html"].includes(file),
+      file
+    );
+
+    assert.equal(
+      contact.includes('aria-current="page"'),
+      ["contact.html", "es/contact.html"].includes(file),
+      file
+    );
+  }
+});

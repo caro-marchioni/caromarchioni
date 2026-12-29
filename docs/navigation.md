@@ -48,6 +48,25 @@ The seven role slugs are `titan-os`, `fx-digital`, `grupo-digital`, `revolt-digi
 - Navigation preserves the selected language.
 - The footer contains no Back to homepage link.
 
+## CTA design and global navigation
+
+The header follows this order: CMR brand, About Me, Contact, language switcher.
+
+- About Me is a secondary outlined button.
+- Contact is a primary filled CTA.
+- Both buttons have a minimum height of 48px.
+- The current page is underlined and identified with `aria-current="page"`.
+- The language switcher is the rightmost navigation item.
+
+### Primary CTA states
+
+| State | Background | Text |
+| --- | --- | --- |
+| Default | `#B8432F` | `#FFFFFF` |
+| Hover, keyboard focus and pressed | `#F08A75` | `#222222` |
+
+Primary CTAs share dedicated CSS colour tokens, context-aware focus indicators, accessible borders and reduced-motion support. Pressed buttons use a subtle compression effect when motion is permitted.
+
 ## Navigation checks
 
 Run `npm run build` followed by `npm run test:smoke`. The export test walks internal links from each homepage, checks fragment targets and language counterparts, and flags unreachable pages. The error page and external sites are excluded. Use the same GITHUB_ACTIONS setting for build and tests when checking the GitHub Pages prefix.

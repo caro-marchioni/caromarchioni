@@ -12,6 +12,12 @@
   --amber: #B8432F;
   --green: #222222;
   --button-text: #FFFFFF;
+  --cta-background: #B8432F;
+  --cta-foreground: #FFFFFF;
+  --cta-interactive-background: #F08A75;
+  --cta-interactive-foreground: #222222;
+  --cta-border: var(--cta-background);
+  --cta-focus: var(--cta-background);
   --button-gradient: #222222;
   --line: #DEDAD5;
   --page-width: 1240px;
