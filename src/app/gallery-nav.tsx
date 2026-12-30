@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { getGalleryNavTheme } from "@/lib/gallery-nav-theme.mjs";
 import { useEffect, useRef, useState } from "react";
 import { SectionLink } from "@/app/section-link";
 import { LanguageToggle } from "@/app/language-toggle";
@@ -31,10 +32,13 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
     let frame: number | null = null;
     const syncNav = () => {
       const boundary = nav.getBoundingClientRect().bottom + 1;
-      setLightNav(lightSections.some((section) => {
-        const rect = section.getBoundingClientRect();
-        return rect.top <= boundary && rect.bottom > boundary;
-      }));
+      const theme = getGalleryNavTheme(
+        window.scrollY,
+        boundary,
+        lightSections.map(section => section.getBoundingClientRect())
+      );
+
+      setLightNav(theme === "light");
     };
     const scheduleSync = () => {
       if (frame !== null) return;

@@ -1,3 +1,8 @@
+html:has(.immersive-homepage) {
+  background: #222222;
+  overscroll-behavior-y: none;
+}
+
 /* Homepage — approved editorial palette and adaptive navigation. */
 .immersive-homepage {
   --editorial-dark: #222222;
