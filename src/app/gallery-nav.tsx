@@ -60,7 +60,7 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
           event.shiftKey || event.altKey) return;
 
       if (!(event.target instanceof Element)) return;
-      if (!event.target.closest('a.footer-top-link[href="#top"]')) return;
+      if (!event.target.closest('a[href="#top"]')) return;
 
       nav.dataset.returningToTop = "true";
       scheduleReturnEnd(1000);
