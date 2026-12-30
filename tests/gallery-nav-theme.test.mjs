@@ -36,7 +36,7 @@ test("navbar returns to dark when scrolling back to the top", () => {
   assert.equal(getGalleryNavTheme(0, 76, []), "dark");
 });
 
-test("adaptive navbar observes both Home and About page containers", () => {
+test("adaptive navbar observes Home, About and Contact page containers", () => {
   const source = readFileSync(
     new URL("../src/app/gallery-nav.tsx", import.meta.url),
     "utf8"
@@ -44,6 +44,11 @@ test("adaptive navbar observes both Home and About page containers", () => {
 
   assert.match(
     source,
-    /\.closest\("\.immersive-homepage, \.editorial-about"\)/
+    /\.closest\(\s*"\.immersive-homepage, \.editorial-about, \.contact-page-shell"\s*\)/
+  );
+
+  assert.ok(
+    source.includes(':scope > main > [data-nav-theme="light"]'),
+    "Contact light section must be observed inside main"
   );
 });

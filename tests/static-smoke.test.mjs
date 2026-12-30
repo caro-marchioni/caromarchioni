@@ -204,13 +204,13 @@ test("contact pages provide localized back-to-home navigation", () => {
   const prefix = process.env.GITHUB_ACTIONS === "true" ? "/caromarchioni" : "";
 
   for (const [page, home, label] of [
-    ["contact.html", "/", "Back to homepage"],
+    ["contact.html", "/", "Back to home"],
     ["es/contact.html", "/es", "Volver al inicio"]
   ]) {
     const html = readPage(page);
 
     const link = html.match(
-      /<a\b[^>]*class="detail-back-link"[^>]*>[\s\S]*?<\/a>/i
+      /<a\b[^>]*class="primary-action contact-back-link"[^>]*>[\s\S]*?<\/a>/i
     )?.[0];
 
     assert.ok(link, `Missing back link in ${page}`);
@@ -433,5 +433,43 @@ test("About renders the editorial introduction and seven localized experience ca
       assert.ok(card, `Missing ${slug} in ${page}`);
       assert.ok(card.includes(`href="${prefix}${locale}/experience/${slug}"`), card);
     }
+  }
+});
+
+test("Contact renders the shared editorial layout and preserves the questionnaire", () => {
+  for (const [page, intro, next] of [
+    [
+      "contact.html",
+      "Every business is different. Tell me a little about yours.",
+      "review your responses"
+    ],
+    [
+      "es/contact.html",
+      "Cada negocio es diferente. Cuéntame un poco sobre el tuyo.",
+      "Revisaré tus respuestas"
+    ]
+  ]) {
+    const html = readPage(page);
+
+    const header = html.match(
+      /<header\b(?=[^>]*class="contact-page-intro")(?=[^>]*data-nav-theme="dark")[^>]*>[\s\S]*?<\/header>/
+    )?.[0];
+
+    assert.ok(header, `Missing dark introduction in ${page}`);
+    assert.ok(header.includes(intro), page);
+    assert.ok(header.includes(next), page);
+    assert.doesNotMatch(header, /What happens next\?|¿Qué sucede después\?/);
+
+    assert.match(
+      html,
+      /<div\b(?=[^>]*class="contact-page-content")(?=[^>]*data-nav-theme="light")[^>]*>/
+    );
+
+    assert.ok(html.includes('class="questionnaire"'), page);
+    assert.ok(html.includes('class="questionnaire-progress"'), page);
+    assert.match(html, /<form\b/);
+    assert.ok(html.includes('id="companyName"'), page);
+    assert.ok(html.includes('id="email"'), page);
+    assert.doesNotMatch(html, /\bclass="contact-page-next"/);
   }
 });

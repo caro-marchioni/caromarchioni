@@ -2,26 +2,6 @@
   background: var(--editorial-light);
 }
 
-/* Dark editorial introduction, consistent with the homepage. */
-.about-intro {
-  --ink: var(--editorial-surface);
-  --muted: #E4E1DD;
-  --cta-border: var(--cta-interactive-background);
-  --cta-focus: var(--cta-interactive-background);
-  background: var(--editorial-dark);
-  color: var(--ink);
-  padding: clamp(24px, 3vw, 40px)
-    max(var(--page-padding), calc((100% - var(--page-width)) / 2));
-}
-
-.about-intro .about-back-link {
-  min-height: 44px;
-  padding: 0 12px;
-  gap: 6px;
-  font-size: 13px;
-  margin-bottom: clamp(20px, 3vw, 32px);
-}
-
 .about-heading :is(h1, h2) {
   margin: 0;
   color: var(--ink);
@@ -98,18 +78,6 @@
   min-height: 0;
   aspect-ratio: auto;
   scroll-snap-align: none;
-}
-
-.editorial-about .gallery-footer {
-  background: var(--editorial-dark);
-  color: #E4E1DD;
-  border-top: 0;
-  padding: 14px
-    max(var(--page-padding), calc((100% - var(--page-width)) / 2));
-}
-
-.editorial-about .footer-top-link:focus-visible {
-  outline-color: var(--cta-interactive-background);
 }
 
 @media (max-width: 1000px) {
