@@ -82,18 +82,20 @@ const translatedExperience: Record<string, Partial<(typeof resume.experience)[nu
     ]
   },
   "entrelazando": {
-    "role": "Secretaria – Product Owner",
+    "role": "Responsable de administración y Product Owner",
     "period": "Sep 2014 - Mar 2016",
-    "details": "Coordiné las operaciones administrativas de profesionales de salud mental y desempeñé el rol de Product Owner del software interno, combinando organización de procesos, apoyo al equipo y validación de software.",
+    "details": "Gestioné las operaciones diarias de un centro de salud mental, mejoré los procesos administrativos y coordiné la transición de los procesos en papel a la gestión digital como Product Owner de su software interno.",
     "responsibilities": [
-      "Gestioné las agendas institucionales de profesionales de salud mental.",
-      "Gestioné la recepción y las actividades de caja en atención presencial y otros canales.",
+      "Coordiné las operaciones diarias, la disponibilidad de los profesionales y la gestión de citas.",
+      "Gestioné la recepción, los procesos administrativos y el registro de pagos.",
+      "Resolví de forma autónoma conflictos de agenda e incidencias operativas habituales.",
+      "Identifiqué ineficiencias e implementé mejoras en los procesos administrativos.",
       "Formé a nuevas incorporaciones y coordiné la distribución de tareas.",
       "Elaboré informes y planillas de asistencia para obras sociales.",
-      "Desempeñé el rol de Product Owner de «PSIC», el software interno de la organización.",
-      "Colaboré en la carga de datos y creación de bases de datos para perfiles de pacientes, agendas y pagos.",
-      "Realicé pruebas manuales y apoyé el lanzamiento del software interno.",
-      "Colaboré con profesionales y con el equipo para facilitar una comunicación clara."
+      "Definí los requisitos de PSIC, el software de gestión interno del centro, como Product Owner.",
+      "Colaboré en la migración de datos y la organización de registros de pacientes, citas y pagos.",
+      "Realicé pruebas manuales y coordiné la implementación y adopción del software.",
+      "Facilité la comunicación y colaboración entre profesionales de salud mental y personal administrativo."
     ]
   },
   "globant": {

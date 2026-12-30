@@ -8,7 +8,7 @@ const content = {
   en: {
     specialty: "Digital Business Management · Quality Engineering",
     headline: "Making progress intentional",
-    description: "I help growing businesses consolidate their operations, improve processes and build the foundations for sustainable growth",
+    description: "Bring structure to your business, improve everyday operations and build the capacity to grow sustainably.",
     proof: [
       ["10+ years", "Software Quality Experience · ISTQB Certified"],
       ["4 years", "Digital Business Management"],
@@ -28,7 +28,7 @@ const content = {
   es: {
     specialty: "Gestión digital de negocios · Ingeniería de calidad",
     headline: "Haciendo que el progreso sea intencional",
-    description: "Ayudo a negocios en crecimiento a consolidar sus operaciones, mejorar sus procesos y sentar las bases de un crecimiento sostenible",
+    description: "Organiza tu negocio, mejora las operaciones del día a día y desarrolla la capacidad para crecer de forma sostenible.",
     proof: [
       ["Más de 10 años", "Aseguramiento de la calidad del software · Certificación ISTQB"],
       ["4 años", "Gestión de pequeños negocios"],
