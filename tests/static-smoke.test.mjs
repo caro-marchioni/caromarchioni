@@ -437,15 +437,17 @@ test("About renders the editorial introduction and seven localized experience ca
 });
 
 test("Contact renders the shared editorial layout and preserves the questionnaire", () => {
-  for (const [page, intro, next] of [
+  for (const [page, intro, invitation, next] of [
     [
       "contact.html",
-      "Every business is different. Tell me a little about yours.",
+      "Every business is different",
+      "Tell me a little about yours.",
       "review your responses"
     ],
     [
       "es/contact.html",
-      "Cada negocio es diferente. Cuéntame un poco sobre el tuyo.",
+      "Cada negocio es diferente",
+      "Cuéntame un poco sobre el tuyo.",
       "Revisaré tus respuestas"
     ]
   ]) {
@@ -456,7 +458,8 @@ test("Contact renders the shared editorial layout and preserves the questionnair
     )?.[0];
 
     assert.ok(header, `Missing dark introduction in ${page}`);
-    assert.ok(header.includes(intro), page);
+    assert.ok(header.includes(`<p>${intro}</p>`), page);
+    assert.ok(header.includes(`<p>${invitation}`), page);
     assert.ok(header.includes(next), page);
     assert.doesNotMatch(header, /What happens next\?|¿Qué sucede después\?/);
 

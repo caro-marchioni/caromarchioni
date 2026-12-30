@@ -17,9 +17,9 @@
 
 .contact-intro-copy {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(20px, 4vw, 56px);
+  gap: 0;
 }
 
 .contact-intro-copy h1 {
@@ -45,7 +45,7 @@
 }
 
 .contact-page-content {
-  width: min(900px, calc(100% - 2 * var(--page-padding)));
+  width: min(var(--page-width), calc(100% - 2 * var(--page-padding)));
   margin-inline: auto;
   padding-block: clamp(24px, 3vw, 40px);
 }
@@ -72,6 +72,7 @@
 }
 
 .contact-intro-details p + p {
+  max-width: none;
   margin-top: 12px;
   font-size: 16px;
 }

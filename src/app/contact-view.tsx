@@ -8,16 +8,16 @@ const content = {
   en: {
     title: "What's your",
     accent: "next step?",
-    intro: "Every business is different. Tell me a little about yours.",
+    intro: "Every business is different",
     nextDescription:
-      "I'll review your responses and get in touch to arrange an introductory conversation.",
+      "Tell me a little about yours. I'll review your responses and get in touch to arrange an introductory conversation.",
   },
   es: {
     title: "¿Cuál es tu",
     accent: "próximo paso?",
-    intro: "Cada negocio es diferente. Cuéntame un poco sobre el tuyo.",
+    intro: "Cada negocio es diferente",
     nextDescription:
-      "Revisaré tus respuestas y me pondré en contacto contigo para organizar una primera conversación.",
+      "Cuéntame un poco sobre el tuyo. Revisaré tus respuestas y me pondré en contacto contigo para organizar una primera conversación.",
   },
 };
 
