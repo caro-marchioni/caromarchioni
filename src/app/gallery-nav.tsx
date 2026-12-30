@@ -22,7 +22,7 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
 
   useEffect(() => {
     const nav = navRef.current;
-    const homepage = nav?.closest(".immersive-homepage");
+    const homepage = nav?.closest(".immersive-homepage, .editorial-about");
     if (!nav || !homepage) return;
 
     const lightSections = Array.from(
