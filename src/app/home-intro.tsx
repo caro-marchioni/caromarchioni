@@ -1,3 +1,4 @@
+import { ArrowIcon } from "@/components/ArrowIcon";
 import Image from "next/image";
 import Link from "next/link";
 import { SectionLink } from "@/app/section-link";
@@ -61,7 +62,7 @@ export function HomeIntro({ locale }: { locale: Locale }) {
             <p className="immersive-description">{c.description}</p>
             <div className="hero-actions">
               <SectionLink href="#services" className="primary-action">
-                {t.exploreServices} <span aria-hidden="true">↗</span>
+                {t.exploreServices} <ArrowIcon />
               </SectionLink>
               <Link href={localizedPath(locale, "/about")} className="ghost-action">{t.about}</Link>
             </div>
@@ -96,7 +97,7 @@ export function ShiftLeftSection({ locale }: { locale: Locale }) {
           {c.shiftDescription.map((paragraph) => <p key={paragraph} className="immersive-shift-description">{paragraph}</p>)}
           <div className="hero-actions immersive-shift-actions">
             <SectionLink href="#services" className="primary-action">
-              {locale === "en" ? "Explore my services" : t.exploreServices} <span aria-hidden="true">↗</span>
+              {locale === "en" ? "Explore my services" : t.exploreServices} <ArrowIcon />
             </SectionLink>
           </div>
         </div>

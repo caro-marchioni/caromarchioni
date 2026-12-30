@@ -19,6 +19,7 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
   const t = copy[locale];
   const navRef = useRef<HTMLElement>(null);
   const [lightNav, setLightNav] = useState(false);
+  const [atTop, setAtTop] = useState(true);
 
   useEffect(() => {
     const nav = navRef.current;
@@ -34,12 +35,54 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
     );
 
     let frame: number | null = null;
+    let returnToTopTimer: number | null = null;
+
+    const endReturnToTop = () => {
+      if (returnToTopTimer !== null) {
+        window.clearTimeout(returnToTopTimer);
+        returnToTopTimer = null;
+      }
+
+      delete nav.dataset.returningToTop;
+    };
+
+    const scheduleReturnEnd = (delay = 350) => {
+      if (returnToTopTimer !== null) {
+        window.clearTimeout(returnToTopTimer);
+      }
+
+      returnToTopTimer = window.setTimeout(endReturnToTop, delay);
+    };
+
+    const handleBackToTop = (event: MouseEvent) => {
+      if (!window.matchMedia("(max-width: 760px)").matches) return;
+      if (event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey) return;
+
+      if (!(event.target instanceof Element)) return;
+      if (!event.target.closest('a[href="#top"]')) return;
+
+      nav.dataset.returningToTop = "true";
+      scheduleReturnEnd(1000);
+    };
+
     const syncNav = () => {
+      if (nav.dataset.returningToTop === "true") {
+        scheduleReturnEnd();
+      }
+
+      const topTolerance = window.matchMedia("(max-width: 760px)").matches
+        ? 8
+        : 0;
+      const scrollY = window.scrollY;
+      setAtTop(scrollY <= topTolerance);
+
       const boundary = nav.getBoundingClientRect().bottom + 1;
       const theme = getGalleryNavTheme(
-        window.scrollY,
+        scrollY,
         boundary,
-        lightSections.map(section => section.getBoundingClientRect())
+        lightSections.map(section => section.getBoundingClientRect()),
+        topTolerance
       );
 
       setLightNav(theme === "light");
@@ -52,6 +95,7 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
       });
     };
 
+    window.addEventListener("click", handleBackToTop, true);
     window.addEventListener("scroll", scheduleSync, { passive: true });
     window.addEventListener("resize", scheduleSync);
     window.addEventListener("pageshow", scheduleSync);
@@ -64,6 +108,8 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
     syncNav();
 
     return () => {
+      window.removeEventListener("click", handleBackToTop, true);
+      endReturnToTop();
       window.removeEventListener("scroll", scheduleSync);
       window.removeEventListener("resize", scheduleSync);
       window.removeEventListener("pageshow", scheduleSync);
@@ -73,7 +119,7 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
   }, []);
 
   return (
-    <nav ref={navRef} className="gallery-nav" data-theme={lightNav ? "light" : "dark"}>
+    <nav ref={navRef} className="gallery-nav" data-theme={lightNav ? "light" : "dark"} data-at-top={atTop}>
       <a className="skip-link" href="#main-content">{t.skipNavigation}</a>
       <div className="gallery-nav-brand">
         <BrandLink

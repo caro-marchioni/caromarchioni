@@ -135,3 +135,17 @@
                 color 180ms ease;
   }
 }
+
+/* Disable colour animations near the top and during mobile return-to-top scrolling. */
+@media (max-width: 760px) {
+  .gallery-nav:is([data-at-top="true"], [data-returning-to-top="true"]),
+  .gallery-nav:is([data-at-top="true"], [data-returning-to-top="true"]) :is(
+    .gallery-nav-mark,
+    .gallery-link,
+    .gallery-connect,
+    .language-option,
+    .language-divider
+  ) {
+    transition: none;
+  }
+}

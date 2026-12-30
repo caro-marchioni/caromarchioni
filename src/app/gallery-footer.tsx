@@ -1,3 +1,4 @@
+import { ArrowIcon } from "@/components/ArrowIcon";
 import { SectionLink } from "@/app/section-link";
 import { copy, getResume, type Locale } from "@/lib/i18n";
 
@@ -19,7 +20,7 @@ export function GalleryFooter({ locale, secondaryText }: GalleryFooterProps) {
       <div className="gallery-footer-links">
 
         <SectionLink href="#top" className="footer-top-link">
-          {t.backTop} <span aria-hidden="true">↑</span>
+          {t.backTop} <ArrowIcon direction="up" />
         </SectionLink>
       </div>
     </footer>

@@ -476,3 +476,30 @@ test("Contact renders the shared editorial layout and preserves the questionnair
     assert.doesNotMatch(html, /\bclass="contact-page-next"/);
   }
 });
+
+test("navigation and CTA arrows use accessible SVG icons instead of emoji", () => {
+  for (const page of [
+    "index.html",
+    "es.html",
+    "about.html",
+    "es/about.html",
+    "contact.html",
+    "es/contact.html",
+  ]) {
+    const html = readPage(page);
+
+    const icons = [...html.matchAll(
+      /<svg\b[^>]*class="arrow-icon(?: [^"]*)?"[^>]*>/g
+    )];
+
+    assert.ok(icons.length > 0, `Missing arrow icons in ${page}`);
+
+    for (const [icon] of icons) {
+      assert.match(icon, /stroke="currentColor"/);
+      assert.match(icon, /aria-hidden="true"/);
+      assert.match(icon, /focusable="false"/);
+    }
+
+    assert.doesNotMatch(html, /[↗↑→←↓]/, page);
+  }
+});

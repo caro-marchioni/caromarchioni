@@ -52,3 +52,13 @@ test("adaptive navbar observes Home, About and Contact page containers", () => {
     "Contact light section must be observed inside main"
   );
 });
+
+test("mobile navbar remains dark while the scroll position settles near the top", () => {
+  for (const scrollY of [-5, 0, 0.5, 1, 4, 8]) {
+    assert.equal(getGalleryNavTheme(scrollY, 76, [], 8), "dark");
+  }
+
+  assert.equal(getGalleryNavTheme(9, 76, [], 8), "light");
+  assert.equal(getGalleryNavTheme(4, 76, [], 8), "dark");
+  assert.equal(getGalleryNavTheme(0, 76, [], 8), "dark");
+});
