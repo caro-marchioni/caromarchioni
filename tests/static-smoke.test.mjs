@@ -20,7 +20,7 @@ test("English homepage renders the immersive portfolio sections", () => {
     "Making progress intentional",
     "Quality Engineering",
     "Digital Operations",
-    "Let’s talk.",
+    "Ready to move forward?",
   ]) {
     assert.ok(html.includes(content), `Missing homepage content: ${content}`);
   }
@@ -35,7 +35,7 @@ test("Spanish homepage renders localized content and routes", () => {
   for (const content of [
     "Haciendo que el progreso sea intencional",
     "Diagnóstico de operaciones",
-    "Hablemos.",
+    "¿Listo para dar el siguiente paso?",
     "#services",
     "/es/about",
   ]) {
@@ -345,5 +345,23 @@ test("all service cards are fully clickable localized contact links", () => {
       assert.ok(card.includes('class="services-text-link"'), page);
       assert.equal([...card.matchAll(/<a\b/gi)].length, 1, "Nested link");
     }
+  }
+});
+
+test("homepage contact section links to the questionnaire and LinkedIn without Calendly", () => {
+  const prefix = process.env.GITHUB_ACTIONS === "true" ? "/caromarchioni" : "";
+
+  for (const [page, destination] of [
+    ["index.html", "/contact"],
+    ["es.html", "/es/contact"]
+  ]) {
+    const section = readPage(page).match(
+      /<section\b[^>]*\bid="contact"[^>]*>[\s\S]*?<\/section>/i
+    )?.[0];
+
+    assert.ok(section, page);
+    assert.ok(section.includes(`href="${prefix}${destination}"`), page);
+    assert.match(section, /href="https?:\/\/(?:www\.)?linkedin\.com\//i);
+    assert.doesNotMatch(section, /calendly/i);
   }
 });
