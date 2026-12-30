@@ -14,9 +14,8 @@ flowchart TD
   Grid -->|Choose a role| Role[Experience detail]
   Role -->|Back to experience| Grid
   Offers -->|Select a service card| Form
-  Contact -->|Get in touch| Form
+  Contact -->|Let's talk| Form
   Form -->|Successful submission| Confirmation[Thank you]
-  Contact --> Calendly[Calendly ↗]
   Contact --> LinkedIn[LinkedIn ↗]
   About -->|Back to homepage| Home
   Form -->|Back to homepage| Home

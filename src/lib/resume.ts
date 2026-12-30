@@ -36,11 +36,6 @@ export const resume: ResumeProfile = {
   email: "carolina.marchioni@gmail.com",
   socials: [
         {
-      label: "Calendly",
-      image: "calendly-icon.png",
-      href: "https://calendly.com/caro-marchioni",
-    },
-    {
       label: "LinkedIn",
       image: "linkedin-icon.png",
       href: "https://www.linkedin.com/in/carolina-mr/",
