@@ -1,16 +1,21 @@
-html:has(.immersive-homepage) {
+html:has(.immersive-homepage),
+html:has(.editorial-about) {
   background: #222222;
   overscroll-behavior-y: none;
 }
 
 /* Homepage — approved editorial palette and adaptive navigation. */
-.immersive-homepage {
+.immersive-homepage,
+.editorial-about {
   --editorial-dark: #222222;
   --editorial-light: #F3F0EC;
   --editorial-surface: #FBFAF8;
   --editorial-ink: #222222;
   --editorial-muted: #555555;
   --editorial-line: #D0CBC5;
+}
+
+.immersive-homepage {
   --background: var(--editorial-dark);
   --paper: var(--editorial-dark);
   --nav-surface: var(--editorial-dark);

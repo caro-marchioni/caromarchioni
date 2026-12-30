@@ -32,7 +32,9 @@ export const resume: ResumeProfile = {
   title:
     "With my help business owners and growing teams improve processes, strengthen client experience and bring more structure to daily operations.",
   aboutSummary: [
-    "I help growing businesses simplify day-to-day operations. My background in psychology and teaching shapes how I approach that work. I start by listening to the people who know the process best.",  ],
+    "I help growing businesses simplify day-to-day operations.",
+    "My background in psychology and teaching shapes how I approach that work. I start by listening to the people who know the process best.",
+  ],
   email: "carolina.marchioni@gmail.com",
   socials: [
         {

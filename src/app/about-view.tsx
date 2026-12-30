@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ExpertiseSection } from "@/app/expertise-section";
+import { ExperienceSection } from "@/app/experience-section";
 import { GalleryNav } from "@/app/gallery-nav";
 import { GalleryFooter } from "@/app/gallery-footer";
 import { copy, getResume, localizedPath, type Locale } from "@/lib/i18n";
@@ -8,11 +8,11 @@ export default function AboutView({ locale }: { locale: Locale }) {
   const resume = getResume(locale);
   const t = copy[locale];
   return (
-    <main className="gallery-shell editorial-shell min-h-screen" id="top">
+    <main className="gallery-shell editorial-shell editorial-about min-h-screen" id="top">
       <GalleryNav locale={locale} current="about" />
 
-      <section className="about-section" id="main-content" tabIndex={-1} aria-labelledby="about-title">
-        <Link href={localizedPath(locale, "/")} className="detail-back-link">
+      <section className="about-intro" data-nav-theme="dark" id="main-content" tabIndex={-1} aria-labelledby="about-title">
+        <Link href={localizedPath(locale, "/")} className="primary-action about-back-link">
           <svg
             className="detail-back-icon"
             viewBox="0 0 24 24"
@@ -27,21 +27,25 @@ export default function AboutView({ locale }: { locale: Locale }) {
               strokeLinejoin="round"
             />
           </svg>
-          {t.backHome}
+          {t.backHomeShort}
         </Link>
 
-        <header className="about-heading">
-          <h1 id="about-title">{resume.name}</h1>
-          <p className="about-subtitle">{resume.eyebrow}</p>
-          {resume.aboutSummary.map((paragraph) => (
-            <p className="detail-summary" key={paragraph}>{paragraph}</p>
-          ))}
+        <header className="about-heading about-profile-heading">
+          <h1 id="about-title">
+            {resume.name.slice(0, resume.name.lastIndexOf(" "))}{" "}
+            <span>{resume.name.slice(resume.name.lastIndexOf(" ") + 1)}</span>
+          </h1>
+          <div className="about-profile-copy">
+            {resume.aboutSummary.map((paragraph) => (
+              <p className="detail-summary" key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </header>
       </section>
 
-      <ExpertiseSection locale={locale} />
+      <ExperienceSection locale={locale} />
 
-      <GalleryFooter locale={locale} secondaryText="caromarchioni" />
+      <GalleryFooter locale={locale} />
     </main>
   );
 }

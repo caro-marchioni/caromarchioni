@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { getGalleryNavTheme } from "../src/lib/gallery-nav-theme.mjs";
 
 test("navbar remains dark at the initial scroll position", () => {
@@ -33,4 +34,16 @@ test("navbar switches themes correctly at section boundaries", () => {
 test("navbar returns to dark when scrolling back to the top", () => {
   assert.equal(getGalleryNavTheme(1, 76, []), "light");
   assert.equal(getGalleryNavTheme(0, 76, []), "dark");
+});
+
+test("adaptive navbar observes both Home and About page containers", () => {
+  const source = readFileSync(
+    new URL("../src/app/gallery-nav.tsx", import.meta.url),
+    "utf8"
+  );
+
+  assert.match(
+    source,
+    /\.closest\("\.immersive-homepage, \.editorial-about"\)/
+  );
 });

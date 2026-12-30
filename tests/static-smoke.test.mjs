@@ -392,3 +392,46 @@ test("Shift Left has one service CTA and Expertise links to the top of About", (
     assert.equal([...expertise.matchAll(/<a\b/gi)].length, 1, page);
   }
 });
+
+test("About renders the editorial introduction and seven localized experience cards", () => {
+  const prefix = process.env.GITHUB_ACTIONS === "true" ? "/caromarchioni" : "";
+  const slugs = [
+    "titan-os", "fx-digital", "grupo-digital", "revolt-digital",
+    "learnlight", "entrelazando", "globant"
+  ];
+
+  for (const [page, locale, home, label, title] of [
+    ["about.html", "", "/", "Back to home", "Professional experience"],
+    ["es/about.html", "/es", "/es", "Volver al inicio", "Experiencia profesional"]
+  ]) {
+    const html = readPage(page);
+
+    assert.match(html, /<main\b[^>]*class="[^"]*\beditorial-about\b[^"]*"/);
+    assert.match(html, /<section\b(?=[^>]*id="main-content")(?=[^>]*data-nav-theme="dark")[^>]*>/);
+    assert.match(html, /<section\b(?=[^>]*id="experience")(?=[^>]*data-nav-theme="light")[^>]*>/);
+
+    assert.ok(html.includes(title), page);
+    assert.doesNotMatch(html, /\bclass="about-subtitle"/);
+    assert.doesNotMatch(html, /\bclass="immersive-expertise-areas"/);
+    assert.doesNotMatch(html, /\bid="skills"/);
+
+    const back = html.match(
+      /<a\b[^>]*class="primary-action about-back-link"[^>]*>[\s\S]*?<\/a>/i
+    )?.[0];
+
+    assert.ok(back, `Missing back link in ${page}`);
+    assert.ok(back.includes(`href="${prefix}${home}"`), page);
+    assert.ok(back.includes(label), page);
+
+    const cards = [...html.matchAll(/<a\b[^>]*class="exhibit-card"[^>]*>/g)]
+      .map(match => match[0]);
+
+    assert.equal(cards.length, slugs.length, page);
+
+    for (const slug of slugs) {
+      const card = cards.find(link => link.includes(`id="${slug}"`));
+      assert.ok(card, `Missing ${slug} in ${page}`);
+      assert.ok(card.includes(`href="${prefix}${locale}/experience/${slug}"`), card);
+    }
+  }
+});
