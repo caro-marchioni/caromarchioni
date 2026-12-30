@@ -131,19 +131,21 @@ export const resume: ResumeProfile = {
     },
     {
       "slug": "entrelazando",
-      "role": "Secretary - Product Owner",
+      "role": "Office Manager & Product Owner",
       "company": "Entrelazando - Cuerpo y Comunicación",
       "period": "Sep 2014 - Mar 2016",
-      "details": "Coordinated administrative operations for mental health professionals and served as Product Owner for internal software, combining process organization, team support and software validation.",
+      "details": "Managed day-to-day operations for a mental health practice, improved administrative workflows and coordinated its transition from paper-based processes to digital management as Product Owner of its internal software.",
       "responsibilities": [
-        "Managed institutional schedules for mental health professionals.",
-        "Managed reception and cashier activities across in-person and other contact channels.",
+        "Coordinated daily operations, professional availability and appointment scheduling.",
+        "Managed reception, administrative workflows and payment processing.",
+        "Resolved scheduling conflicts and routine operational issues independently.",
+        "Identified process inefficiencies and implemented administrative improvements.",
         "Trained new hires and coordinated task distribution.",
-        "Created reports and attendance sheets for social security companies.",
-        "Served as Product Owner for \"PSIC\", the internal company software.",
-        "Supported data entry and database creation for patient profiles, schedules and payments.",
-        "Performed manual testing and supported the internal software launch.",
-        "Collaborated with individual professionals and the wider team to support clear communication."
+        "Prepared reports and attendance records for health insurance providers.",
+        "Defined requirements for PSIC, the practice's internal management software, as Product Owner.",
+        "Supported data migration and the organisation of patient records, appointments and payments.",
+        "Performed manual software testing and coordinated implementation and user adoption.",
+        "Facilitated communication and collaboration between mental health professionals and administrative staff."
       ]
     },
     {
