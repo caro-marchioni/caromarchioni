@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowIcon } from "@/components/ArrowIcon";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -339,7 +340,7 @@ export function ContactQuestionnaire({ locale }: { locale: Locale }) {
               onClick={handleBack}
               disabled={isSubmitting}
             >
-              ← {t.back}
+              <ArrowIcon direction="left" /> {t.back}
             </button>
           )}
 
@@ -354,7 +355,7 @@ export function ContactQuestionnaire({ locale }: { locale: Locale }) {
                 ? locale === "en" ? "Sending..." : "Enviando..."
                 : t.submit
               : t.continue}
-            <span aria-hidden="true"> →</span>
+            <ArrowIcon direction="right" />
           </button>
         </div>
       </form>

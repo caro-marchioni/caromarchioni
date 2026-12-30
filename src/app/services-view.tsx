@@ -1,4 +1,5 @@
 
+import { ArrowIcon } from "@/components/ArrowIcon";
 import { SectionLink } from "@/app/section-link";
 import { localizedPath, type Locale } from "@/lib/i18n";
 
@@ -170,7 +171,7 @@ export function ServicesExpertise({ locale }: { locale: Locale }) {
         href={localizedPath(locale, "/about")}
         className="services-text-link"
       >
-        {t.workLink} <span aria-hidden="true">↗</span>
+        {t.workLink} <ArrowIcon />
       </SectionLink>
     </div>
 
@@ -237,7 +238,7 @@ export function ServicesSection({
 
               <span className="services-text-link">
                 {discuss}{" "}
-                <span aria-hidden="true">↗</span>
+                <ArrowIcon />
               </span>
             </SectionLink>
           ))}

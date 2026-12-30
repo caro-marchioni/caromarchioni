@@ -1,3 +1,4 @@
+import { ArrowIcon } from "@/components/ArrowIcon";
 import { getResume, localizedPath, type Locale } from "@/lib/i18n";
 import { SectionLink } from "@/app/section-link";
 
@@ -33,7 +34,7 @@ export function ContactSection({ locale }: { locale: Locale }) {
             href={localizedPath(locale, "/contact")}
             className="primary-action contact-primary-action"
           >
-            {t.contact} <span aria-hidden="true">↗</span>
+            {t.contact} <ArrowIcon />
           </SectionLink>
 
           {linkedin && (
@@ -43,7 +44,7 @@ export function ContactSection({ locale }: { locale: Locale }) {
               rel="noopener noreferrer"
               className="contact-social-link"
             >
-              {t.linkedin} <span className="contact-arrow" aria-hidden="true">↗</span>
+              {t.linkedin} <ArrowIcon className="contact-arrow" />
             </a>
           )}
         </div>

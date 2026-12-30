@@ -1,4 +1,5 @@
 
+import { ArrowIcon } from "@/components/ArrowIcon";
 import Link from "next/link";
 import {
   copy,
@@ -55,7 +56,7 @@ export function ExperienceSection({
               </p>
 
               <span className="exhibit-read-more">
-                {t.readMore}
+                {t.readMore} <ArrowIcon />
               </span>
             </div>
           </Link>

@@ -123,3 +123,9 @@
 .contact-page-shell .footer-top-link:focus-visible {
   outline-color: var(--cta-interactive-background);
 }
+
+.arrow-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+}
