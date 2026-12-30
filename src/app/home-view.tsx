@@ -8,7 +8,7 @@ import { type Locale } from "@/lib/i18n";
 export default function HomeView({ locale }: { locale: Locale }) {
 
   return (
-    <main className="gallery-shell editorial-shell immersive-homepage min-h-screen">
+    <main id="top" className="gallery-shell editorial-shell immersive-homepage min-h-screen">
 
       <GalleryNav locale={locale} />
 
