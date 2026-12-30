@@ -6,20 +6,18 @@ import { copy, localizedPath, type Locale } from "@/lib/i18n";
 
 const content = {
   en: {
-    kicker: "Let's work together",
-    title: "What's your next step?",
-    intro: "Every business is different. Tell me a little about yours.",
-    nextTitle: "What happens next?",
+    title: "What's your",
+    accent: "next step?",
+    intro: "Every business is different",
     nextDescription:
-      "I'll review your responses and get in touch to arrange an introductory conversation.",
+      "Tell me a little about yours. I'll review your responses and get in touch to arrange an introductory conversation.",
   },
   es: {
-    kicker: "Trabajemos juntos",
-    title: "¿Cuál es tu próximo paso?",
-    intro: "Cada negocio es diferente. Cuéntame un poco sobre el tuyo.",
-    nextTitle: "¿Qué sucede después?",
+    title: "¿Cuál es tu",
+    accent: "próximo paso?",
+    intro: "Cada negocio es diferente",
     nextDescription:
-      "Revisaré tus respuestas y me pondré en contacto contigo para organizar una primera conversación.",
+      "Cuéntame un poco sobre el tuyo. Revisaré tus respuestas y me pondré en contacto contigo para organizar una primera conversación.",
   },
 };
 
@@ -31,41 +29,45 @@ export default function ContactView({ locale }: { locale: Locale }) {
       <GalleryNav locale={locale} current="contact" />
 
       <main className="contact-page" id="main-content" tabIndex={-1}>
-        <Link href={localizedPath(locale, "/")} className="detail-back-link">
-          <svg
-            className="detail-back-icon"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
+        <header className="contact-page-intro" data-nav-theme="dark">
+          <Link
+            href={localizedPath(locale, "/")}
+            className="primary-action contact-back-link"
           >
-            <path
-              d="M15 5 8 12l7 7"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          {copy[locale].backHome}
-        </Link>
+            <svg
+              className="detail-back-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M15 5 8 12l7 7"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {copy[locale].backHomeShort}
+          </Link>
 
-        <header className="contact-page-intro">
-          <p className="gallery-kicker">{t.kicker}</p>
-          <h1>{t.title}</h1>
-          <p>{t.intro}</p>
+          <div className="contact-intro-copy">
+            <h1>{t.title} <span>{t.accent}</span></h1>
+            <div className="contact-intro-details">
+              <p>{t.intro}</p>
+              <p>{t.nextDescription}</p>
+            </div>
+          </div>
         </header>
 
-        <div className="contact-questionnaire-container">
-          <ContactQuestionnaire locale={locale} />
+        <div className="contact-page-content" data-nav-theme="light">
+          <div className="contact-questionnaire-container">
+            <ContactQuestionnaire locale={locale} />
+          </div>
         </div>
-
-        <section className="contact-page-next">
-          <h2>{t.nextTitle}</h2>
-          <p>{t.nextDescription}</p>
-        </section>
       </main>
 
-      <GalleryFooter locale={locale} secondaryText="Making progress intentional." />
+      <GalleryFooter locale={locale} />
     </div>
   );
 }

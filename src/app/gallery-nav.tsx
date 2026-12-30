@@ -22,11 +22,15 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
 
   useEffect(() => {
     const nav = navRef.current;
-    const homepage = nav?.closest(".immersive-homepage, .editorial-about");
-    if (!nav || !homepage) return;
+    const pageShell = nav?.closest(
+      ".immersive-homepage, .editorial-about, .contact-page-shell"
+    );
+    if (!nav || !pageShell) return;
 
     const lightSections = Array.from(
-      homepage.querySelectorAll<HTMLElement>(':scope > [data-nav-theme="light"]')
+      pageShell.querySelectorAll<HTMLElement>(
+        ':scope > [data-nav-theme="light"], :scope > main > [data-nav-theme="light"]'
+      )
     );
 
     let frame: number | null = null;
@@ -54,7 +58,7 @@ export function GalleryNav({ locale, current = "home" }: GalleryNavProps) {
     const observer = typeof ResizeObserver !== "undefined"
       ? new ResizeObserver(scheduleSync)
       : null;
-    observer?.observe(homepage);
+    observer?.observe(pageShell);
     observer?.observe(nav);
     lightSections.forEach((section) => observer?.observe(section));
     syncNav();
