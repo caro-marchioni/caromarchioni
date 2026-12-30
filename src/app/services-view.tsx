@@ -167,7 +167,7 @@ export function ServicesExpertise({ locale }: { locale: Locale }) {
       <p>{t.proof}</p>
 
       <SectionLink
-        href={localizedPath(locale, "/about") + "#experience"}
+        href={localizedPath(locale, "/about")}
         className="services-text-link"
       >
         {t.workLink} <span aria-hidden="true">↗</span>

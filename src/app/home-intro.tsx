@@ -21,7 +21,6 @@ const content = {
       "By applying the Shift Left mindset, I help organisations address complexity at its source rather than manage its consequences",
       "My approach focuses on identifying strengths and, understanding people and designing processes that prevent problems instead of repeatedly solving them",
     ],
-    moreAbout: "More about me",
     panoramaAlt: "Panoramic Barcelona skyline and the Mediterranean Sea framed by trees",
     shiftAlt: "Pedestrian crossing marked LOOK LEFT",
   },
@@ -41,7 +40,6 @@ const content = {
       "La calidad empieza mucho antes del resultado final",
       "Mi enfoque traslada la filosofía Shift Left al ámbito tecnológico y empresarial, integrando la prevención de riesgos, la comprensión del factor humano y el diseño de procesos que aborden las causas de los problemas, no solo sus consecuencias",
     ],
-    moreAbout: "Más sobre mí",
     panoramaAlt: "Panorámica de Barcelona y el mar Mediterráneo enmarcados por árboles",
     shiftAlt: "Paso peatonal con la señalización LOOK LEFT",
   },
@@ -100,9 +98,6 @@ export function ShiftLeftSection({ locale }: { locale: Locale }) {
             <SectionLink href="#services" className="primary-action">
               {locale === "en" ? "Explore my services" : t.exploreServices} <span aria-hidden="true">↗</span>
             </SectionLink>
-            <Link href={localizedPath(locale, "/about")} className="ghost-action">
-              {c.moreAbout} <span aria-hidden="true">↗</span>
-            </Link>
           </div>
         </div>
       </div>
