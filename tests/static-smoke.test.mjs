@@ -365,3 +365,30 @@ test("homepage contact section links to the questionnaire and LinkedIn without C
     assert.doesNotMatch(section, /calendly/i);
   }
 });
+
+test("Shift Left has one service CTA and Expertise links to the top of About", () => {
+  const prefix = process.env.GITHUB_ACTIONS === "true" ? "/caromarchioni" : "";
+
+  for (const [page, about] of [
+    ["index.html", "/about"],
+    ["es.html", "/es/about"]
+  ]) {
+    const html = readPage(page);
+
+    const shift = html.match(
+      /<section\b[^>]*\bid="shift-left"[^>]*>[\s\S]*?<\/section>/i
+    )?.[0];
+
+    assert.ok(shift, page);
+    assert.equal([...shift.matchAll(/<a\b/gi)].length, 1, page);
+    assert.ok(shift.includes('href="#services"'), page);
+
+    const expertise = html.match(
+      /<section\b[^>]*class="services-expertise"[^>]*>[\s\S]*?<\/section>/i
+    )?.[0];
+
+    assert.ok(expertise, page);
+    assert.ok(expertise.includes(`href="${prefix}${about}"`), page);
+    assert.equal([...expertise.matchAll(/<a\b/gi)].length, 1, page);
+  }
+});

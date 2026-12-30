@@ -9,8 +9,8 @@ flowchart TD
   Nav -->|Contact| Form[Contact questionnaire]
   Home -->|Explore services| Offers[Home · Service cards]
   Home -->|About Me| About
-  Home -->|Professional experience| Grid[About · Experience grid]
-  About --> Grid
+  Home -->|Professional experience| About
+  About --> Grid[About · Experience grid]
   Grid -->|Choose a role| Role[Experience detail]
   Role -->|Back to experience| Grid
   Offers -->|Select a service card| Form
@@ -74,7 +74,7 @@ Before release, check both languages on desktop and mobile.
 
 1. Tab to Skip to content and press Enter. Confirm the sticky header leaves the content visible.
 2. Confirm Services is absent from the header. From the homepage, use Explore services to reach the cards. Click anywhere on each service card and confirm navigation to the Contact page in the correct language. Verify that each card is a single keyboard tab stop.
-3. Follow the professional experience link, open a role, and return to the same card. Refresh and verify the card remains visible.
+3. Follow the professional experience link to the top of About, open a role, and return to the same card. Refresh and verify the card remains visible.
 4. Open Contact from an inner page. Refresh and verify the contact questionnaire, keyboard navigation and step validation. No submission is needed.
 5. Verify the Back to top footer link on every page type and the Back to homepage link on About and Contact. Check both languages, mobile layout and keyboard navigation.
 6. Check the Cloudflare build and live routes as described in AGENTS.md. If a link regresses, record the source and target URLs, locale, and viewport. Restore the last working navigation revision with approval, rebuild, and repeat these checks.
