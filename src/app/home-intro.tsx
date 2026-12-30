@@ -52,7 +52,7 @@ export function HomeIntro({ locale }: { locale: Locale }) {
   const t = copy[locale];
   return (
     <>
-      <div id="top" className="immersive-hero-stage">
+      <div className="immersive-hero-stage">
         <div className="immersive-hero-media">
           <Image src="/images/barcelona-panorama.webp" alt={c.panoramaAlt} width={1920} height={1280} priority unoptimized />
         </div>

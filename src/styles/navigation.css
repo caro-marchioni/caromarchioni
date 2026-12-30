@@ -115,3 +115,23 @@
 #main-content, .experience-grid .exhibit-card {
   scroll-margin-top: calc(var(--nav-height) + 16px);
 }
+
+/* Smooth adaptive navigation themes. */
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-nav:not(:focus-within) {
+    transition: background-color 180ms ease,
+                border-color 180ms ease,
+                color 180ms ease;
+  }
+
+  .gallery-nav:not(:focus-within) :is(
+    .gallery-nav-mark,
+    .gallery-link,
+    .language-option,
+    .language-divider
+  ) {
+    transition: background-color 180ms ease,
+                border-color 180ms ease,
+                color 180ms ease;
+  }
+}
